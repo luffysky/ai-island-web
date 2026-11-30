@@ -8,7 +8,7 @@ export default function PrivacyPage() {
     <div className="max-w-3xl mx-auto px-6 py-12 prose-custom">
       <h1>隱私權政策</h1>
       <p className="text-sm text-fg-muted">
-        最後更新：2026 年 5 月 25 日
+        最後更新：2026 年 11 月 30 日
       </p>
 
       <p>
@@ -72,7 +72,7 @@ export default function PrivacyPage() {
 
       <h2>五、利用期間、地區、對象與方式</h2>
       <ul>
-        <li><strong>利用期間</strong>：自您註冊起、至您刪除帳號或本平台停止營運時止</li>
+        <li><strong>利用期間</strong>：自您註冊起、至您刪除帳號或本平台停止營運時止。刪除帳號後，個人資料於 30 日內刪除或去識別化；依法須保存的交易紀錄（如發票、金流）依法定期間保存</li>
         <li><strong>利用地區</strong>：主要儲存於 Supabase（AWS Tokyo 機房）、AI 對話內容會傳輸至 Anthropic / OpenAI / Google 等 AI 服務商</li>
         <li><strong>利用對象</strong>：本平台、提供必要服務的第三方（如金流、AI 服務、CDN）、法律要求之政府機關</li>
         <li><strong>利用方式</strong>：自動化系統處理為主、必要時由本平台人員存取（會記錄到 audit log）</li>

@@ -1,0 +1,28 @@
+# Dependabot：每週一次、把 minor/patch 合成一個 PR（避免 PR 洪水）。
+# major 版（Next / React / Supabase / Sentry 等）不自動開 PR → 照 docs/upgrade 計畫手動升。
+# 安全性更新（security advisories）不受 ignore 影響、照樣會開。
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Taipei
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # package.json overrides 釘 rollup 4.61.1（4.66.0 平台二進位不存在），升 Sentry/rollup 時再手動處理
+      - dependency-name: "rollup"
+    labels: ["dependencies"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    labels: ["dependencies", "ci"]

@@ -8,6 +8,7 @@ import { RulesSummary } from "./RulesSummary";
 import { FitAnalysis } from "./FitAnalysis";
 import { GenerateMaterials } from "./GenerateMaterials";
 import { estimatePrepEffort, PREP_META, buildOpportunityFaq } from "@/lib/opportunity-prep";
+import { googleCalendarUrl } from "@/lib/ics";
 
 export const dynamic = "force-dynamic";
 
@@ -100,6 +101,21 @@ export default async function OpportunityDetail({ params }: { params: Promise<{ 
             {o.application_start ? `${o.application_start} 起` : ""}
             {o.application_deadline ? `${o.application_start ? " ~ " : "截止 "}${o.application_deadline}` : (o.application_start ? "" : "依官網公告")}
           </div>
+          {o.application_deadline && (
+            <div className="flex flex-wrap gap-2 mt-2.5">
+              <a href={`/api/opportunities/${o.id}/ics`} className="text-xs px-2.5 py-1 rounded-lg border border-black/10 dark:border-white/15 hover:border-accent hover:text-accent" download>
+                📅 加到行事曆（.ics）
+              </a>
+              {(() => {
+                const g = googleCalendarUrl({ date: String(o.application_deadline), title: `報名截止：${o.name}`, description: o.official_url ? `官網：${o.official_url}` : undefined });
+                return g ? (
+                  <a href={g} target="_blank" rel="noopener noreferrer" className="text-xs px-2.5 py-1 rounded-lg border border-black/10 dark:border-white/15 hover:border-accent hover:text-accent">
+                    Google 日曆
+                  </a>
+                ) : null;
+              })()}
+            </div>
+          )}
         </div>
       </div>
 

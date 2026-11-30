@@ -3,7 +3,8 @@ import { getTranslations } from "next-intl/server";
 import { STAGE_COLORS } from "@/lib/utils";
 import { BookOpen, Sparkles, Map } from "lucide-react";
 import { Reveal } from "./parallax";
-import { WorldMap, type MapNode } from "./world";
+import { type MapNode } from "./world";
+import { StageProgressMap, type StageLessonInfo } from "./StageProgressMap";
 
 /** 關卡定義（節點座標 % 對齊 stage-path 底圖的 6 個發光路點；章數改由真實資料算、不寫死）*/
 const STAGES: Array<{ stage: number; iconKey: MapNode["iconKey"]; x: number; y: number }> = [
@@ -16,8 +17,8 @@ const STAGES: Array<{ stage: number; iconKey: MapNode["iconKey"]; x: number; y: 
 ];
 
 /**
- * 之後可把 `currentStage` 換成真實使用者進度（完成到哪關）→ 自動算 done/current/locked。
- * 現在預設：第 1 關 current、其餘 unlocked（不假造鎖定限制）。
+ * 伺服器端預設狀態（未登入 / 進度載入前）：第 1 關 current、其餘 unlocked（不假造鎖定限制）。
+ * 登入者的真實進度由 <StageProgressMap> 在瀏覽器端打 /api/me/chapter-progress 覆蓋。
  */
 function stateFor(stage: number, currentStage = 1): MapNode["state"] {
   if (stage < currentStage) return "done";
@@ -25,7 +26,7 @@ function stateFor(stage: number, currentStage = 1): MapNode["state"] {
   return "unlocked";
 }
 
-export async function StageMap({ chapters = [] }: { chapters?: Array<{ stage: number | string }> }) {
+export async function StageMap({ chapters = [] }: { chapters?: Array<{ id?: number; stage: number | string; lessonCount?: number }> }) {
   const t = await getTranslations("home");
 
   // 每個 stage 的章數 = 從真實章節資料算（不寫死；DB 現有 80 章）
@@ -38,6 +39,17 @@ export async function StageMap({ chapters = [] }: { chapters?: Array<{ stage: nu
   const totalChapters = chapters.length;
   const mainTotal = STAGES.reduce((sum, s) => sum + countFor(s.stage), 0);
   const refTotal = Math.max(0, totalChapters - mainTotal);
+
+  // 每關每章課數（給 client 端算 done/current）
+  const stageLessons: StageLessonInfo[] = STAGES.map((s) => {
+    const lessonsByChapter: Record<number, number> = {};
+    for (const c of chapters) {
+      if (String(c.stage) === String(s.stage) && typeof c.id === "number") {
+        lessonsByChapter[c.id] = c.lessonCount ?? 0;
+      }
+    }
+    return { stage: s.stage, lessonsByChapter };
+  });
 
   const nodes: MapNode[] = STAGES.map((s) => ({
     id: s.stage,
@@ -64,7 +76,7 @@ export async function StageMap({ chapters = [] }: { chapters?: Array<{ stage: nu
 
         {/* 互動關卡地圖：底圖＝GPT 的 stage-path 發光路徑層(alpha)，節點＝資料驅動疊在路點上、可點進該關 */}
         <Reveal delay={0.05} className="mb-12">
-          <WorldMap nodes={nodes} image="/home/stage-path.png" aspect="aspect-[3/2]" imageObjectFit="contain" className="max-w-4xl mx-auto" />
+          <StageProgressMap nodes={nodes} stages={stageLessons} image="/home/stage-path.png" aspect="aspect-[3/2]" imageObjectFit="contain" className="max-w-4xl mx-auto" />
         </Reveal>
 
         {/* 六大關卡詳情（保留文字＝SEO / 無障礙 / 手機好讀；玻璃卡一致化）*/}

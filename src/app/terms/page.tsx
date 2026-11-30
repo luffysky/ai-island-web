@@ -8,7 +8,7 @@ export default function TermsPage() {
     <div className="max-w-3xl mx-auto px-6 py-12 prose-custom">
       <h1>使用條款</h1>
       <p className="text-sm text-fg-muted">
-        最後更新：2026 年 5 月 19 日
+        最後更新：2026 年 11 月 30 日
       </p>
 
       <p>
@@ -60,10 +60,24 @@ export default function TermsPage() {
         <li>本平台不對 AI 生成內容的準確性、適用性負責</li>
       </ul>
 
+      <h2>五之一、分身島 AI 代理（Agent）與外部帳號</h2>
+      <ul>
+        <li>分身島 Agent 依您的指示執行任務。<strong>會對外產生效果的動作</strong>（例如寄信、發文、報名、操作您的裝置）預設會先請您批准，批准後才執行</li>
+        <li>您連結的外部帳號（例如 LINE、Telegram、Discord、Google）只在您授權的範圍內使用，您可隨時在設定頁解除連結</li>
+        <li>您批准的動作及其結果由您負責；請勿用 Agent 執行違法、侵權、騷擾或違反第三方平台規則的行為</li>
+        <li>Agent 任務有執行時間與用量上限，逾時會自動中止並標示失敗</li>
+      </ul>
+
+      <h2>五之二、機會島資訊</h2>
+      <ul>
+        <li>機會島整理的補助、競賽、活動資訊來自公開來源與人工整理，報名資格、日期、獎金<strong>一律以主辦單位官網公告為準</strong></li>
+        <li>AI 產生的規則摘要、適配分析、報名素材僅供參考，不代表主辦單位立場，也不保證入選或得獎</li>
+      </ul>
+
       <h2>六、付費服務（如有）</h2>
       <ul>
         <li>付費前會清楚標示金額、扣款方式、訂閱期間</li>
-        <li>金流由第三方（Newebpay / LINE Pay / ECPay）處理</li>
+        <li>金流由第三方（Stripe / 綠界 ECPay / 藍新 Newebpay）處理、本平台不保存完整卡號</li>
         <li>數位內容性質特殊、付款後原則上不退款；如有錯誤扣款請於 7 日內聯絡客服</li>
         <li>訂閱服務可隨時取消、不影響當期權益</li>
       </ul>

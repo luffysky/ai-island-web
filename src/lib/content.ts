@@ -192,7 +192,10 @@ export async function getChapterMetas() {
   if (!FORCE_FILE) {
     try {
       const admin = createSupabaseAdmin();
-      const { data: chRows } = await admin.from('chapters').select('*');
+      // 只拉 meta 用得到的欄位（首頁 / 章節列表熱門路徑，省 egress）
+      const { data: chRows } = await admin
+        .from('chapters')
+        .select('id, slug, stage, sort_index, title, subtitle, icon, description, status, difficulty, estimated_hours, boss, updated_at');
       if (chRows && chRows.length > 0) {
         const lessonIds = await fetchAllLessons(admin, 'chapter_id');
         const counts = new Map<number, number>();
@@ -233,7 +236,10 @@ export async function getNavChapters() {
   if (!FORCE_FILE) {
     try {
       const admin = createSupabaseAdmin();
-      const { data: chRows } = await admin.from('chapters').select('*');
+      // 每頁側邊欄都會打：只拉導覽要的欄位
+      const { data: chRows } = await admin
+        .from('chapters')
+        .select('id, title, subtitle, stage, icon, difficulty, sort_index');
       if (chRows && chRows.length > 0) {
         const lessonRows = await fetchAllLessons(admin, 'id, number, title, outline, chapter_id, sort_order');
         const byCh = new Map<number, any[]>();

@@ -148,6 +148,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
       { href: "/admin/moderation/forum", label: "🗣️ 論壇審核" },
       { href: "/admin/reports", label: "🚨 檢舉收件箱" },
       { href: "/admin/breach", label: "⚠️ 安全事件" },
+      { href: "/admin/api-keys", label: "🔑 對外 API Key" },
     ],
   },
   {

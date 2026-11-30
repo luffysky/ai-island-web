@@ -3,7 +3,7 @@
 // 手機＝依 mobile.order 單欄堆疊（唯讀，不拖拉）。引擎數學全走 @/lib/widgets/grid。
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Pencil, Check, Plus, GripVertical, Trash2 } from "lucide-react";
+import { Pencil, Check, Plus, GripVertical, Trash2, Settings2 } from "lucide-react";
 import {
   GRID, breakpointForWidth, pixelSize, resolveCollisions, compactLayout,
   deriveTabletFromDesktop, deriveMobileFromDesktop, layoutHeight,
@@ -11,6 +11,7 @@ import {
 } from "@/lib/widgets/grid";
 import type { WidgetInstance } from "@/lib/widgets/types";
 import { WidgetRenderer } from "@/components/widgets/registry";
+import { WidgetSettings } from "@/components/widgets/WidgetSettings";
 
 type Catalog = { id: string; name: string; category: string; description: string }[];
 type Props = { userId: string; layout: { id: string; name: string } | null; initialInstances: WidgetInstance[]; catalog: Catalog };
@@ -22,6 +23,7 @@ export function HomeGrid({ userId, layout, initialInstances, catalog }: Props) {
   const [items, setItems] = useState<WidgetInstance[]>(initialInstances);
   const [editing, setEditing] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [settingsId, setSettingsId] = useState<string | null>(null);
   const [bp, setBp] = useState<Breakpoint>("desktop");
   const [containerW, setContainerW] = useState(1200);
   const ref = useRef<HTMLDivElement>(null);
@@ -183,6 +185,7 @@ export function HomeGrid({ userId, layout, initialInstances, catalog }: Props) {
                   {editing && !it.locked && (
                     <>
                       <div onPointerDown={(e) => onPointerDown(e, it.id, "move")} className="absolute top-1 left-1 z-10 w-7 h-7 grid place-items-center rounded-lg bg-black/50 text-white cursor-grab active:cursor-grabbing touch-none" title="拖拉移動"><GripVertical size={14} /></div>
+                      <button onClick={() => setSettingsId(it.id)} className="absolute top-1 right-9 z-10 w-7 h-7 grid place-items-center rounded-lg bg-black/50 text-white hover:bg-accent hover:text-black" title="設定" aria-label="設定"><Settings2 size={13} /></button>
                       <button onClick={() => removeWidget(it.id)} className="absolute top-1 right-1 z-10 w-7 h-7 grid place-items-center rounded-lg bg-black/50 text-white hover:bg-rose-600" title="移除"><Trash2 size={13} /></button>
                       <div onPointerDown={(e) => onPointerDown(e, it.id, "resize")} className="absolute bottom-0 right-0 z-10 w-5 h-5 cursor-nwse-resize touch-none" title="縮放"><div className="absolute bottom-1 right-1 w-2.5 h-2.5 border-r-2 border-b-2 border-black/50 dark:border-white/60" /></div>
                     </>
@@ -196,6 +199,17 @@ export function HomeGrid({ userId, layout, initialInstances, catalog }: Props) {
           )}
         </div>
       )}
+
+      {settingsId && (() => {
+        const inst = items.find((i) => i.id === settingsId);
+        return inst ? (
+          <WidgetSettings
+            instance={inst}
+            onClose={() => setSettingsId(null)}
+            onSaved={(w) => setItems((p) => p.map((i) => (i.id === w.id ? { ...i, config: w.config } : i)))}
+          />
+        ) : null;
+      })()}
 
       <p className="text-center text-[11px] text-fg-muted mt-6">
         個人儀表板 · 跨裝置同步 · 想看每日情報去 <Link href={"/daily" as any} className="text-accent hover:underline">/daily</Link>

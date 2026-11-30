@@ -81,6 +81,10 @@ const LABELS: Record<string, string> = {
   zone3: '時區三',
   zone4: '時區四',
   use24h: '24 小時制',
+  showSeconds: '顯示秒數',
+  // 擲骰
+  sides: '骰子面數',
+  count: '骰子顆數',
   // 每日情話
   phrases: '句子（一行一句）',
   // 互動小工具

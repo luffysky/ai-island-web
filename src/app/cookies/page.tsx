@@ -8,7 +8,7 @@ export default function CookiesPage() {
     <div className="max-w-3xl mx-auto px-6 py-12 prose-custom">
       <h1>Cookie 政策</h1>
       <p className="text-sm text-fg-muted">
-        最後更新：2026 年 5 月 19 日
+        最後更新：2026 年 11 月 30 日
       </p>
 
       <h2>一、什麼是 Cookie</h2>
@@ -55,13 +55,23 @@ export default function CookiesPage() {
         </thead>
         <tbody>
           <tr>
-            <td><code>theme</code></td>
+            <td><code>ai_mode</code></td>
             <td>深色 / 淺色模式偏好</td>
             <td>1 年</td>
           </tr>
           <tr>
-            <td><code>locale</code></td>
-            <td>語言偏好</td>
+            <td><code>ai_theme</code></td>
+            <td>您在主題工作室套用的主題（讓重新整理時不閃爍）</td>
+            <td>1 年</td>
+          </tr>
+          <tr>
+            <td><code>ai_bg</code></td>
+            <td>您選擇的動態背景</td>
+            <td>1 年</td>
+          </tr>
+          <tr>
+            <td><code>LOCALE</code></td>
+            <td>介面語言偏好</td>
             <td>1 年</td>
           </tr>
         </tbody>

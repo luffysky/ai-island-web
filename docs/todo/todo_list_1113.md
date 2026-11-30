@@ -1,4 +1,6 @@
-# AI 島待辦總表 2026-11-13（**現行主檔**·11/13 凌晨更新）
+# AI 島待辦總表 2026-11-13（**現行主檔**·11/30 更新）
+
+> **11/30**：做完 A1.9、A1.17、A2.1.1、A3.1、Dependabot，部分完成 A1.7、A1.8、A5.2（.ics）；sitemap 補辭典 + 機會島。升級路線圖 `docs/upgrade/upgrade_plan_1130.md`、新商業模式 `docs/business/business_model_1130.md`（🧭 拍板項有建議答案）。
 
 > 由 `todo_list_0806.md`（586 行）＋ `todo_list_0916.md` 重新整理。2026-11-13 用 4 組子代理逐項對照「程式碼 + DB + git log」核對，**只留真的還沒做的**；核對時發現「做了但沒劃掉」的列在文末〈附錄 A〉。舊檔降為歷史存查、之後只更新本檔。
 > **背景變動**：2026-11-09 已從 Zeabur 遷到 Vercel（Zeabur 2026-12-31 停運）。舊檔裡「Zeabur env / GHCR image / ENABLE_SERVER_BROWSER」相關項目全部作廢或改寫。
@@ -18,7 +20,8 @@
 - [ ] 🔴 **通路帳號**：TG BotFather token、Discord bot token + VIP role、Meta App（FB/IG/Threads 審核）、X、YT/抖音開發者。（解鎖 §B2 通路、§B3 社群發布）
 - [ ] 🔴 **搜尋金鑰加量**：Brave/Tavily key 貼 `/settings/ai-keys`。
 - [ ] 🔴 **機會島**：定期審 `/admin/opportunities/sources` 待審佇列、加信任 RSS；unverified 機會人工覆核。
-- [ ] 🔴 **安全帳號**：Owner MFA、Cloudflare WAF、開 Dependabot（repo 目前沒有 `.github/dependabot.yml`，要我加也行）、定期備份、刪除多餘 client OAuth。
+- [ ] 🔴 **安全帳號**：Owner MFA、Cloudflare WAF、~~開 Dependabot~~ ✅ 1130 已加 `.github/dependabot.yml`（到 GitHub repo Settings → Code security 確認 Dependabot alerts/updates 是開的）、定期備份、刪除多餘 client OAuth。
+- [ ] 🔴 **Google Search Console**：1130 sitemap 已補辭典 2,583 頁 + 機會島，部署後重新提交 `sitemap.xml`。
 - [ ] 🔴 **生圖素材**（卡住首頁 5 層視差、模式卡、§4.1.4 圖文解說）：五層 stage-layer 同尺寸對齊版、三隻角色去背、夜景 CTA／五模式小圖、課程操作圖 110+ 張（現 61 張）。見 `index-img.md`。
 - [ ] 🔴 **Lottie URL**：寵物 4 隻 + 訊息軍師 12 情境（`/admin/lottie-settings`，沒貼也會 fallback 動）。
 - [ ] 🔴 **實機測試**：語音代理（Android/Windows Chrome、拒權限、中英混合、popup 被擋）、手機 nav 展開透明度（`TopNav.tsx`）是否還要調。
@@ -26,6 +29,8 @@
 
 ## 🧭 需林董拍板（決定了才能動）
 
+- [ ] 🧭 **新商業模式拍板**（`docs/business/business_model_1130.md`：報名包 NT$490 / 單一 Pro NT$199 / 教室版；下面 5 項都有建議答案）。
+- [ ] 🧭 `robots.ts` 要不要讓 AI 爬蟲讀 `/dictionary`（GEO，建議要）。
 - [ ] 🧭 **付費 gating 深化**（建議單獨開對話）：①兩套 Stripe 收斂（`payments/` vs 舊 `me/checkout`+`stripe.ts`）②plus vs pro 分層真正生效 ③兩條加幣路徑收斂（`zcoin.ts` vs gamification/referral）④統一 402 gate helper。詳見記憶 `monetization-gating-map`。
 - [ ] 🧭 **付費章節**：全站目前沒有「付費章節」概念（`PaywallOverlay` 是孤兒），要不要做？
 - [ ] 🧭 **Z 幣單次購買**：運勢（每日私人推播）、訊息軍師（進階語氣包）、求職包（一次性產包）、晨報進階版——定價。
@@ -42,10 +47,10 @@
 - [x] ~~A1.3 **後台空殼**：`/admin/marketing/publish` 全是靜態卡、blog 卡連到字串 `"/admin/blog (待建)"`（死連結）→ 改名「發佈通路狀態」+ 移除死連結或補 `/admin/blog`。~~ ✅ 1113（改名、blog 指向 `/admin/blog-seed`、內部入口改走 adminHref）
 - [x] ~~A1.4 **監控**：Sentry 上線~~ ✅ 1113（org `snowrealm`、專案 `javascript-nextjs`（歐洲區）；Vercel env `NEXT_PUBLIC_SENTRY_DSN` 已設 production+preview、redeploy 後實測正式站 bundle 帶 DSN、測試事件已進 Sentry）。⬜ 可選：Sentry auth token 設 `SENTRY_AUTH_TOKEN/SENTRY_ORG=snowrealm/SENTRY_PROJECT=javascript-nextjs` → 上傳 source map 看得到原始碼行號；PostHog。
 - [ ] A1.5 **CSP 從 Report-Only 轉正式**（`next.config.mjs:65`，先看回報有沒有誤擋）。
-- [ ] A1.6 **Turnstile + 蜜罐**：註冊/登入/留言/表單（目前 0 實作；Turnstile site key 需 🔴 Cloudflare 申請）。
-- [ ] A1.7 **效能**：`select("*")` 還有 393 處 → 熱門路徑先改明確欄位；RLS 用的 `is_admin()` 改 SECURITY DEFINER + index（目前找不到定義）；平台附件上傳 OOM 檢查。
-- [~] A1.8 **法律頁更新**（1113 ✅ 隱私頁第三方服務已改 Vercel + R2、揭露自動翻譯；其餘待補）：`/privacy`（5/25）、`/terms`（5/19）、`/cookies` 補：Agent 對外動作、連結外部帳號、機會島來源、@提及、個資保存期限、自動翻譯送 Google、Vercel/R2 資料位置。
-- [ ] A1.9 v1 API key **後台**停用/輪替 UI（使用者自助頁 `/me/api-keys` 已有）。
+- [ ] A1.6 **Turnstile + 蜜罐**：註冊/登入/留言/表單（目前 0 實作；Turnstile site key 需 🔴 Cloudflare 申請）。💡 1130 建議改用 Vercel BotID（原生、不用申請外部帳號）。
+- [~] A1.7 **效能**（1130 ✅ `content.ts` 的 getChapterMetas/getNavChapters 改明確欄位）：`select("*")` 還有 393 處 → 熱門路徑先改明確欄位；RLS 用的 `is_admin()` 改 SECURITY DEFINER + index（目前找不到定義）；平台附件上傳 OOM 檢查。
+- [~] A1.8 **法律頁更新**（1113 ✅ 隱私頁第三方服務已改 Vercel + R2、揭露自動翻譯；1130 ✅ 條款加 Agent 對外動作/外部帳號/機會島來源、Cookie 頁改實際名稱、隱私頁補保存期限；剩 @提及）：`/privacy`（5/25）、`/terms`（5/19）、`/cookies` 補：Agent 對外動作、連結外部帳號、機會島來源、@提及、個資保存期限、自動翻譯送 Google、Vercel/R2 資料位置。
+- [x] ~~A1.9 v1 API key **後台**停用/輪替 UI（使用者自助頁 `/me/api-keys` 已有）。~~ ✅ 1130 `/admin/api-keys`（停用/啟用、調額度、歸零、audit log）
 - [ ] A1.10 DB schema 逐表核對 migration（`audit-db-columns.mjs` 已跑、無新破綻，剩人工逐表）。
 - [ ] A1.11 AI 成本記帳 P2–P4（語意快取推廣、路由統一、RAG/vision；embeddings/Whisper/og 殘留記帳）。
 - [ ] A1.12 測試：E2E + Smoke 擴充；Creator Island M5（tests/a11y/perf/security-review）；3D 島嶼降耗。
@@ -53,11 +58,11 @@
 - [x] ~~A1.14 **晨報防重送**：`/api/cron/daily-brief` 沒有 dedupe，重複觸發會送兩次~~ ✅ 1113 台北當日已送過就跳過（notifications 標記，同 fortune-daily）。
 - [ ] A1.15（可選）cron-job.org 剩下的 7 個排程也搬進 Vercel Schedules（要先在 cron-job.org 停掉對應 job，避免兩邊各打一次）。
 - [ ] A1.16 依賴：`package.json` `overrides.rollup = 4.61.1`（rollup 4.66.0 平台二進位不存在）——之後升級 Sentry / rollup 時移除並重驗建置。
-- [ ] A1.17 `docs/setup/cron-setup.md` 改寫成「Vercel Schedules + cron-job.org」現況（仍寫 Zeabur）。
+- [x] ~~A1.17 `docs/setup/cron-setup.md` 改寫成「Vercel Schedules + cron-job.org」現況（仍寫 Zeabur）。~~ ✅ 1130
 
 ### A2. 每日情報 / 晨報 / Widget
 - [~] A2.1 **Widget 首頁 2d**：✅ 引擎 + 8 個 widget（datetime/dice/countdown/anniversary/mini_calendar/world_clock/todo_list/breathing）+ `/home` 拖拉存 DB。缺：
-  - [ ] A2.1.1 WidgetSettings 齒輪設定（依 `config-fields.ts` 自動產表單）
+  - [x] ~~A2.1.1 WidgetSettings 齒輪設定（依 `config-fields.ts` 自動產表單）~~ ✅ 1130
   - [ ] A2.1.2 多 layout 版面管理（目前只有單一 layout）
   - [ ] A2.1.3 Phase A 補完：HabitTracker、DailyWords、Fortune、ThemeSwitcher、BackgroundControl
   - [ ] A2.1.4 Phase B 串資料：Weather、CreativeStreak、GoalTracker、DailyCard、AgentMessage
@@ -68,7 +73,7 @@
 - [ ] A2.4 晨報獨立 ⏰ 提醒塊（回診/自訂提醒；現在只有截止日提醒混在 3 件事裡）。
 
 ### A3. 首頁 / 全站 UI
-- [ ] A3.1 WorldMap/StageMap 接真實進度（`StageMap.tsx:52` `stateFor()` 用預設 `currentStage=1`）。
+- [x] ~~A3.1 WorldMap/StageMap 接真實進度（`StageMap.tsx:52` `stateFor()` 用預設 `currentStage=1`）。~~ ✅ 1130 `StageProgressMap` + `lib/stage-progress.ts`
 - [ ] A3.2 玻璃/動效外溢到章節、辭典、機會島（目前章節 0/4、辭典 0/4、機會島 1/12 頁用）——一區一區換、驗亮暗 + RWD。
 - [ ] A3.3 後台「一鍵健檢」聚合頁（health/site-audit/db-check/errors/ga4 收成首屏卡）。
 - [ ] A3.4 `/admin/strategy` 半動態：接 `competitor_snapshots` 自動追競品。
@@ -93,7 +98,7 @@
 
 ### A5. 機會島
 - [ ] A5.1 V2：AI 聊天追問、能力圖譜、推薦透明化、AI 島專屬頁。
-- [ ] A5.2 V3：練習階梯（現只有 30 秒電梯簡報 → 補 1/3/10 分）、截止日加到 Google Calendar（先做 `.ics` 下載，免 OAuth）、AI 成熟度/對手/歷屆評審分析、海報/影片腳本、學習閉環。
+- [ ] A5.2 V3：練習階梯（現只有 30 秒電梯簡報 → 補 1/3/10 分）、~~截止日加到 Google Calendar（先做 `.ics` 下載，免 OAuth）~~ ✅ 1130 .ics + Google 日曆連結、AI 成熟度/對手/歷屆評審分析、海報/影片腳本、學習閉環。
 - [ ] A5.3 雷達：PDF 規則解析 + 歷次版本 diff（現只在審核時記欄位 diff）、來源分頻（每個來源自己的抓取頻率）。
 - [ ] A5.4 機會地圖、PDF 版本頁。
 - [ ] A5.5 V5 Opportunity OS（十層機會/配對組隊/成長時間軸/Team/代報名）、Pipeline 跨島、方案分層。

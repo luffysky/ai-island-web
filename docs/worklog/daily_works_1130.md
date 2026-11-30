@@ -1,0 +1,38 @@
+# 工作日誌 · 2026-11-30
+
+> 摘要：待辦清單可直接做的工程項目一輪 + 升級盤點 + 商業模式重擬。分支 `claude/ai-island-project-upgrade-0abf6c`。
+
+## 📊 先查線上數據（影響後面所有判斷）
+
+會員 18、近 30 天新註冊 0、近 30 天活躍 2、近 30 天完成課程 0、已付款訂單 0、近 30 天 Agent 任務 0；辭典 2,583 條、機會 42 個。
+→ 功能很多但幾乎沒有使用者，升級與商業模式都改成「先分發、再收費」。
+
+## 🛠️ 待辦完成
+
+- **A3.1 首頁關卡地圖接真實進度**：`components/home/StageProgressMap.tsx`（client）打既有 `/api/me/chapter-progress`，依每章完成課數算 done / current；純函式 `lib/stage-progress.ts` + `tests/stage-progress.test.ts`。首頁維持 ISR，未登入照舊（第 1 關 current）。
+- **A2.1.1 Widget 齒輪設定**：`components/widgets/WidgetSettings.tsx`，依 zod schema（`editableConfigFields`）自動產表單 → 既有 `PATCH /api/widgets/[id]`；存檔合併原 config（陣列等通用表單不處理的欄位保留）。`config-fields.ts` 補 showSeconds/sides/count 標籤。編輯模式每個 widget 多一顆 ⚙️。
+- **A1.9 後台對外 API Key 管理**：`/admin/api-keys`（列表、搜尋、停用/啟用、調每月額度、本月用量歸零）+ `PATCH /api/admin/api-keys`（`requireAdmin`、寫 `audit_logs`）。nav「風控 & 審核」加入口。輪替＝停用舊 key、使用者自己到 `/me/api-keys` 生新的（明文只給本人一次）。
+- **A5.2（部分）機會島截止日加行事曆**：`lib/ics.ts`（RFC 5545、UTF-8 折行、全天事件、前 3/1 天提醒、Google 日曆範本連結）+ `GET /api/opportunities/[id]/ics` + 詳情頁兩顆按鈕；`tests/ics.test.ts`。
+- **A1.8 法律頁**：條款加「分身島 Agent 與外部帳號」「機會島資訊」、金流商更正為 Stripe/綠界/藍新；Cookie 頁改成實際 cookie（`ai_mode`/`ai_theme`/`ai_bg`/`LOCALE`）；隱私頁補保存期限。
+- **A1.17 `docs/setup/cron-setup.md`** 改寫成 Vercel Schedules（14 條）+ cron-job.org（8 條）現況。
+- **A1.7（部分）**：`content.ts` 的 `getChapterMetas` / `getNavChapters` 把 `chapters.select('*')` 改明確欄位（欄位已對線上 DB 驗證）。
+- **Dependabot**：`.github/dependabot.yml`（每週 minor/patch 合併一個 PR、major 不自動開、rollup 排除）。
+
+## ⬆️ 升級
+
+- **Sitemap 補辭典 + 機會島**（新發現）：原本完全沒有 `/dictionary/*`（2,583 頁）與 `/opportunities/*`；辭典用 `.range()` 分頁避開 1000 筆截斷，機會用 `last_verified_at`/`created_at`（`opportunities` 沒有 `updated_at`）。
+- 移除 `icon.tsx` / `apple-icon.tsx` 的 `runtime = "edge"`（Edge runtime 已棄用）。
+- 升級路線圖：`docs/upgrade/upgrade_plan_1130.md`（P0 分發/SEO → P1 TS7 / Next 16 / zod 4〔⚠️ config-fields 讀 zod 內部、升級會壞〕/ BotID → P2 其他 major → P3 凍結周邊功能）。
+
+## 💼 商業模式重擬
+
+`docs/business/business_model_1130.md`（不參考 0812 舊版）：免費課程+辭典負責流量；付費只留「機會報名包 NT$490」「Pro NT$199/月」「教室版 B2B」+ Z 幣補超額；90 天驗證計畫與停損條件；對 5 個 🧭 拍板項目給建議答案。定價待林董拍板才動 code。
+
+## ✅ 驗證
+
+`tsc --noEmit` ✅、`vitest run` ✅ 37 檔 267 測試、`next build` ✅。DB：本輪**沒有** migration、沒有要跑的腳本（新功能都用既有表：`api_keys_v1`、`widget_instances`、`opportunities`、`lesson_progress`、`audit_logs`）。
+
+## ⬜ 待辦（需林董）
+
+- 部署後到 Google Search Console 重新提交 `sitemap.xml`。
+- 拍板：新商業模式的方案與定價；`robots.ts` 要不要讓 AI 爬蟲讀 `/dictionary`。

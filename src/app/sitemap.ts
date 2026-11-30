@@ -21,6 +21,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/forum`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
     { url: `${SITE_URL}/blogs`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
     { url: `${SITE_URL}/career`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/dictionary`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${SITE_URL}/opportunities`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
     { url: `${SITE_URL}/leaderboard`, lastModified: now, changeFrequency: "daily", priority: 0.6 },
     { url: `${SITE_URL}/pricing`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/changelog`, lastModified: now, changeFrequency: "weekly", priority: 0.5 },
@@ -45,6 +47,46 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
+
+  // 程式辭典（2500+ 條、全站最大的長尾 SEO 資產）+ 機會島詳情頁
+  let dictionaryRoutes: MetadataRoute.Sitemap = [];
+  let opportunityRoutes: MetadataRoute.Sitemap = [];
+  try {
+    const admin = createSupabaseAdmin();
+    // PostgREST 一次最多 1000 筆 → 用 range 分頁撈滿（同 content.ts fetchAllLessons 的雷）
+    const terms: { slug: string; updated_at: string | null }[] = [];
+    for (let from = 0; from < 20000; from += 1000) {
+      const { data, error } = await admin
+        .from("dictionary_terms")
+        .select("slug, updated_at")
+        .eq("domain", "programming")
+        .order("slug")
+        .range(from, from + 999);
+      if (error || !data?.length) break;
+      terms.push(...(data as any[]));
+      if (data.length < 1000) break;
+    }
+    dictionaryRoutes = terms.map((t) => ({
+      url: `${SITE_URL}/dictionary/${encodeURIComponent(t.slug)}`,
+      lastModified: t.updated_at ? new Date(t.updated_at) : now,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    }));
+
+    const { data: opps } = await admin
+      .from("opportunities")
+      .select("id, last_verified_at, created_at")
+      .neq("status", "closed")
+      .limit(1000);
+    opportunityRoutes = ((opps as any[]) ?? []).map((o) => ({
+      url: `${SITE_URL}/opportunities/${o.id}`,
+      lastModified: o.last_verified_at || o.created_at ? new Date(o.last_verified_at || o.created_at) : now,
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
+    }));
+  } catch {
+    // DB 不通就略過、不讓 sitemap 失敗
+  }
 
   // 動態：公開部落格文章 + 用戶部落格主頁
   let blogRoutes: MetadataRoute.Sitemap = [];
@@ -108,5 +150,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // DB 暫不通也別讓 sitemap 整個失敗、靜態 + 章節先頂著
   }
 
-  return [...staticRoutes, ...courseRoutes, ...chapterRoutes, ...blogRoutes, ...forumRoutes];
+  return [...staticRoutes, ...courseRoutes, ...chapterRoutes, ...dictionaryRoutes, ...opportunityRoutes, ...blogRoutes, ...forumRoutes];
 }

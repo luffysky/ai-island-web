@@ -20,7 +20,19 @@
 
 ---
 
-## 📋 現行全部待辦（2026-11-13）
+## 🗓️ 2026-11-30 完成（劃掉保留）
+- ~~首頁關卡地圖接真實學習進度~~
+- ~~Widget 齒輪設定表單~~
+- ~~後台對外 API Key 管理（停用 / 調額度 / 歸零）~~
+- ~~機會島截止日加行事曆（.ics + Google 日曆）~~
+- ~~Sitemap 補辭典 2,583 頁 + 機會島~~
+- ~~法律頁：條款 Agent / 外部帳號 / 機會島、Cookie 實際名稱、隱私保存期限~~
+- ~~`docs/setup/cron-setup.md` 改寫成現況~~、~~Dependabot~~
+- ~~升級路線圖 `docs/upgrade/upgrade_plan_1130.md`、新商業模式 `docs/business/business_model_1130.md`~~
+
+---
+
+## 📋 現行全部待辦（2026-11-30）
 
 ### 🔴 要林董本人做
 - [ ] 金鑰輪替（Zeabur 10/14 資安事件）：Supabase / CRON_SECRET / LINE / Discord / Telegram / AI / R2 → 改 Vercel env + GitHub secrets → redeploy
@@ -31,7 +43,8 @@
 - [ ] 通路帳號：TG / Discord bot token、Meta App 審核、X、YT / 抖音開發者
 - [ ] 搜尋金鑰加量（Brave / Tavily）
 - [ ] 機會島：定期審來源待審佇列、unverified 機會人工覆核
-- [ ] 安全帳號：Owner MFA、Cloudflare WAF、Dependabot、備份、刪多餘 OAuth client
+- [ ] 安全帳號：Owner MFA、Cloudflare WAF、~~Dependabot~~（已加設定檔、確認 repo 開啟）、備份、刪多餘 OAuth client
+- [ ] 部署後到 Google Search Console 重新提交 sitemap
 - [ ] 生圖素材：首頁 5 層視差、角色去背、夜景 CTA / 模式小圖、課程操作圖 110+ 張
 - [ ] Lottie URL：寵物 4 隻 + 訊息軍師 12 情境
 - [ ] 實機測試：語音代理（Android / Windows Chrome）、手機 nav 透明度
@@ -39,6 +52,8 @@
 - [ ] （可選）Sentry auth token → 上傳 source map
 
 ### 🧭 要林董拍板
+- [ ] **新商業模式拍板**（報名包 / 單一 Pro / 教室版，見 `docs/business/business_model_1130.md`）
+- [ ] robots.ts 讓 AI 爬蟲讀 `/dictionary`？
 - [ ] 付費 gating 深化（兩套 Stripe 收斂、plus/pro 分層、加幣路徑收斂、統一 402 gate）
 - [ ] 要不要做付費章節
 - [ ] Z 幣單次購買定價（運勢 / 訊息軍師 / 求職包 / 晨報進階）
@@ -50,21 +65,21 @@
 - [ ] Turnstile + 蜜罐（需 Cloudflare site key）
 - [ ] 效能：`select("*")` 393 處、`is_admin()` SECURITY DEFINER + index
 - [~] 法律頁：~~隱私頁託管/翻譯揭露~~ ✅；terms / cookies 與 Agent 對外動作、外部帳號、個資保存期限待補
-- [ ] v1 API key 後台停用 / 輪替 UI
+- [x] ~~v1 API key 後台停用 / 輪替 UI~~
 - [ ] DB schema 逐表核對 migration
 - [ ] AI 成本記帳 P2–P4
 - [ ] 測試：E2E / Smoke 擴充、Creator Island M5、3D 島降耗
 - [ ] （可選）cron-job.org 剩下 7 個排程搬進 Vercel Schedules
 - [ ] 移除 rollup 4.61.1 覆寫（升級 Sentry / rollup 時）
-- [ ] `docs/setup/cron-setup.md` 改寫成現況
+- [x] ~~`docs/setup/cron-setup.md` 改寫成現況~~
 
 ### 🌅 每日情報 / Widget
-- [ ] Widget：齒輪設定表單、多版面、Phase A 補 5 個、Phase B 串資料 5 個、AI 島特有 6 個、Space 端同步
+- [ ] Widget：~~齒輪設定表單~~、多版面、Phase A 補 5 個、Phase B 串資料 5 個、AI 島特有 6 個、Space 端同步
 - [ ] 背景 Phase 4b：lottie 場景 + 自訂圖片上傳 + 後台
 - [ ] 晨報 LLM 天氣建議接線、獨立 ⏰ 提醒塊
 
 ### 🎨 首頁 / UI
-- [ ] StageMap 接真實學習進度
+- [x] ~~StageMap 接真實學習進度~~
 - [ ] 玻璃 / 動效外溢到章節、辭典、機會島
 - [ ] 後台一鍵健檢頁、`/admin/strategy` 半動態、後台視覺美化
 - [ ] 高流量頁 i18n 正式化（首頁、/me、/agent、/opportunities、/creator-island）
