@@ -47,7 +47,7 @@ jobs:
       # 失敗時把 HTML 報告存成 artifact、方便回看 trace / 截圖。
       - name: Upload Playwright report
         if: ${{ failure() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-report
           path: playwright-report/
