@@ -607,7 +607,7 @@
         "options": [
           {
             "value": "a",
-            "label": "Java 接案主要面向個人 SaaS 開發，學好 Spring Boot 就能獨立創業"
+            "label": "Native Image 可以讓啟動速度快 10 倍，這是個人開發者搶 Java 案件的關鍵優勢"
           },
           {
             "value": "b",
@@ -619,7 +619,7 @@
           },
           {
             "value": "d",
-            "label": "Native Image 可以讓啟動速度快 10 倍，這是個人開發者搶 Java 案件的關鍵優勢"
+            "label": "Java 接案主要面向個人 SaaS 開發，學好 Spring Boot 就能獨立創業"
           }
         ],
         "answer": "b",

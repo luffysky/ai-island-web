@@ -66,22 +66,22 @@
         "options": [
           {
             "value": "a",
-            "label": "進階教新的 SQL 語法，入門只教基本的"
+            "label": "進階要學 NoSQL，入門只用傳統 SQL"
           },
           {
             "value": "b",
-            "label": "入門教小資料量下怎麼寫 SQL，進階教大資料量 / 高流量 / 不能停機時要會的招式"
-          },
-          {
-            "value": "c",
             "label": "進階用 PostgreSQL，入門用 MySQL"
           },
           {
+            "value": "c",
+            "label": "進階教新的 SQL 語法，入門只教基本的"
+          },
+          {
             "value": "d",
-            "label": "進階要學 NoSQL，入門只用傳統 SQL"
+            "label": "入門教小資料量下怎麼寫 SQL，進階教大資料量 / 高流量 / 不能停機時要會的招式"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "進階的重點不是新語法，而是把「會寫 SELECT」升級到「100 萬筆資料下還跑很快、多人同時寫不出錯、半夜掛掉 5 分鐘救回來」——用 Index、Transaction、Replication 等招式解決現實問題。"
       }
     },
@@ -536,11 +536,11 @@
         "options": [
           {
             "value": "a",
-            "label": "Replica 資料沒有同步完、讀不到剛寫入的訂單，造成 Replication Lag"
+            "label": "Replica 已經有資料了，但 Primary 機器太忙沒有回應"
           },
           {
             "value": "b",
-            "label": "Replica 已經有資料了，但 Primary 機器太忙沒有回應"
+            "label": "Primary 會自動切換到 Replica，導致寫入失敗"
           },
           {
             "value": "c",
@@ -548,10 +548,10 @@
           },
           {
             "value": "d",
-            "label": "Primary 會自動切換到 Replica，導致寫入失敗"
+            "label": "Replica 資料沒有同步完、讀不到剛寫入的訂單，造成 Replication Lag"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "Async Replication 是 Primary 寫完立刻回應 client，才同步傳給 Replica，所以有延遲。這課特別提到「剛寫完那個 request 強制讀 Primary」是解法，說明 Async 會有 Replication Lag 問題。Sync 才是每次寫都等 Replica 確認，而 failover 和速度問題不是 Async 的主要特性。"
       }
     },
@@ -652,11 +652,11 @@
         "options": [
           {
             "value": "a",
-            "label": "再加更多 Replica 來分散讀寫"
+            "label": "改用 Partitioning 把表切成好幾塊"
           },
           {
             "value": "b",
-            "label": "改用 Partitioning 把表切成好幾塊"
+            "label": "再加更多 Replica 來分散讀寫"
           },
           {
             "value": "c",
@@ -748,18 +748,18 @@
           },
           {
             "value": "b",
-            "label": "用 const client = await pool.connect() 借出單一連線、在同一個 client 上執行 BEGIN、UPDATE、COMMIT、最後 client.release() 還回"
-          },
-          {
-            "value": "c",
             "label": "pool 會自動管理 transaction、直接用 pool.query() 執行多個語句就行"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "transaction 不需要特別處理，Connection Pool 本身就會保證多個 query 在同一個連線上"
+          },
+          {
+            "value": "d",
+            "label": "用 const client = await pool.connect() 借出單一連線、在同一個 client 上執行 BEGIN、UPDATE、COMMIT、最後 client.release() 還回"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "pool.query() 每次都會從 pool 借不同的連線，所以多個 query 會散落在不同連線上，transaction 會失效。必須用 pool.connect() 借出單一 client、在它上面執行完整的 BEGIN、DML、COMMIT，最後才 release() 還回 pool。"
       }
     },
@@ -1096,22 +1096,22 @@
         "options": [
           {
             "value": "a",
-            "label": "會鎖住整張表，服務停擺。應該用「加新欄位 → 回填資料 → 切讀寫 → 刪舊欄位」的三段式策略"
-          },
-          {
-            "value": "b",
             "label": "不會有問題，ALTER TYPE 在所有版本的 PostgreSQL 都是秒殺不鎖表的操作"
           },
           {
+            "value": "b",
+            "label": "應該先 DROP 舊欄位，再 ADD 新欄位，這樣不會 lock"
+          },
+          {
             "value": "c",
-            "label": "只會鎖一秒鐘左右，完全不用擔心，直接改就好"
+            "label": "會鎖住整張表，服務停擺。應該用「加新欄位 → 回填資料 → 切讀寫 → 刪舊欄位」的三段式策略"
           },
           {
             "value": "d",
-            "label": "應該先 DROP 舊欄位，再 ADD 新欄位，這樣不會 lock"
+            "label": "只會鎖一秒鐘左右，完全不用擔心，直接改就好"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "ALTER COLUMN TYPE 會導致整張表重寫（rewrite），在 PG 11 之前是高危險操作。正確做法是加新欄位 → 批次回填舊資料 → application 切讀寫 → 刪舊欄位，這就是課程重點的「Expand → Migrate → Contract」三段式。"
       },
       "demos": [
@@ -1270,22 +1270,22 @@
         "options": [
           {
             "value": "a",
-            "label": "今天下午 2 點（最近的備份時間）"
+            "label": "無法還原，因為 Replica 也會同步刪除"
           },
           {
             "value": "b",
-            "label": "昨天凌晨 2 點（上一次備份）"
-          },
-          {
-            "value": "c",
             "label": "今天下午 3 點（誤刪當下）"
           },
           {
+            "value": "c",
+            "label": "今天下午 2 點（最近的備份時間）"
+          },
+          {
             "value": "d",
-            "label": "無法還原，因為 Replica 也會同步刪除"
+            "label": "昨天凌晨 2 點（上一次備份）"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "沒有 WAL 歸檔的情況下，你只能還原到最近一次的 pg_dump 備份點（昨天凌晨 2 點）；中間 25 小時的資料都會掉。這就是為什麼課程強調「備份不只要做，還要搭配增量備份或 WAL」才能降低 RPO。"
       }
     },
@@ -1378,22 +1378,22 @@
         "options": [
           {
             "value": "a",
-            "label": "系統會自動拋出錯誤，防止查詢執行"
-          },
-          {
-            "value": "b",
             "label": "所有 tenant 的資料都會被一個客戶看到，造成嚴重的資料隱私洩漏"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "只有該客戶自己的資料會被查到，其他 tenant 不受影響"
+          },
+          {
+            "value": "c",
+            "label": "系統會自動拋出錯誤，防止查詢執行"
           },
           {
             "value": "d",
             "label": "資料庫會自動備份，等待管理員手動修復"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "Shared Schema 的核心風險就是如果漏寫 WHERE tenant_id，會回傳所有 tenant 的資料。這是為什麼課程特別提到「漏寫一個 WHERE tenant_id = 大災難」，以及為什麼 RLS（Row Level Security）這種自動化防護機制這麼重要。"
       }
     },
@@ -1486,7 +1486,7 @@
           },
           {
             "value": "b",
-            "label": "導入完整的 Event Sourcing，把每個變動都存成 immutable event"
+            "label": "改用 PostgreSQL LISTEN/NOTIFY，在應用層記錄所有通知"
           },
           {
             "value": "c",
@@ -1494,7 +1494,7 @@
           },
           {
             "value": "d",
-            "label": "改用 PostgreSQL LISTEN/NOTIFY，在應用層記錄所有通知"
+            "label": "導入完整的 Event Sourcing，把每個變動都存成 immutable event"
           }
         ],
         "answer": "a",

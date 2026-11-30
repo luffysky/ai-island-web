@@ -118,7 +118,10 @@ export function ReviewClient({ initialReviews }: { initialReviews: SrsReview[] }
                 className={`w-full text-left px-3 py-2 rounded-lg border text-sm transition ${style}`}
               >
                 <div className="flex items-center justify-between">
-                  <span>{opt.label}</span>
+                  <span>
+                    <span className="mr-1.5 font-mono text-xs text-fg-muted">{String(opt.value).toUpperCase()}.</span>
+                    {opt.label}
+                  </span>
                   {submitted && isThisAnswer && <Check size={16} className="text-green-400" />}
                   {submitted && isSelected && !isThisAnswer && <X size={16} className="text-red-400" />}
                 </div>

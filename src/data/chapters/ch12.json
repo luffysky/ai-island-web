@@ -154,22 +154,22 @@
         "options": [
           {
             "value": "a",
-            "label": "使用字串拼接建構 SQL 查詢，但檢查輸入是否包含 SQL 關鍵字"
+            "label": "在查詢前把輸入用單引號括起來，防止特殊字元被執行"
           },
           {
             "value": "b",
-            "label": "使用 Prepared Statement（參數化查詢），把 SQL 指令和資料分開傳遞"
-          },
-          {
-            "value": "c",
             "label": "直接使用 ORM，就不用擔心任何注入問題"
           },
           {
+            "value": "c",
+            "label": "使用字串拼接建構 SQL 查詢，但檢查輸入是否包含 SQL 關鍵字"
+          },
+          {
             "value": "d",
-            "label": "在查詢前把輸入用單引號括起來，防止特殊字元被執行"
+            "label": "使用 Prepared Statement（參數化查詢），把 SQL 指令和資料分開傳遞"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "Prepared Statement 是防護 SQL Injection 的根本做法——資料庫會先編譯 SQL 結構，再接收參數值，讓輸入無法當成指令執行。其他方式都不夠安全：字串拼接即使檢查也容易遺漏、ORM 雖安全但不是萬能、單引號也能被繞過。"
       }
     },
@@ -242,15 +242,15 @@
           },
           {
             "value": "b",
-            "label": "因為 dangerouslySetInnerHTML 會讓伺服器的資料庫被清空"
-          },
-          {
-            "value": "c",
             "label": "因為使用 dangerouslySetInnerHTML 會導致網站載入速度變慢"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "因為這樣會把使用者的帳號密碼傳給攻擊者"
+          },
+          {
+            "value": "d",
+            "label": "因為 dangerouslySetInnerHTML 會讓伺服器的資料庫被清空"
           }
         ],
         "answer": "a",
@@ -326,18 +326,18 @@
           },
           {
             "value": "b",
-            "label": "你的瀏覽器在登入狀態下，會自動幫跨站請求帶上 cookie，導致銀行無法分辨是真的你還是攻擊者"
+            "label": "攻擊者可以修改你電腦裡的 cookie 內容"
           },
           {
             "value": "c",
-            "label": "銀行的網站程式碼有漏洞，無法識別惡意請求"
+            "label": "你的瀏覽器在登入狀態下，會自動幫跨站請求帶上 cookie，導致銀行無法分辨是真的你還是攻擊者"
           },
           {
             "value": "d",
-            "label": "攻擊者可以修改你電腦裡的 cookie 內容"
+            "label": "銀行的網站程式碼有漏洞，無法識別惡意請求"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "CSRF 之所以能成功，就是因為瀏覽器的自動帶 cookie 機制——即使請求來自惡意網站，瀏覽器還是會自動附上你在銀行的登入 cookie，讓銀行誤認為是你本人發出的請求。"
       }
     },
@@ -406,22 +406,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用 bcrypt 的 cost factor 設 12，每個密碼產生不同的 salt"
+            "label": "自己寫一個加密演算法，比 bcrypt 更快更安全"
           },
           {
             "value": "b",
-            "label": "用 MD5 加密密碼後存進資料庫，因為 MD5 被廣泛使用很穩定"
-          },
-          {
-            "value": "c",
             "label": "明文存密碼但設定資料庫只有 admin 才能存取"
           },
           {
+            "value": "c",
+            "label": "用 bcrypt 的 cost factor 設 12，每個密碼產生不同的 salt"
+          },
+          {
             "value": "d",
-            "label": "自己寫一個加密演算法，比 bcrypt 更快更安全"
+            "label": "用 MD5 加密密碼後存進資料庫，因為 MD5 被廣泛使用很穩定"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "bcrypt 是業界標準的密碼雜湊方案，cost factor 12 提供適當的防護強度（約 250ms），每次雜湊會自動使用不同的 salt 防止彩虹表攻擊。MD5 和明文儲存都是絕對禁止，自己發明加密則會引入安全漏洞。"
       }
     },
@@ -486,7 +486,7 @@
         "options": [
           {
             "value": "a",
-            "label": "把 JWT 存放在 localStorage，這樣登出時可以直接刪除它"
+            "label": "改用非對稱加密（RS256）而不是 HMAC（HS256），這樣 token 就能被撤銷"
           },
           {
             "value": "b",
@@ -494,7 +494,7 @@
           },
           {
             "value": "c",
-            "label": "改用非對稱加密（RS256）而不是 HMAC（HS256），這樣 token 就能被撤銷"
+            "label": "把 JWT 存放在 localStorage，這樣登出時可以直接刪除它"
           },
           {
             "value": "d",
@@ -994,7 +994,7 @@
         "options": [
           {
             "value": "a",
-            "label": "登入成功是 Authentication，刪除文章的權限檢查是 Authorization"
+            "label": "兩個都是 Authentication"
           },
           {
             "value": "b",
@@ -1002,14 +1002,14 @@
           },
           {
             "value": "c",
-            "label": "兩個都是 Authentication"
+            "label": "兩個都是 Authorization"
           },
           {
             "value": "d",
-            "label": "兩個都是 Authorization"
+            "label": "登入成功是 Authentication，刪除文章的權限檢查是 Authorization"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "Authentication 是驗證「你是誰」（登入確認身分），Authorization 是檢查「你能做什麼」（確認是否有權限刪除）。登入成功證明小明身分，但不代表他能刪除別人的文章，需要額外的權限檢查。"
       }
     },
@@ -1181,22 +1181,22 @@
         "options": [
           {
             "value": "a",
-            "label": "使用 npm audit 定期掃描漏洞"
+            "label": "用 Docker 隔離開發環境"
           },
           {
             "value": "b",
-            "label": "在 package.json 裡鎖死套件版本（例如 \"express\": \"4.18.2\"），並提交 package-lock.json"
-          },
-          {
-            "value": "c",
             "label": "只安裝 GitHub stars 數最多的套件"
           },
           {
+            "value": "c",
+            "label": "使用 npm audit 定期掃描漏洞"
+          },
+          {
             "value": "d",
-            "label": "用 Docker 隔離開發環境"
+            "label": "在 package.json 裡鎖死套件版本（例如 \"express\": \"4.18.2\"），並提交 package-lock.json"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "鎖死版本 + lock file 能確保所有人裝到的套件版本完全一樣，就算原作者偷偷發布惡意新版本也不會自動更新到你的專案。audit 只能檢測已知漏洞、Docker 只是隔離環境、stars 多也無法防止 maintainer 帳號被駭。"
       },
       "demos": [
@@ -1571,22 +1571,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為它直接攻擊人的信任和心理，而不是靠複雜的技術漏洞"
+            "label": "因為防火牆和加密技術都無法防止"
           },
           {
             "value": "b",
-            "label": "因為駭客的技術水準遠高於公司的防護系統"
+            "label": "因為它直接攻擊人的信任和心理，而不是靠複雜的技術漏洞"
           },
           {
             "value": "c",
-            "label": "因為員工永遠無法區分真假信件"
+            "label": "因為駭客的技術水準遠高於公司的防護系統"
           },
           {
             "value": "d",
-            "label": "因為防火牆和加密技術都無法防止"
+            "label": "因為員工永遠無法區分真假信件"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "課程強調『人才是最弱的一環』，駭客利用欺騙、假冒身份等心理手法，讓員工自願交出密碼或資訊，而非攻擊技術層面。其他選項都過度絕對化或沒抓到社交工程的核心特點。"
       },
       "demos": [
@@ -1707,22 +1707,22 @@
         "options": [
           {
             "value": "a",
-            "label": "傳統只相信防火牆，Zero Trust 則完全不用防火牆"
+            "label": "傳統會監控內部流量，Zero Trust 完全不監控"
           },
           {
             "value": "b",
-            "label": "傳統認為進入公司網路後就可信任，Zero Trust 則是每次存取都要驗證"
-          },
-          {
-            "value": "c",
             "label": "傳統使用密碼，Zero Trust 只能用生物辨識"
           },
           {
+            "value": "c",
+            "label": "傳統認為進入公司網路後就可信任，Zero Trust 則是每次存取都要驗證"
+          },
+          {
             "value": "d",
-            "label": "傳統會監控內部流量，Zero Trust 完全不監控"
+            "label": "傳統只相信防火牆，Zero Trust 則完全不用防火牆"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "Zero Trust 的核心概念就是「沒有信任的網路」——即使在公司內部也不預設信任，而是每個 request 都要驗證。傳統則是以防火牆為界，進來就視為安全。其他選項都扭曲了兩者的差異。"
       },
       "demos": [
@@ -2223,22 +2223,22 @@
         "options": [
           {
             "value": "a",
-            "label": "資料最小化原則——只應該收集必要的資料"
+            "label": "儲存限制原則——資料保存時間太長"
           },
           {
             "value": "b",
-            "label": "透明原則——沒有在 Privacy Policy 說明"
+            "label": "資料最小化原則——只應該收集必要的資料"
           },
           {
             "value": "c",
-            "label": "儲存限制原則——資料保存時間太長"
+            "label": "透明原則——沒有在 Privacy Policy 說明"
           },
           {
             "value": "d",
             "label": "完整性原則——沒有加密保護使用者資料"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "GDPR 的『資料最小化』要求只收集必要的資料，多收電話號碼但不使用，就違反了這個原則。其他選項雖然也是 GDPR 要求，但不是這個案例的核心問題。"
       },
       "demos": [

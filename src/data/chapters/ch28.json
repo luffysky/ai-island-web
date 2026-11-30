@@ -145,11 +145,11 @@
         "options": [
           {
             "value": "a",
-            "label": "Requests + BeautifulSoup"
+            "label": "Playwright + BeautifulSoup"
           },
           {
             "value": "b",
-            "label": "Playwright + BeautifulSoup"
+            "label": "Requests + BeautifulSoup"
           },
           {
             "value": "c",
@@ -160,7 +160,7 @@
             "label": "BeautifulSoup 就夠了，不需要 Requests"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "這是典型的靜態 HTML 爬蟲場景——資料在 view source 就看得到，用 Requests 抓網頁、BeautifulSoup 解析 HTML 就能 3-5 行搞定。Playwright 是用來處理需要 JS 才能載入的動態頁面，這裡用不到。"
       }
     },
@@ -369,22 +369,22 @@
         "options": [
           {
             "value": "a",
-            "label": "直接加上 User-Agent header 和 Referer，應該就能繞過"
-          },
-          {
-            "value": "b",
-            "label": "用 Playwright 自動執行 JavaScript，或用 cloudscraper 套件來破解"
-          },
-          {
-            "value": "c",
             "label": "增加 sleep 時間到 10 秒以上，等對方放鬆警惕再爬"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "馬上改用 IP 池輪流切換 IP，這樣就不會被擋"
+          },
+          {
+            "value": "c",
+            "label": "直接加上 User-Agent header 和 Referer，應該就能繞過"
+          },
+          {
+            "value": "d",
+            "label": "用 Playwright 自動執行 JavaScript，或用 cloudscraper 套件來破解"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "JS Challenge 是網站用 JavaScript 程式來驗證訪客身份，光改 UA / Referer 或調整頻率無法繞過。需要用能實際執行 JavaScript 的工具（Playwright）或專門針對 Cloudflare 的套件（cloudscraper）才行。"
       }
     },
@@ -445,22 +445,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用免費 Proxy 服務，完全不花錢"
-          },
-          {
-            "value": "b",
             "label": "多個 Proxy IP 輪流發 request，避免單一 IP 被識別"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "加大 sleep 時間，降低請求速度就不會被擋"
+          },
+          {
+            "value": "c",
+            "label": "用免費 Proxy 服務，完全不花錢"
           },
           {
             "value": "d",
             "label": "改用 VPN，這樣 IP 就不會被限制"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "這課的核心就是『用多個 IP 輪流發 request 避免被封』。免費 proxy 不穩且有風險、加大 sleep 只能延遲但不是根本解、VPN 也容易被識別。正確答案是用 IP 池/Proxy 輪詢。"
       }
     },
@@ -569,22 +569,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用 @retry 裝飾器自動重試失敗的請求，並用 requests-cache 快取 HTTP 回應，這樣既能處理失敗、又不會重複打 server"
-          },
-          {
-            "value": "b",
-            "label": "用 requests 的 Session 物件並設定 max_retries，就能自動重試和快取所有回應"
-          },
-          {
-            "value": "c",
             "label": "用迴圈手動重試每個失敗請求，再用檔案存本地備份資料"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "改用另一個爬蟲套件會更快，requests 和 BeautifulSoup 只適合學習用"
+          },
+          {
+            "value": "c",
+            "label": "用 @retry 裝飾器自動重試失敗的請求，並用 requests-cache 快取 HTTP 回應，這樣既能處理失敗、又不會重複打 server"
+          },
+          {
+            "value": "d",
+            "label": "用 requests 的 Session 物件並設定 max_retries，就能自動重試和快取所有回應"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "這課教的「生產級」寫法的核心就是：用 @retry 裝飾器處理暫時性失敗（指數退避重試），用 requests-cache 快取回應避免重複打 server。Session 物件主要用來持久化 cookie，不是為了重試；手動迴圈不夠專業；說 requests 只能學習用也不符合課程的「生產級」精神。"
       }
     },
@@ -645,7 +645,7 @@
           },
           {
             "value": "b",
-            "label": "用 CrawlSpider + Rule，分別定義商品頁面和分類頁面的 pattern，讓框架自動跟連結並呼叫對應的 callback"
+            "label": "用基礎 Spider + custom_settings 調高並發數，這樣速度快就不用管連結邏輯"
           },
           {
             "value": "c",
@@ -653,10 +653,10 @@
           },
           {
             "value": "d",
-            "label": "用基礎 Spider + custom_settings 調高並發數，這樣速度快就不用管連結邏輯"
+            "label": "用 CrawlSpider + Rule，分別定義商品頁面和分類頁面的 pattern，讓框架自動跟連結並呼叫對應的 callback"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "CrawlSpider 的核心設計就是透過 Rule + LinkExtractor 自動比對 URL pattern，分別觸發不同的 callback 方法，省掉手動 follow 邏輯。這正是 Scrapy 相比 requests + BS4 的優勢——production 級的自動化爬蟲。"
       }
     },
@@ -721,18 +721,18 @@
           },
           {
             "value": "b",
-            "label": "用 Trace Viewer 看 trace.zip 的截圖、DOM 和 Network 紀錄"
-          },
-          {
-            "value": "c",
             "label": "用 Async 並發模式重新跑一次"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "用 Semaphore 限制並發數後重跑"
+          },
+          {
+            "value": "d",
+            "label": "用 Trace Viewer 看 trace.zip 的截圖、DOM 和 Network 紀錄"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "Trace Viewer 就是為了 debug production 問題而設計——它記錄每個 step 的截圖、DOM 快照和 Network 請求，讓你快速看出程式掛在哪裡。Codegen 是用來快速寫 code、Async 和 Semaphore 是性能優化，都不能幫你 debug。"
       }
     },
@@ -953,7 +953,7 @@
         "options": [
           {
             "value": "a",
-            "label": "用 CSV，因為它最簡單，什麼資料都能存"
+            "label": "用 PostgreSQL 或 MongoDB，因為資料量大、需要多人共用或更強大的查詢能力"
           },
           {
             "value": "b",
@@ -961,14 +961,14 @@
           },
           {
             "value": "c",
-            "label": "用 PostgreSQL 或 MongoDB，因為資料量大、需要多人共用或更強大的查詢能力"
+            "label": "用 CSV，因為它最簡單，什麼資料都能存"
           },
           {
             "value": "d",
             "label": "用 JSONL，因為只是爬蟲初期，之後再考慮搬到資料庫"
           }
         ],
-        "answer": "c",
+        "answer": "a",
         "explanation": "150 萬筆已超過 SQLite 的舒適區（<100 萬），需要伺服器級資料庫。PostgreSQL（多人、production）或 MongoDB（靈活結構）才是這個量級的正確選擇。CSV 會開不起來，JSONL 只適合存檔案、不適合頻繁查詢分析。"
       }
     },
@@ -1021,22 +1021,22 @@
         "options": [
           {
             "value": "a",
-            "label": "httpx 會自動限制並發、不會有問題"
-          },
-          {
-            "value": "b",
-            "label": "對方網站可能認為你在攻擊、擋掉你的 request"
-          },
-          {
-            "value": "c",
             "label": "asyncio.gather 會自動失敗重試、速度會變慢"
           },
           {
-            "value": "d",
+            "value": "b",
+            "label": "httpx 會自動限制並發、不會有問題"
+          },
+          {
+            "value": "c",
             "label": "你的電腦網路卡會爆掉、無法傳送 100 個 request"
+          },
+          {
+            "value": "d",
+            "label": "對方網站可能認為你在攻擊、擋掉你的 request"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "課程明確說明要用 asyncio.Semaphore 限制並發（同時最多 10 個）來避免「打爆對方」。直接無限並發會被對方視為攻擊而擋掉，這是為什麼業界經驗值是根據對方反爬強度調整並發數（5-10 或 1-3）。"
       }
     },
@@ -1169,22 +1169,22 @@
         "options": [
           {
             "value": "a",
-            "label": "cron、因為最簡單、成本最低"
-          },
-          {
-            "value": "b",
             "label": "APScheduler 或 Prefect、因為爬蟲數量在 5-20 個範圍內"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "Airflow、因為數量多於 5 個就應該用業界標準工具"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "自己寫迴圈 while True 搭配 sleep、最客製化"
+          },
+          {
+            "value": "d",
+            "label": "cron、因為最簡單、成本最低"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "課程明確提出：1-3 個爬蟲用 cron、5-20 個用 APScheduler / Prefect、20+ 個或多步驟 pipeline 才上 Airflow。8 個爬蟲落在 5-20 區間，所以應選 APScheduler 或 Prefect，既避免 cron 複雜度、也不過度設計用 Airflow。"
       }
     },
@@ -1245,7 +1245,7 @@
         "options": [
           {
             "value": "a",
-            "label": "繼續看其他 request，因為這個不是 API"
+            "label": "這一定是假 API，放棄爬這個網站"
           },
           {
             "value": "b",
@@ -1253,14 +1253,14 @@
           },
           {
             "value": "c",
-            "label": "這一定是假 API，放棄爬這個網站"
+            "label": "繼續看其他 request，因為這個不是 API"
           },
           {
             "value": "d",
             "label": "加上 User-Agent 再試一次，應該就會變成 JSON"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程強調要找回傳 JSON 格式、Content-Type 是 application/json 的 request 才是 API。如果 Response 是 HTML，就代表這個不是 API endpoint，應該繼續篩選其他 request。User-Agent 或加 header 改變不了回傳格式本質。"
       }
     },
@@ -1313,22 +1313,22 @@
         "options": [
           {
             "value": "a",
-            "label": "清理（data cleaning）——把爬下來的髒資料轉成可以分析的格式"
-          },
-          {
-            "value": "b",
-            "label": "正規化（normalization）——統一所有資料的單位和樣式"
-          },
-          {
-            "value": "c",
             "label": "驗證（validation）——檢查資料有沒有錯誤和重複"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "編碼（encoding）——把文字轉成電腦能看懂的代碼"
+          },
+          {
+            "value": "c",
+            "label": "正規化（normalization）——統一所有資料的單位和樣式"
+          },
+          {
+            "value": "d",
+            "label": "清理（data cleaning）——把爬下來的髒資料轉成可以分析的格式"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "課文明確說「爬下來是字串『NT$ 1,299』、要轉 float」，就是清理的例子。清理是爬蟲→分析的必要中間步驟，把原始資料變成能做 groupby、計算的乾淨格式。"
       }
     },
@@ -1465,22 +1465,22 @@
         "options": [
           {
             "value": "a",
-            "label": "使用 Bright Data 的 Residential Proxy，因為它是全球第一、品質最好"
-          },
-          {
-            "value": "b",
             "label": "先用 ScraperAPI（$49/月），等規模變大再換 Smartproxy"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "自己架設 Datacenter Proxy 伺服器，成本最低"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "使用 IPRoyal 的按流量計費方案，這樣最彈性"
+          },
+          {
+            "value": "d",
+            "label": "使用 Bright Data 的 Residential Proxy，因為它是全球第一、品質最好"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "課文明確寫『indie 推薦：先用 ScraperAPI（$49/月、不用管 proxy 池）、規模大才換 Smartproxy』。ScraperAPI 的優勢是一個 API 解決一切、最簡單，適合剛起步的獨立開發者；其他選項要麼成本過高、要麼不符合規模。"
       }
     },
@@ -1541,11 +1541,11 @@
         "options": [
           {
             "value": "a",
-            "label": "裝 Sentry 監控 + 設定好 DSN，這樣 exception 自動上報、你會收到通知"
+            "label": "多寫幾個 try/except、捕捉所有錯誤就夠了"
           },
           {
             "value": "b",
-            "label": "多寫幾個 try/except、捕捉所有錯誤就夠了"
+            "label": "只用 requests retry 機制、不用額外監控工具"
           },
           {
             "value": "c",
@@ -1553,10 +1553,10 @@
           },
           {
             "value": "d",
-            "label": "只用 requests retry 機制、不用額外監控工具"
+            "label": "裝 Sentry 監控 + 設定好 DSN，這樣 exception 自動上報、你會收到通知"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "這課重點就是『24/7 監控 + 立刻通知』。光寫 try/except 或 retry 只能讓爬蟲自己恢復，但無法讓你知道出問題了。Sentry 才是業界標配監控方案，會自動捕捉 exception 並通知你，確保 production 環境出狀況時你立刻發現。"
       }
     },
@@ -1621,22 +1621,22 @@
         "options": [
           {
             "value": "a",
-            "label": "pdfplumber，因為它的表格識別最準、能自動辨識列和欄"
-          },
-          {
-            "value": "b",
             "label": "PyPDF2，因為它是最常用的 PDF 處理套件"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "PyMuPDF，因為它速度最快，適合大量 PDF"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "pandas，直接用 pd.read_pdf() 最方便"
+          },
+          {
+            "value": "d",
+            "label": "pdfplumber，因為它的表格識別最準、能自動辨識列和欄"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "課程明確說明 pdfplumber 是『最強的 PDF 處理套件』，特別強調『表格識別最準』，而 PyMuPDF 雖然速度快但文字位置抓不準。pandas 沒有原生 read_pdf 功能，PyPDF2 則沒有特別優勢。"
       }
     },
@@ -1849,22 +1849,22 @@
         "options": [
           {
             "value": "a",
-            "label": "一次性接案，因為單價高達 NT$5,000-30,000，可以快速賺錢"
-          },
-          {
-            "value": "b",
-            "label": "持續監控（月費），因為收入比一次性接案穩定，但網站一改版就要修，是持續工作"
-          },
-          {
-            "value": "c",
             "label": "SaaS 工具，因為用戶數量越多、月收入上限最高"
           },
           {
-            "value": "d",
+            "value": "b",
+            "label": "一次性接案，因為單價高達 NT$5,000-30,000，可以快速賺錢"
+          },
+          {
+            "value": "c",
             "label": "顧問/教學，因為時薪最高可達 NT$3,000/hr"
+          },
+          {
+            "value": "d",
+            "label": "持續監控（月費），因為收入比一次性接案穩定，但網站一改版就要修，是持續工作"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "課程核心強調「持續監控是最划算的模式」——每月收費、持續維護，收入比一次性接案穩定。相比一次性接案（只賺一次）和需要大量用戶的 SaaS，月費模式比較容易累積穩定收入；但它不是被動收入，實際金額也因人而異、不做保證。"
       },
       "demos": [

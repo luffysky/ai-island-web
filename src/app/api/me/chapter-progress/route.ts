@@ -24,7 +24,8 @@ export async function GET() {
   const progress: Record<number, number> = {};
   for (const row of ((data ?? []) as any[])) {
     const cid = Number(row.chapter_id);
-    if (!cid) continue;
+    // Ch00（環境準備）的 id 是 0 → 不能用 !cid 判斷
+    if (!Number.isInteger(cid) || cid < 0) continue;
     progress[cid] = (progress[cid] ?? 0) + 1;
   }
   return NextResponse.json({ progress });

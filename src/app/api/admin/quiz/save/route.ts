@@ -7,7 +7,7 @@ export async function POST(req: NextRequest) {
   if (!gate.ok) return gate.response;
 
   const { chapterId, quiz } = await req.json();
-  if (!chapterId || !quiz) return NextResponse.json({ error: "missing" }, { status: 400 });
+  if (chapterId === undefined || chapterId === null || chapterId === "" || !quiz) return NextResponse.json({ error: "missing" }, { status: 400 });
 
   const admin = createSupabaseAdmin();
   const { error } = await admin.from("chapter_quizzes").upsert({

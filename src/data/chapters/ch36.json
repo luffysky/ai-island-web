@@ -415,22 +415,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Laravel + Livewire + Filament"
+            "label": "Laravel + Vapor + AWS Lambda"
           },
           {
             "value": "b",
-            "label": "Laravel + Inertia + Vue 搭 React"
-          },
-          {
-            "value": "c",
             "label": "Laravel + Octane + Swoole"
           },
           {
+            "value": "c",
+            "label": "Laravel + Inertia + Vue 搭 React"
+          },
+          {
             "value": "d",
-            "label": "Laravel + Vapor + AWS Lambda"
+            "label": "Laravel + Livewire + Filament"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "Filament 是快速建 admin 後台的工具，Livewire 適合表單互動，兩者組合最適合中小企業的後台系統。Inertia+Vue 適合高互動 SPA，Octane 和 Vapor 主要是性能/部署優化，不是開發效率的主要考量。"
       }
     },
@@ -635,7 +635,7 @@
         "options": [
           {
             "value": "a",
-            "label": "讓你用 PHP 寫互動式 UI，不需要寫 JavaScript"
+            "label": "提升 PHP 執行效能到 10 倍，使用 Swoole 引擎"
           },
           {
             "value": "b",
@@ -647,10 +647,10 @@
           },
           {
             "value": "d",
-            "label": "提升 PHP 執行效能到 10 倍，使用 Swoole 引擎"
+            "label": "讓你用 PHP 寫互動式 UI，不需要寫 JavaScript"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "Livewire 的核心特色就是讓開發者用純 PHP 寫全棧應用，點擊按鈕自動 AJAX 後端更新、不用寫 JS。自動生成後台是 Filament 的功能、一鍵部署是 Forge 的功能、10 倍效能提升是 Octane 的功能。"
       }
     },
@@ -759,22 +759,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用 {{ $name }} 在 Blade 模板中顯示，Laravel 會自動防護 XSS"
-          },
-          {
-            "value": "b",
             "label": "用 {!! $name !!} 在 Blade 中顯示，這樣最快"
           },
           {
+            "value": "b",
+            "label": "用 {{ $name }} 在 Blade 模板中顯示，Laravel 會自動防護 XSS"
+          },
+          {
             "value": "c",
-            "label": "直接在 PHP 中 echo $_GET['name']，簡單直接"
+            "label": "用 eval() 來動態處理使用者輸入的名字"
           },
           {
             "value": "d",
-            "label": "用 eval() 來動態處理使用者輸入的名字"
+            "label": "直接在 PHP 中 echo $_GET['name']，簡單直接"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "{{ }} 是 Blade 的自動 escape 語法，會自動呼叫 htmlspecialchars() 防護 XSS；{!! !!} 不 escape（只用於信任的 HTML）；直接 echo $_GET 會被注入；eval() 是遠端代碼執行漏洞，絕對禁用。"
       },
       "demos": [

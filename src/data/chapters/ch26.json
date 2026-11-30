@@ -73,22 +73,22 @@
         "options": [
           {
             "value": "a",
-            "label": "把整行「$ uv run hello.py」全部打進去，包括 $ 符號"
-          },
-          {
-            "value": "b",
-            "label": "只打「uv run hello.py」，$ 不用打，那是終端機準備好的提示符號"
-          },
-          {
-            "value": "c",
             "label": "打進編輯器的 .py 檔裡，然後按存檔"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "先把這行寫進程式檔，再去終端機執行"
+          },
+          {
+            "value": "c",
+            "label": "只打「uv run hello.py」，$ 不用打，那是終端機準備好的提示符號"
+          },
+          {
+            "value": "d",
+            "label": "把整行「$ uv run hello.py」全部打進去，包括 $ 符號"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "$ 是終端機的提示符號，代表電腦已經準備好，不是要你打的字。這課重點就在分清楚「什麼時候打終端機、什麼時候寫進檔案」，以及不要把提示符號當成指令的一部分。"
       }
     },
@@ -129,22 +129,22 @@
         "options": [
           {
             "value": "a",
-            "label": "ls -la"
-          },
-          {
-            "value": "b",
             "label": "Get-ChildItem -Force"
           },
           {
+            "value": "b",
+            "label": "pwd"
+          },
+          {
             "value": "c",
-            "label": "dir -la"
+            "label": "ls -la"
           },
           {
             "value": "d",
-            "label": "pwd"
+            "label": "dir -la"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "Windows PowerShell 的 ls 是 Get-ChildItem 的別名，但不支援 GNU flags（-la）。要看隱藏檔案要用 Get-ChildItem -Force 或簡寫 gci -Force。pwd 是看當前路徑，不是列出檔案；-la flags 是 Mac/Linux 才支援的。"
       }
     },
@@ -272,22 +272,22 @@
         "options": [
           {
             "value": "a",
-            "label": "VS Code + Python 擴充套件"
+            "label": "直接用 REPL 一行一行寫"
           },
           {
             "value": "b",
-            "label": "Google Colab（因為它支援所有平台）"
+            "label": "VS Code + Python 擴充套件"
           },
           {
             "value": "c",
-            "label": "直接用 REPL 一行一行寫"
+            "label": "Google Colab（因為它支援所有平台）"
           },
           {
             "value": "d",
             "label": "Vim，因為它是業界標準"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "課程在 2026 推薦中明確指出：一般寫程式應該用 VS Code + Cursor。VS Code 免費、全平台、業界最多人用，是新手最佳選擇。Colab 是用來學習和試 GPU，REPL 是快速測試，Vim 是老手用。"
       }
     },
@@ -360,7 +360,7 @@
           },
           {
             "value": "b",
-            "label": "REPL 只能做簡單計算，複雜程式一定要寫進檔案才能執行"
+            "label": "寫進檔案執行速度比 REPL 快，所以學習時應該直接寫檔案"
           },
           {
             "value": "c",
@@ -368,7 +368,7 @@
           },
           {
             "value": "d",
-            "label": "寫進檔案執行速度比 REPL 快，所以學習時應該直接寫檔案"
+            "label": "REPL 只能做簡單計算，複雜程式一定要寫進檔案才能執行"
           }
         ],
         "answer": "a",
@@ -486,23 +486,23 @@
         "question": "執行 `s = \"hi\"` 後再執行 `s.upper()`、然後 `print(s)`、會印出什麼？",
         "options": [
           {
-            "label": "HI",
+            "label": "hi",
             "value": "a"
           },
           {
-            "label": "hi",
+            "label": "HI",
             "value": "b"
           },
           {
-            "label": "報錯",
+            "label": "None",
             "value": "c"
           },
           {
-            "label": "None",
+            "label": "報錯",
             "value": "d"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "字串不可變、`s.upper()` 只回傳新字串 'HI' 但沒被接住、s 仍是 'hi'。要 `s = s.upper()` 才會變。"
       },
       "playgrounds": [
@@ -572,22 +572,22 @@
         "options": [
           {
             "value": "a",
-            "label": "fruits[1:3]"
+            "label": "fruits[2:3]"
           },
           {
             "value": "b",
-            "label": "fruits[1:4]"
-          },
-          {
-            "value": "c",
             "label": "fruits[1:]"
           },
           {
+            "value": "c",
+            "label": "fruits[1:3]"
+          },
+          {
             "value": "d",
-            "label": "fruits[2:3]"
+            "label": "fruits[1:4]"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "List 的切片 `[start:end]` 是「包含 start、不包含 end」。香蕉在位置 1、葡萄在位置 3，所以 `fruits[1:3]` 會取到位置 1 和 2（香蕉和橘子），符合題意。"
       }
     },
@@ -788,7 +788,7 @@
         "options": [
           {
             "value": "a",
-            "label": "*args 收位置參數打包成 tuple、**kwargs 收關鍵字參數打包成 dict"
+            "label": "*args 比 **kwargs 更常用、所以一定要先寫"
           },
           {
             "value": "b",
@@ -800,10 +800,10 @@
           },
           {
             "value": "d",
-            "label": "*args 比 **kwargs 更常用、所以一定要先寫"
+            "label": "*args 收位置參數打包成 tuple、**kwargs 收關鍵字參數打包成 dict"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "課文明確說明：*args 收所有「位置參數」打包成 tuple、**kwargs 收所有「關鍵字參數」打包成 dict，這就是兩者的根本區別。其他選項都是對兩者機制的誤解。"
       }
     },
@@ -854,15 +854,15 @@
             "value": "a"
           },
           {
-            "label": "該避免用 return；正式關鍵字是 import",
+            "label": "該避免用區域變數；正式關鍵字是 def",
             "value": "b"
           },
           {
-            "label": "該避免用區域變數；正式關鍵字是 def",
+            "label": "沒有任何方法可以修改外層變數",
             "value": "c"
           },
           {
-            "label": "沒有任何方法可以修改外層變數",
+            "label": "該避免用 return；正式關鍵字是 import",
             "value": "d"
           }
         ],
@@ -1016,22 +1016,22 @@
         "options": [
           {
             "value": "a",
-            "label": "with open(\"config.txt\", \"r\", encoding=\"utf-8\") as f:\n    content = f.read()"
-          },
-          {
-            "value": "b",
             "label": "with open(\"config.txt\", \"r\") as f:\n    content = f.read()\nf.close()"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "f = open(\"config.txt\", \"r\", encoding=\"utf-8\")\ncontent = f.read()"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "with open(\"config.txt\", \"w\", encoding=\"utf-8\") as f:\n    content = f.read()"
+          },
+          {
+            "value": "d",
+            "label": "with open(\"config.txt\", \"r\", encoding=\"utf-8\") as f:\n    content = f.read()"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "Windows 預設編碼不是 utf-8，讀中文檔案一定要加 encoding=\"utf-8\" 才不會亂碼；with 語法會自動關檔，不用手動 close；打開檔案讀取要用 \"r\" 模式，不是 \"w\"（寫入模式）。"
       }
     },
@@ -1286,7 +1286,7 @@
           },
           {
             "value": "b",
-            "label": "在 decorator 函式的最後加上 return func 這一行"
+            "label": "decorator 本身就會自動保留函式名字，不需要做任何額外動作"
           },
           {
             "value": "c",
@@ -1294,7 +1294,7 @@
           },
           {
             "value": "d",
-            "label": "decorator 本身就會自動保留函式名字，不需要做任何額外動作"
+            "label": "在 decorator 函式的最後加上 return func 這一行"
           }
         ],
         "answer": "a",
@@ -1366,11 +1366,11 @@
         "options": [
           {
             "value": "a",
-            "label": "type hint 會在執行時強制檢查型別，如果型別不符就拋出錯誤"
+            "label": "type hint 是程式碼的說明書，幫助 IDE、型別檢查工具和其他人理解程式，但不影響 Python 執行"
           },
           {
             "value": "b",
-            "label": "type hint 是程式碼的說明書，幫助 IDE、型別檢查工具和其他人理解程式，但不影響 Python 執行"
+            "label": "type hint 只有在大型專案才需要，小程式可以不用寫"
           },
           {
             "value": "c",
@@ -1378,10 +1378,10 @@
           },
           {
             "value": "d",
-            "label": "type hint 只有在大型專案才需要，小程式可以不用寫"
+            "label": "type hint 會在執行時強制檢查型別，如果型別不符就拋出錯誤"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "type hint 是給 IDE、type checker（mypy）和人類看的文件，不會影響執行時的行為。即使寫了 `age: int = 30` 然後塞字串進去，Python 仍會正常執行，只是 mypy 檢查時會抓出錯誤。"
       }
     },
@@ -1497,18 +1497,18 @@
           },
           {
             "value": "b",
-            "label": "用 df.info() 看整體資訊，再用 df.isnull().sum() 查缺失值"
-          },
-          {
-            "value": "c",
             "label": "用 df.describe() 看統計摘要"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "用 df.columns 看欄位名，再用 df.dtypes 看型別"
+          },
+          {
+            "value": "d",
+            "label": "用 df.info() 看整體資訊，再用 df.isnull().sum() 查缺失值"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "df.info() 一次顯示列數、欄數、欄位型別和缺失值概況，是 data scientist 拿到資料的標準第一步。搭配 df.isnull().sum() 能精確統計各欄缺失值，最有效率。"
       },
       "playgrounds": [
@@ -1565,22 +1565,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用 Matplotlib 的 plt.subplots(2, 2) 搭配 plt.savefig(\"chart.png\", dpi=300)"
-          },
-          {
-            "value": "b",
             "label": "用 Seaborn 的 sns.subplots() 搭配 sns.save()"
           },
           {
+            "value": "b",
+            "label": "用 Matplotlib 的 plt.plot() 4 次、再用 plt.export() 存檔"
+          },
+          {
             "value": "c",
-            "label": "用 Plotly 的 plotly.subplots() 就能自動高品質存檔"
+            "label": "用 Matplotlib 的 plt.subplots(2, 2) 搭配 plt.savefig(\"chart.png\", dpi=300)"
           },
           {
             "value": "d",
-            "label": "用 Matplotlib 的 plt.plot() 4 次、再用 plt.export() 存檔"
+            "label": "用 Plotly 的 plotly.subplots() 就能自動高品質存檔"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "Matplotlib 的 plt.subplots(2, 2) 就是專門用來畫子圖的、dpi=300 是業界標準的印刷品質。Seaborn 是高階套件、沒有自己的 subplots() 和 save()、Plotly 是互動網頁圖表不適合印刷、plt.export() 也不存在。"
       },
       "playgrounds": [
@@ -1641,22 +1641,22 @@
         "options": [
           {
             "value": "a",
-            "label": "監督學習的分類（Classification）"
-          },
-          {
-            "value": "b",
-            "label": "非監督學習的聚類（Clustering）"
-          },
-          {
-            "value": "c",
             "label": "強化學習（Reinforcement Learning）"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "監督學習的回歸（Regression）"
+          },
+          {
+            "value": "c",
+            "label": "非監督學習的聚類（Clustering）"
+          },
+          {
+            "value": "d",
+            "label": "監督學習的分類（Classification）"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "因為你沒有預先的「標準答案」（客戶類型標籤），只有原始資料，所以不能用監督學習。聚類是非監督學習，讓機器自己找出相似的客戶並分群。監督學習的回歸和分類都需要有已知的 Y（答案），強化學習則用在 Agent 試錯的場景。"
       },
       "demos": [
@@ -1810,7 +1810,7 @@
           },
           {
             "value": "b",
-            "label": "不同的演算法有不同的 API 設計，需要分別學習每種演算法的使用方法"
+            "label": "scikit-learn 的統一 API 只適用於回歸問題，分類問題需要用其他套件"
           },
           {
             "value": "c",
@@ -1818,7 +1818,7 @@
           },
           {
             "value": "d",
-            "label": "scikit-learn 的統一 API 只適用於回歸問題，分類問題需要用其他套件"
+            "label": "不同的演算法有不同的 API 設計，需要分別學習每種演算法的使用方法"
           }
         ],
         "answer": "a",
@@ -1962,22 +1962,22 @@
         "options": [
           {
             "value": "a",
-            "label": "看 accuracy 98%，model 很準，可以上線"
+            "label": "看 F1 score，因為 precision 和 recall 都很重要"
           },
           {
             "value": "b",
-            "label": "看 precision 60%，因為詐欺偵測要優先不誤報"
+            "label": "看 accuracy 98%，model 很準，可以上線"
           },
           {
             "value": "c",
-            "label": "看 recall 95%，因為詐欺偵測要優先不漏抓真的詐欺"
+            "label": "看 precision 60%，因為詐欺偵測要優先不誤報"
           },
           {
             "value": "d",
-            "label": "看 F1 score，因為 precision 和 recall 都很重要"
+            "label": "看 recall 95%，因為詐欺偵測要優先不漏抓真的詐欺"
           }
         ],
-        "answer": "c",
+        "answer": "d",
         "explanation": "詐欺偵測的關鍵是「漏抓詐欺會出人命（損失錢）」，所以應該優先看 recall（不漏抓），即使 precision 低一點（多誤報）也能接受。accuracy 98% 很高但會騙人，precision 60% 不是這場景的首要指標。"
       },
       "playgrounds": [
@@ -2038,22 +2038,22 @@
         "options": [
           {
             "value": "a",
-            "label": "模型過擬合了，應該增加模型複雜度、加更多層數"
-          },
-          {
-            "value": "b",
-            "label": "模型過擬合了，應該簡化模型或加入 Regularization（正則化）"
-          },
-          {
-            "value": "c",
             "label": "模型欠擬合了，應該減少訓練資料的量"
           },
           {
-            "value": "d",
+            "value": "b",
+            "label": "模型過擬合了，應該增加模型複雜度、加更多層數"
+          },
+          {
+            "value": "c",
             "label": "模型欠擬合了，應該降低 max_depth 限制"
+          },
+          {
+            "value": "d",
+            "label": "模型過擬合了，應該簡化模型或加入 Regularization（正則化）"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "train 和 test 分數差距很大（98% vs 65%）是過擬合的典型特徵，表示模型把訓練資料「背起來」了。改善過擬合的方法包括簡化模型、加 Regularization、Early Stopping 等；加複雜度反而會加重過擬合。"
       },
       "playgrounds": [
@@ -2298,22 +2298,22 @@
         "options": [
           {
             "value": "a",
-            "label": "CNN，因為圖片有 local 性質（相鄰像素相關），卷積層能有效學邊緣、紋理等特徵"
-          },
-          {
-            "value": "b",
             "label": "RNN，因為圖片是序列資料，需要逐像素處理才能理解結構"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "Transformer，因為 Transformer 是最新架構，應該用最新的"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "普通全連接 NN 就夠了，直接用所有像素當 input 輸入"
+          },
+          {
+            "value": "d",
+            "label": "CNN，因為圖片有 local 性質（相鄰像素相關），卷積層能有效學邊緣、紋理等特徵"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "圖片任務應該用 CNN，因為卷積層透過小視窗滑過圖片學 local pattern（線條、邊緣、紋理），參數量少、能利用圖片特性。RNN 是為序列資料設計、普通 NN 會參數爆炸，都不適合。"
       },
       "demos": [
@@ -2447,22 +2447,22 @@
         "options": [
           {
             "value": "a",
-            "label": "從 Hugging Face 下載預訓練 model，再根據自己的需求做 fine-tune"
-          },
-          {
-            "value": "b",
-            "label": "自己從零開始訓練一個 model，因為這樣最客制化"
-          },
-          {
-            "value": "c",
             "label": "只用 OpenAI 的 API，不要碰開源 model"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "等公司配置大型 GPU 伺服器，才開始做 AI 專案"
+          },
+          {
+            "value": "c",
+            "label": "從 Hugging Face 下載預訓練 model，再根據自己的需求做 fine-tune"
+          },
+          {
+            "value": "d",
+            "label": "自己從零開始訓練一個 model，因為這樣最客制化"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程明確指出「2026 不要自己從零訓練 model（沒算力、沒資料），要學會從 HF 拿預訓練 model、自己稍微 fine-tune」。這是 indie 開發者 AI 工作的主流路徑，也是 Hugging Face 生態系的核心價值。"
       },
       "demos": [
@@ -2656,7 +2656,7 @@
         "options": [
           {
             "value": "a",
-            "label": "Pydantic 自動把字串 \"30\" 轉成整數 30，驗證通過"
+            "label": "建立成功，但 age 保持字串型別，需要手動轉換"
           },
           {
             "value": "b",
@@ -2664,14 +2664,14 @@
           },
           {
             "value": "c",
-            "label": "建立成功，但 age 保持字串型別，需要手動轉換"
+            "label": "跳過 age 欄位的驗證，只驗證其他欄位"
           },
           {
             "value": "d",
-            "label": "跳過 age 欄位的驗證，只驗證其他欄位"
+            "label": "Pydantic 自動把字串 \"30\" 轉成整數 30，驗證通過"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "Pydantic 的核心能力之一就是型別轉換——當收到能轉換的資料（如字串 \"30\"）時，會自動轉成目標型別（int 30）。這正是 Pydantic 比手動驗證強大的地方，省去寫 int(data[\"age\"]) 的麻煩。"
       },
       "demos": [
@@ -2759,11 +2759,11 @@
         "options": [
           {
             "value": "a",
-            "label": "100ms（三個同時跑、等最慢的）"
+            "label": "300ms（一個個等、順序執行）"
           },
           {
             "value": "b",
-            "label": "300ms（一個個等、順序執行）"
+            "label": "150ms（平均分散）"
           },
           {
             "value": "c",
@@ -2771,10 +2771,10 @@
           },
           {
             "value": "d",
-            "label": "150ms（平均分散）"
+            "label": "100ms（三個同時跑、等最慢的）"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "asyncio.gather() 讓多個 async 操作並行執行，不是一個個等。3 個各 100ms 會同時跑，總時間是最慢的那個（100ms），而不是累加（300ms）——這就是 async 的威力。"
       },
       "playgrounds": [
@@ -2941,22 +2941,22 @@
         "options": [
           {
             "value": "a",
-            "label": "所有使用者的原始密碼明文、可以直接登入每個帳號"
-          },
-          {
-            "value": "b",
-            "label": "經過 bcrypt hash 的密碼字串、無法反推出原密碼、還要花大量時間暴力破解"
-          },
-          {
-            "value": "c",
             "label": "加密後的密碼、但用 MD5 解密就能取得原密碼"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "JWT token、可以偽造新的 token 登入任何帳號"
+          },
+          {
+            "value": "c",
+            "label": "所有使用者的原始密碼明文、可以直接登入每個帳號"
+          },
+          {
+            "value": "d",
+            "label": "經過 bcrypt hash 的密碼字串、無法反推出原密碼、還要花大量時間暴力破解"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "bcrypt 的目的就是讓駭客即使拿到 hash、也無法反推原密碼、並且因為 bcrypt 計算成本高（防暴力破解）、所以破解難度遠高於 MD5/SHA-1。JWT token 是登入後才產生、不會存在 users 表裡。"
       },
       "demos": [
@@ -3191,22 +3191,22 @@
         "options": [
           {
             "value": "a",
-            "label": "FastAPI，因為速度最快"
-          },
-          {
-            "value": "b",
             "label": "Django，因為內建完整的 Admin 後台和 ORM"
           },
           {
+            "value": "b",
+            "label": "FastAPI，因為速度最快"
+          },
+          {
             "value": "c",
-            "label": "Flask，因為學習曲線最簡單"
+            "label": "都可以，因為三個框架功能都一樣"
           },
           {
             "value": "d",
-            "label": "都可以，因為三個框架功能都一樣"
+            "label": "Flask，因為學習曲線最簡單"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "Django 的內建 Admin 後台可以用最少程式碼（只需註冊 model）就給非技術人員一個完整 CRUD 管理介面，這正是課程強調的 Django 最強賣點。FastAPI 雖快但沒內建 admin，Flask 太簡陋不適合大型系統。"
       },
       "demos": [

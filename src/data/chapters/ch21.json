@@ -94,22 +94,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Face ID 通過的是認證、被拒進入財務頁面的是授權"
-          },
-          {
-            "value": "b",
             "label": "Face ID 通過和被拒進入財務頁面、都是認證的一部分"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "Face ID 通過的是授權、被拒進入財務頁面的是認證"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "這個例子沒有涉及認證或授權、只是權限設定"
+          },
+          {
+            "value": "d",
+            "label": "Face ID 通過的是認證、被拒進入財務頁面的是授權"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "認證（AuthN）是驗證「你是誰」（Face ID 證明 Alice 是 Alice），授權（AuthZ）是決定「你能做什麼」（決定 Alice 能不能看財務報表）。兩個完全不同，都要懂。"
       }
     },
@@ -218,18 +218,18 @@
           },
           {
             "value": "b",
-            "label": "用 argon2 hash 密碼，設定較高的記憶體成本和迭代次數"
+            "label": "直接存明文密碼，但限制只有 admin 可以看 DB"
           },
           {
             "value": "c",
-            "label": "用 AES 加密密碼存進 DB，這樣需要時可以解密出來驗證"
+            "label": "用 argon2 hash 密碼，設定較高的記憶體成本和迭代次數"
           },
           {
             "value": "d",
-            "label": "直接存明文密碼，但限制只有 admin 可以看 DB"
+            "label": "用 AES 加密密碼存進 DB，這樣需要時可以解密出來驗證"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "argon2 是 2026 推薦標準，能同時抗 GPU 和 ASIC 攻擊，且記憶體成本和迭代次數可調；SHA256 太快容易被暴力破解；加密（encrypt）密碼是錯誤做法，密碼必須用 hash（單向、無法還原）；明文密碼無論如何都不能存。"
       }
     },
@@ -310,18 +310,18 @@
           },
           {
             "value": "b",
-            "label": "TOTP（Google Authenticator）"
-          },
-          {
-            "value": "c",
             "label": "Push 通知（需網路）"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "Passkey（但課程未深入）"
+          },
+          {
+            "value": "d",
+            "label": "TOTP（Google Authenticator）"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "TOTP 是唯一符合三個條件的：無需網路（離線可用）、基於時間演算而非簡訊（無 SIM swap 和費用問題）。SMS 有 SIM swap 和費用問題；Push 需網路；Passkey 雖好但本課未詳細說明其運作。"
       }
     },
@@ -402,22 +402,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為 RBAC 無法判斷誰是文章的作者，只能按角色給權限，導致同角色的人可能編輯別人的文章"
-          },
-          {
-            "value": "b",
-            "label": "因為 RBAC 無法在資料庫層級執行，權限檢查容易被繞過"
-          },
-          {
-            "value": "c",
             "label": "因為 RBAC 需要對每篇文章逐一設定角色，太麻煩了"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "因為 RBAC 無法支援多租戶的隔離"
+          },
+          {
+            "value": "c",
+            "label": "因為 RBAC 無法判斷誰是文章的作者，只能按角色給權限，導致同角色的人可能編輯別人的文章"
+          },
+          {
+            "value": "d",
+            "label": "因為 RBAC 無法在資料庫層級執行，權限檢查容易被繞過"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "RBAC 只能根據角色給權限（如『編輯可以更新文章』），但無法判斷『這篇文章是不是你寫的』。需要用 ABAC、Casl 或 RLS 這類細緻權限，才能加入『author_id === user.id』這種條件檢查。"
       }
     },
@@ -478,7 +478,7 @@
         "options": [
           {
             "value": "a",
-            "label": "因為 Refresh Token 需要能被主動撤銷（revoke），才能在發現洩漏時立即中止所有登入"
+            "label": "因為 JWT 技術本身不支援無狀態的長期憑證，一定要用資料庫輔助"
           },
           {
             "value": "b",
@@ -486,14 +486,14 @@
           },
           {
             "value": "c",
-            "label": "因為 JWT 技術本身不支援無狀態的長期憑證，一定要用資料庫輔助"
+            "label": "因為 Refresh Token 需要能被主動撤銷（revoke），才能在發現洩漏時立即中止所有登入"
           },
           {
             "value": "d",
             "label": "因為存在資料庫的 Token 比放在 Cookie 裡更安全，可以防止 XSS 攻擊"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程明確提到「存 refresh token 在 DB（可 revoke）」以及「舊的被用 = 知道有人偷 → revoke 全部」，核心目的就是保留撤銷能力。Access Token 無狀態是為了效能，但 Refresh Token 需要能主動註銷以應對安全威脅。"
       }
     },
@@ -593,22 +593,22 @@
         "options": [
           {
             "value": "a",
-            "label": "使用 Session，因為 server 可以立刻刪除 Redis 裡的記錄"
+            "label": "用 JWT 搭配設定很長的過期時間，這樣最安全"
           },
           {
             "value": "b",
-            "label": "使用 JWT，因為 token 本身就是自帶資料、效率最高"
+            "label": "使用 Session，因為 server 可以立刻刪除 Redis 裡的記錄"
           },
           {
             "value": "c",
-            "label": "使用 Cookie，因為瀏覽器會自動清除過期的 cookie"
+            "label": "使用 JWT，因為 token 本身就是自帶資料、效率最高"
           },
           {
             "value": "d",
-            "label": "用 JWT 搭配設定很長的過期時間，這樣最安全"
+            "label": "使用 Cookie，因為瀏覽器會自動清除過期的 cookie"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "Session 儲存在 server（Redis/DB），server 有完全控制權，刪一筆資料就能立刻讓該 session 失效；JWT 是自帶簽章的 token，一旦簽發就沒辦法立刻撤銷（除非用 blacklist，但那就回到 stateful），所以必須用 Session 才能做到「隨時可撤銷」。"
       },
       "demos": [
@@ -756,22 +756,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為 client_secret 不能在前端暴露，必須在 backend 安全地保管"
-          },
-          {
-            "value": "b",
             "label": "因為 Google 的伺服器只接受 backend 發出的請求"
           },
           {
+            "value": "b",
+            "label": "因為要減少 Google 伺服器的負擔"
+          },
+          {
             "value": "c",
-            "label": "因為前端的網路連線速度比較慢"
+            "label": "因為 client_secret 不能在前端暴露，必須在 backend 安全地保管"
           },
           {
             "value": "d",
-            "label": "因為要減少 Google 伺服器的負擔"
+            "label": "因為前端的網路連線速度比較慢"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "OAuth 2.0 的核心安全原則是 client_secret 必須保密，只能存在 backend；前端無法安全保管它，所以 token 交換一定要由 backend 負責。其他選項都不是主要原因。"
       }
     },
@@ -856,11 +856,11 @@
         "options": [
           {
             "value": "a",
-            "label": "在 route handler 前面套上 requirePermission middleware，傳入 \"lesson:write\" 作為參數"
+            "label": "給所有 editor 角色的人自動賦予所有 permission，不用檢查"
           },
           {
             "value": "b",
-            "label": "直接在 route handler 內用 if/else 檢查 user.email 和 user.id"
+            "label": "在 route handler 前面套上 requirePermission middleware，傳入 \"lesson:write\" 作為參數"
           },
           {
             "value": "c",
@@ -868,10 +868,10 @@
           },
           {
             "value": "d",
-            "label": "給所有 editor 角色的人自動賦予所有 permission，不用檢查"
+            "label": "直接在 route handler 內用 if/else 檢查 user.email 和 user.id"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "課程教學的重點就是用 middleware 來集中管理權限檢查，而不是散落在各個 route handler 裡。requirePermission(\"lesson:write\") 會在 request 進入 handler 前先驗證使用者是否有該權限，這是 RBAC 架構的核心做法。"
       }
     },
@@ -984,7 +984,7 @@
           },
           {
             "value": "b",
-            "label": "因為攻擊者還需要你的第二驗證因素（例如手機上的 TOTP、生物特徵或硬體 key），光有密碼不夠"
+            "label": "因為 MFA 會加密密碼，所以即使洩漏的密碼也是加密狀態，攻擊者無法破解"
           },
           {
             "value": "c",
@@ -992,10 +992,10 @@
           },
           {
             "value": "d",
-            "label": "因為 MFA 會加密密碼，所以即使洩漏的密碼也是加密狀態，攻擊者無法破解"
+            "label": "因為攻擊者還需要你的第二驗證因素（例如手機上的 TOTP、生物特徵或硬體 key），光有密碼不夠"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "MFA 的核心概念是「多因素」——需要兩個以上的驗證方式。即使密碼洩漏，攻擊者還需要掌握你的手機、臉部辨識或硬體 key 等第二因素才能成功登入，大幅提高破解難度。其他選項都曲解了 MFA 的運作原理。"
       }
     },

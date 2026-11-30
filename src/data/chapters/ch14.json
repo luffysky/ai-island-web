@@ -177,7 +177,7 @@
         "options": [
           {
             "value": "a",
-            "label": "靜態資源用 Cache First，API 資料用 Network First"
+            "label": "不用分類，全部用 Stale While Revalidate 就可以"
           },
           {
             "value": "b",
@@ -189,10 +189,10 @@
           },
           {
             "value": "d",
-            "label": "不用分類，全部用 Stale While Revalidate 就可以"
+            "label": "靜態資源用 Cache First，API 資料用 Network First"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "Cache First 適合不常改變的靜態資源（快速載入），Network First 適合會變動的 API 資料（優先取最新）。分類使用才能既快又能保證資料新鮮度。"
       },
       "demos": [
@@ -301,22 +301,22 @@
         "options": [
           {
             "value": "a",
-            "label": "beforeinstallprompt"
-          },
-          {
-            "value": "b",
             "label": "oninstall"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "installprompt"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "beforeaddtohomescreen"
+          },
+          {
+            "value": "d",
+            "label": "beforeinstallprompt"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "beforeinstallprompt 是 Android 瀏覽器觸發的事件，開發者可以攔截它（preventDefault）並保存事件物件，之後在自己的按鈕上呼叫 prompt() 來顯示安裝提示。iOS 不支援這個事件，需要改用手動教學。"
       }
     },
@@ -385,7 +385,7 @@
           },
           {
             "value": "b",
-            "label": "Service Worker 的全域變數"
+            "label": "LocalStorage"
           },
           {
             "value": "c",
@@ -393,7 +393,7 @@
           },
           {
             "value": "d",
-            "label": "LocalStorage"
+            "label": "Service Worker 的全域變數"
           }
         ],
         "answer": "a",
@@ -912,7 +912,7 @@
           },
           {
             "value": "b",
-            "label": "PWA + 上 Store，因為費用高達 50-200k，賺錢最快"
+            "label": "維護合約，因為月費穩定，不用重複開發"
           },
           {
             "value": "c",
@@ -920,7 +920,7 @@
           },
           {
             "value": "d",
-            "label": "維護合約，因為月費穩定，不用重複開發"
+            "label": "PWA + 上 Store，因為費用高達 50-200k，賺錢最快"
           }
         ],
         "answer": "a",
@@ -1241,22 +1241,22 @@
         "options": [
           {
             "value": "a",
-            "label": "shortcuts"
-          },
-          {
-            "value": "b",
-            "label": "display"
-          },
-          {
-            "value": "c",
             "label": "share_target"
           },
           {
-            "value": "d",
+            "value": "b",
+            "label": "shortcuts"
+          },
+          {
+            "value": "c",
             "label": "screenshots"
+          },
+          {
+            "value": "d",
+            "label": "display"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "shortcuts 欄位就是用來設定長按 icon 時顯示的快捷選單。display 控制顯示模式、share_target 用於接收分享、screenshots 是安裝時的預覽，都不是這個功能。"
       }
     },
@@ -1349,18 +1349,18 @@
           },
           {
             "value": "b",
-            "label": "進入 waiting 狀態，等舊版停止後才 activate"
+            "label": "進入 idle 狀態，等待 fetch 事件觸發"
           },
           {
             "value": "c",
-            "label": "進入 idle 狀態，等待 fetch 事件觸發"
+            "label": "進入 waiting 狀態，等舊版停止後才 activate"
           },
           {
             "value": "d",
             "label": "進入 terminated，被系統回收"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "新版 SW 安裝完成後預設進 waiting 狀態，因為舊版還控制著使用者的頁面。只有呼叫 skipWaiting() 或使用者關閉舊頁面，新版才能進 activate 接管；這就是課程強調的「處理更新衝突」的核心。"
       }
     },
@@ -1509,22 +1509,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用 localStorage 存所有課程資料，因為原生 API 最簡單"
+            "label": "用 IndexedDB 但不用 idb library，直接用原生 API"
           },
           {
             "value": "b",
-            "label": "用 IndexedDB 搭配 idb library，並在 upgrade 時為章節 ID 建立索引"
-          },
-          {
-            "value": "c",
             "label": "用 localStorage 存課程標題，用其他方式存詳細資料"
           },
           {
+            "value": "c",
+            "label": "用 IndexedDB 搭配 idb library，並在 upgrade 時為章節 ID 建立索引"
+          },
+          {
             "value": "d",
-            "label": "用 IndexedDB 但不用 idb library，直接用原生 API"
+            "label": "用 localStorage 存所有課程資料，因為原生 API 最簡單"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "IndexedDB 容量足夠（50%+ disk），idb library 提供簡潔 API，索引讓快速查詢特定章節成為可能。localStorage 只支援 5MB 且無索引功能，不符合需求。"
       }
     },
@@ -2277,22 +2277,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Vercel 會自動幫每個 PR 生成 Preview URL，不用額外設定"
-          },
-          {
-            "value": "b",
             "label": "需要在 `.github/workflows` 手動寫 script 才能為 PR 建立預覽網址"
           },
           {
+            "value": "b",
+            "label": "Vercel 會自動幫每個 PR 生成 Preview URL，不用額外設定"
+          },
+          {
             "value": "c",
-            "label": "必須在 Netlify 上設定才有 PR preview 的功能"
+            "label": "要用 Cloudflare Workers 才能支援多個預覽環境"
           },
           {
             "value": "d",
-            "label": "要用 Cloudflare Workers 才能支援多個預覽環境"
+            "label": "必須在 Netlify 上設定才有 PR preview 的功能"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "課程明確提到 Vercel 的核心優勢就是『每個 PR → 獨立 preview URL』，這是內建自動功能。GitHub 連接後無需額外設定即可啟用。其他選項都是誤導或混淆其他平台的特性。"
       }
     },

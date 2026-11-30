@@ -769,22 +769,22 @@
         "options": [
           {
             "value": "a",
-            "label": "bubble，在 contents 中放 3 個商品物件"
-          },
-          {
-            "value": "b",
             "label": "carousel，在 contents 中放 3 個 bubble"
           },
           {
+            "value": "b",
+            "label": "bubble，在 contents 中放 3 個商品物件"
+          },
+          {
             "value": "c",
-            "label": "box，用 layout: horizontal 排列 3 個商品"
+            "label": "可以用 bubble 也可以用 carousel，效果一樣"
           },
           {
             "value": "d",
-            "label": "可以用 bubble 也可以用 carousel，效果一樣"
+            "label": "box，用 layout: horizontal 排列 3 個商品"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "carousel 就是專門用來放多張卡片橫滑的 container，每張卡片是一個 bubble。bubble 只能顯示單一卡片，box 只是內部排版用，都不適合做橫滑卡片牆。"
       },
       "demos": [
@@ -1474,22 +1474,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為這些產業的老闆都有預算，願意花 50-200k 購買高級功能"
-          },
-          {
-            "value": "b",
-            "label": "因為這些產業有明確的痛點（人工管理問題），而 LINE Bot 能直接解決，客戶容易看到 ROI"
-          },
-          {
-            "value": "c",
             "label": "因為這些產業的系統最容易開發，只需要基礎的 LINE OA 設定就夠了"
           },
           {
-            "value": "d",
+            "value": "b",
+            "label": "因為這些產業的老闆都有預算，願意花 50-200k 購買高級功能"
+          },
+          {
+            "value": "c",
             "label": "因為這些產業的客戶都願意簽月費合約，是最穩定的持續收入來源"
+          },
+          {
+            "value": "d",
+            "label": "因為這些產業有明確的痛點（人工管理問題），而 LINE Bot 能直接解決，客戶容易看到 ROI"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "課程強調用 value-based 報價策略，核心是「解決痛點 → 展示 ROI」而非報功能。餐廳的痛點是人工漏訂、美容的痛點是手帳記不完，LINE Bot 正好能用訂位 + 提醒解決這些問題，讓客戶看到節省成本或翻桌率提升的直接效益。其他選項都偏離了課程核心的「找到有痛點的產業」這個邏輯。"
       },
       "demos": [

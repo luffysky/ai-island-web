@@ -131,22 +131,22 @@
         "options": [
           {
             "value": "a",
-            "label": "GET /logout — 簡單直接，使用者點一下就登出"
+            "label": "PUT /logout — 因為是 idempotent，重複登出不會有問題"
           },
           {
             "value": "b",
-            "label": "POST /logout — 會改變 server 狀態（刪除 session），不能被爬蟲或瀏覽器 preload 意外觸發"
+            "label": "GET /logout — 簡單直接，使用者點一下就登出"
           },
           {
             "value": "c",
-            "label": "PUT /logout — 因為是 idempotent，重複登出不會有問題"
+            "label": "POST /logout — 會改變 server 狀態（刪除 session），不能被爬蟲或瀏覽器 preload 意外觸發"
           },
           {
             "value": "d",
             "label": "DELETE /logout — 專門用來刪除資源，最符合「刪除登入狀態」的概念"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "GET 是 safe method，不應該改變 server 狀態（包含刪除 session）。爬蟲、Chrome preload 或 preview link 都會意外觸發 GET，導致所有使用者被登出。登出是「改變 server 狀態」的動作，必須用 POST 才能防止被無意中觸發。"
       }
     },
@@ -179,11 +179,11 @@
           },
           {
             "value": "c",
-            "label": "檢查 response body 裡的 error 欄位，根據內容判斷成功或失敗"
+            "label": "回傳 200 + error body 是業界標準做法，不需要改"
           },
           {
             "value": "d",
-            "label": "回傳 200 + error body 是業界標準做法，不需要改"
+            "label": "檢查 response body 裡的 error 欄位，根據內容判斷成功或失敗"
           }
         ],
         "answer": "b",
@@ -215,18 +215,18 @@
           },
           {
             "value": "b",
-            "label": "立刻將該 JWT 加入 blacklist，server 驗證時直接拒絕"
+            "label": "改用 Session + Cookie 方式重新登入，JWT 就會被覆蓋"
           },
           {
             "value": "c",
-            "label": "等 1 小時後 JWT 自動過期，期間無法立刻禁用"
+            "label": "立刻將該 JWT 加入 blacklist，server 驗證時直接拒絕"
           },
           {
             "value": "d",
-            "label": "改用 Session + Cookie 方式重新登入，JWT 就會被覆蓋"
+            "label": "等 1 小時後 JWT 自動過期，期間無法立刻禁用"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "JWT 的缺點就是無狀態、server 不存資料，所以登出不能立刻生效。唯一解決方案是維護一個 blacklist，把廢掉的 token ID 記起來，驗證時檢查。刪帳號、等過期、改 Session 都無法在不改架構下馬上禁用。"
       },
       "demos": [
@@ -293,22 +293,22 @@
         "options": [
           {
             "value": "a",
-            "label": "直接送 POST request，不用任何預檢"
-          },
-          {
-            "value": "b",
             "label": "先送 OPTIONS preflight 詢問 server 允不允許，server 回應 Access-Control-Allow-Origin 才送真正的 request"
           },
           {
+            "value": "b",
+            "label": "直接送 POST request，不用任何預檢"
+          },
+          {
             "value": "c",
-            "label": "直接送 GET request 測試連線，成功後再送 POST"
+            "label": "因為都是 HTTPS，瀏覽器不會擋，直接送 request"
           },
           {
             "value": "d",
-            "label": "因為都是 HTTPS，瀏覽器不會擋，直接送 request"
+            "label": "直接送 GET request 測試連線，成功後再送 POST"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "因為 subdomain 不同（app vs api），屬於不同 origin，跨域 request 會觸發 preflight。瀏覽器會先送 OPTIONS 給 server 問有沒有允許，只有 server 回 Access-Control-Allow-Origin 對應的 origin，才會送真正的 request。HTTPS 是加密通道，但無法解決瀏覽器的同源政策限制。"
       }
     }

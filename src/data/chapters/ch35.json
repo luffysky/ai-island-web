@@ -189,22 +189,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Minimal API"
-          },
-          {
-            "value": "b",
             "label": "EF Core Migration"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "Dependency Injection"
+          },
+          {
+            "value": "c",
+            "label": "Minimal API"
           },
           {
             "value": "d",
             "label": "Controller-based routing"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "Migration 是用來管理資料庫結構變更的工具，透過 `dotnet ef migrations add` 和 `dotnet ef database update` 來同步資料庫 schema 與程式碼。其他選項分別是 API 路由方式、依賴注入和控制器架構，都不是用來管理資料庫版本的。"
       }
     },
@@ -293,11 +293,11 @@
         "options": [
           {
             "value": "a",
-            "label": "因為 .NET 的執行效能比 Node.js 差很多"
+            "label": "因為 .NET 生態在 SaaS 領域不如 Node / Go 輕量，而 .NET 的優勢在企業系統"
           },
           {
             "value": "b",
-            "label": "因為 .NET 生態在 SaaS 領域不如 Node / Go 輕量，而 .NET 的優勢在企業系統"
+            "label": "因為 .NET 的執行效能比 Node.js 差很多"
           },
           {
             "value": "c",
@@ -308,7 +308,7 @@
             "label": "因為台灣接案市場沒有人用 .NET"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "課程明確說「SaaS：不流行（用 Node / Go 更輕）」，核心原因是 .NET 適合企業系統、團隊大案子，但對個人 SaaS 來說過於重；而 Node / Go 在輕量、快速部署上更有優勢。其他選項都是誤解。"
       }
     },

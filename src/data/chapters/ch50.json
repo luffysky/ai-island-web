@@ -159,22 +159,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Zapier，因為整合最多、UI 最簡單、不用自架"
+            "label": "Make，因為視覺化最好、價格在中間、不用寫程式"
           },
           {
             "value": "b",
-            "label": "n8n 自架版，因為省錢、不限 task 數、有技術人可維運"
+            "label": "Zapier，因為整合最多、UI 最簡單、不用自架"
           },
           {
             "value": "c",
-            "label": "Zapier + Make 混用，因為這樣可以用到最多功能"
+            "label": "n8n 自架版，因為省錢、不限 task 數、有技術人可維運"
           },
           {
             "value": "d",
-            "label": "Make，因為視覺化最好、價格在中間、不用寫程式"
+            "label": "Zapier + Make 混用，因為這樣可以用到最多功能"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "課程強調「適合」而非「最好」。有技術背景 + 在意成本的 SMB，n8n 自架版是最佳選擇：5000 task 用 Zapier 會花 $70-100/月、Make 約 $16-31/月，但 n8n 自架只需 $5-20/月伺服器費且不限 task 數。Make 雖便宜，但題目已有技術人維運，用 n8n 更省錢；Zapier 則是為非技術 founder 設計的。"
       }
     },
@@ -311,7 +311,7 @@
           },
           {
             "value": "b",
-            "label": "2 個（Trigger + Action）"
+            "label": "4 個以上（需要條件判斷和轉換）"
           },
           {
             "value": "c",
@@ -319,10 +319,10 @@
           },
           {
             "value": "d",
-            "label": "4 個以上（需要條件判斷和轉換）"
+            "label": "2 個（Trigger + Action）"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "Webhook Trigger 接收訂單資料後，只需要 1 個 DB Operation Action 就能存進資料庫，共 2 個節點即可完成。不需要額外的條件判斷或轉換。"
       },
       "demos": [
@@ -425,22 +425,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用 Split In Batches 分批（比如每批 50 筆），並在每個 batch 之間加 Wait 節點暫停 30 秒"
+            "label": "用 Switch 節點根據客戶類型分別處理，這樣自動平衡負載"
           },
           {
             "value": "b",
-            "label": "直接用 IF 節點判斷有沒有超過 100 筆，超過就分次發送"
+            "label": "用 Split In Batches 分批（比如每批 50 筆），並在每個 batch 之間加 Wait 節點暫停 30 秒"
           },
           {
             "value": "c",
-            "label": "用 Switch 節點根據客戶類型分別處理，這樣自動平衡負載"
+            "label": "直接用 IF 節點判斷有沒有超過 100 筆，超過就分次發送"
           },
           {
             "value": "d",
             "label": "設定節點的 Retry On Fail，失敗時自動重試就不會超限"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "Split In Batches 正是為了處理大量資料避免 API 超限而設計的，搭配 Wait 節點在 batch 之間暫停，就能控制執行速度。其他選項都無法解決 rate limit 的問題。"
       }
     },
@@ -660,22 +660,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用 HTTP Request node 直接呼叫任何 REST / GraphQL API"
-          },
-          {
-            "value": "b",
-            "label": "向 n8n 官方要求新增 node，等待更新"
-          },
-          {
-            "value": "c",
             "label": "用 Script node 自己寫 HTTP 程式碼呼叫"
           },
           {
-            "value": "d",
+            "value": "b",
+            "label": "用 HTTP Request node 直接呼叫任何 REST / GraphQL API"
+          },
+          {
+            "value": "c",
             "label": "這個 API 不支援就放棄，改用其他服務"
+          },
+          {
+            "value": "d",
+            "label": "向 n8n 官方要求新增 node，等待更新"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "HTTP Request 是 n8n 的萬用工具，能直接呼叫任何 REST / GraphQL API，不需要等待專用 node。支援各種認證方式（Bearer Token、OAuth、Basic Auth）、Headers、Query Parameters、Body 等設定，是解決「沒對應 node」的標準做法。"
       },
       "demos": [
@@ -788,7 +788,7 @@
         "options": [
           {
             "value": "a",
-            "label": "只用 OpenAI Node 呼叫 GPT-4o，把整個聊天記錄放在 prompt 裡"
+            "label": "Chain Node + Pinecone Vector Store，這樣就能自動記得上一輪對話"
           },
           {
             "value": "b",
@@ -796,11 +796,11 @@
           },
           {
             "value": "c",
-            "label": "Chain Node + Pinecone Vector Store，這樣就能自動記得上一輪對話"
+            "label": "用 Ollama 跑本地 LLM，不需要其他節點就能做多輪對話"
           },
           {
             "value": "d",
-            "label": "用 Ollama 跑本地 LLM，不需要其他節點就能做多輪對話"
+            "label": "只用 OpenAI Node 呼叫 GPT-4o，把整個聊天記錄放在 prompt 裡"
           }
         ],
         "answer": "b",
@@ -1296,22 +1296,22 @@
         "options": [
           {
             "value": "a",
-            "label": "你要呼叫一個有完整 API 文件的公開服務"
+            "label": "你只需要簡單的 GET/POST 請求到某個外部 API"
           },
           {
             "value": "b",
-            "label": "你公司的內部 API 沒有公開文件，而且會被很多人重複使用，想要有友善的 UI 介面"
+            "label": "你要呼叫一個有完整 API 文件的公開服務"
           },
           {
             "value": "c",
-            "label": "你只需要簡單的 GET/POST 請求到某個外部 API"
+            "label": "你公司的內部 API 沒有公開文件，而且會被很多人重複使用，想要有友善的 UI 介面"
           },
           {
             "value": "d",
             "label": "你想快速測試某個 API 是否能用"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "Custom Node 適合用在「內部 API 沒公開文件」且「想做 UI 友善的節點」這種常用場景。HTTP Request 足以應付有文件的公開 API，而 Custom Node 才能提供像素級的使用體驗和重複使用性。"
       }
     },
@@ -1507,7 +1507,7 @@
         "options": [
           {
             "value": "a",
-            "label": "n8n 內建 Executions 只能看成功的執行、不會紀錄失敗"
+            "label": "失敗的紀錄會在 24 小時後自動刪除"
           },
           {
             "value": "b",
@@ -1515,11 +1515,11 @@
           },
           {
             "value": "c",
-            "label": "失敗的紀錄會在 24 小時後自動刪除"
+            "label": "你的 workflow 沒有加 Error Trigger、所以失敗會被自動隱藏"
           },
           {
             "value": "d",
-            "label": "你的 workflow 沒有加 Error Trigger、所以失敗會被自動隱藏"
+            "label": "n8n 內建 Executions 只能看成功的執行、不會紀錄失敗"
           }
         ],
         "answer": "b",
@@ -1578,11 +1578,11 @@
         "options": [
           {
             "value": "a",
-            "label": "因為客戶更在意省下來的人力成本（ROI），而不是服務本身的價格"
+            "label": "因為高價格會讓客戶覺得你更專業、更值得信任"
           },
           {
             "value": "b",
-            "label": "因為高價格會讓客戶覺得你更專業、更值得信任"
+            "label": "因為客戶更在意省下來的人力成本（ROI），而不是服務本身的價格"
           },
           {
             "value": "c",
@@ -1593,7 +1593,7 @@
             "label": "因為大企業客戶只看預算高的服務商、小預算會被忽視"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "課程強調「客戶簽得很開心」的原因是你幫他省 NT$30,000 人力成本、收 NT$10,000 retainer 就有 3 倍 ROI，客戶看的是價值而非價格本身。其他選項都混淆了價格與價值的區別。"
       },
       "demos": [
@@ -2180,11 +2180,11 @@
           },
           {
             "value": "c",
-            "label": "AI Agent 可以記住對話歷史，但一般 LLM 無法記憶"
+            "label": "AI Agent 比一般 LLM 便宜、成本更低"
           },
           {
             "value": "d",
-            "label": "AI Agent 比一般 LLM 便宜、成本更低"
+            "label": "AI Agent 可以記住對話歷史，但一般 LLM 無法記憶"
           }
         ],
         "answer": "a",
@@ -2312,15 +2312,15 @@
           },
           {
             "value": "b",
-            "label": "用來連接 PostgreSQL 資料庫，沒設的話無法存資料"
-          },
-          {
-            "value": "c",
             "label": "用來設定 webhook 的 URL，讓外部系統能呼叫 n8n"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "用來設定時區，讓 workflow 執行時間正確"
+          },
+          {
+            "value": "d",
+            "label": "用來連接 PostgreSQL 資料庫，沒設的話無法存資料"
           }
         ],
         "answer": "a",
@@ -2404,22 +2404,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Schedule node（排程節點），設定 Mode 為 Every Week、Day 為 Monday、Time 為 09:00"
-          },
-          {
-            "value": "b",
-            "label": "Postgres node（資料庫節點），在 SQL 查詢中加入排程指令"
-          },
-          {
-            "value": "c",
             "label": "Set node（設定節點），用 JavaScript 計算下次執行時間"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "Gmail node（信件節點），在寄信時設定延遲時間"
+          },
+          {
+            "value": "c",
+            "label": "Schedule node（排程節點），設定 Mode 為 Every Week、Day 為 Monday、Time 為 09:00"
+          },
+          {
+            "value": "d",
+            "label": "Postgres node（資料庫節點），在 SQL 查詢中加入排程指令"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "Schedule node 是 n8n 專門用來設定工作流自動執行時間的節點，在這個案例中透過設定 Mode、Day 和 Time 來控制每週一 9 點的執行；其他節點的功能是取資料、計算、寫信，不負責排程。"
       }
     },

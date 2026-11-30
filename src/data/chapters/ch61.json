@@ -188,7 +188,7 @@
         "options": [
           {
             "value": "a",
-            "label": "只設定 `text-overflow: ellipsis`"
+            "label": "只設定 `word-break: break-all`"
           },
           {
             "value": "b",
@@ -196,11 +196,11 @@
           },
           {
             "value": "c",
-            "label": "只設定 `word-break: break-all`"
+            "label": "`text-decoration: ellipsis` + `overflow-wrap: break-word`"
           },
           {
             "value": "d",
-            "label": "`text-decoration: ellipsis` + `overflow-wrap: break-word`"
+            "label": "只設定 `text-overflow: ellipsis`"
           }
         ],
         "answer": "b",

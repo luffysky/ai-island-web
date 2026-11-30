@@ -101,22 +101,22 @@
         "options": [
           {
             "value": "a",
-            "label": "直接用 AWS，因為它是市占第一、服務最多"
+            "label": "用便宜的 VPS，省錢最重要"
           },
           {
             "value": "b",
-            "label": "用 Vercel / Railway 這類託管平台，專心做業務"
+            "label": "直接用 AWS，因為它是市占第一、服務最多"
           },
           {
             "value": "c",
-            "label": "用便宜的 VPS，省錢最重要"
+            "label": "用 Vercel / Railway 這類託管平台，專心做業務"
           },
           {
             "value": "d",
             "label": "同時試用 AWS、GCP、Azure，三個都學"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "課程明確指出 Indie 路線第一階段（前 2 年）應該用託管平台（Vercel / Railway / Cloudflare），別碰 AWS / GCP，Focus 在業務而不是基礎設施。等到規模化撞牆才升級到大雲端。"
       }
     },
@@ -225,22 +225,22 @@
         "options": [
           {
             "value": "a",
-            "label": "兩個都用 Serverless（Lambda 或 Vercel Functions），因為 Serverless 自動 scale 功能很強大"
-          },
-          {
-            "value": "b",
             "label": "API 用 Serverless，WebSocket 服務用傳統 VM / 容器，因為 Serverless 不適合持續連線"
           },
           {
+            "value": "b",
+            "label": "兩個都用 Serverless（Lambda 或 Vercel Functions），因為 Serverless 自動 scale 功能很強大"
+          },
+          {
             "value": "c",
-            "label": "兩個都用傳統 VM，因為 Serverless 有 cold start 問題會影響使用者體驗"
+            "label": "API 用傳統 VM，WebSocket 用 Serverless，因為 Serverless 更適合長時間連線"
           },
           {
             "value": "d",
-            "label": "API 用傳統 VM，WebSocket 用 Serverless，因為 Serverless 更適合長時間連線"
+            "label": "兩個都用傳統 VM，因為 Serverless 有 cold start 問題會影響使用者體驗"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "課程明確指出 Serverless 適合『API（low traffic）』但『❌ 不適合持續連線（WebSocket）』；API 服務流量時有時無正是 Serverless 的黃金場景（按用量計費），但 WebSocket 需要持續連線應該用傳統 VM。"
       },
       "demos": [
@@ -395,22 +395,22 @@
         "options": [
           {
             "value": "a",
-            "label": "使用 Kubernetes，因為這是業界標準，早點學習對未來有幫助"
-          },
-          {
-            "value": "b",
             "label": "使用 Cloud Run 或 Fly.io，因為規模小、簡單需求不適合 K8s"
           },
           {
+            "value": "b",
+            "label": "繼續用 Docker + 手動管理，等到公司更大再考慮容器編排"
+          },
+          {
             "value": "c",
-            "label": "使用 AWS ECS，因為比 K8s 簡單但功能完整"
+            "label": "使用 Kubernetes，因為這是業界標準，早點學習對未來有幫助"
           },
           {
             "value": "d",
-            "label": "繼續用 Docker + 手動管理，等到公司更大再考慮容器編排"
+            "label": "使用 AWS ECS，因為比 K8s 簡單但功能完整"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "課程明確說小團隊、少量容器（<10 個）不適合 K8s，應該用 Cloud Run、Fly.io 這類簡化方案；K8s 的學習成本（3-6 個月）和維護成本（1-2 人 full-time）對新創不值得。ECS 比 K8s 簡單但仍過度複雜；手動管理無法解決課程開頭提到的自動擴展和故障恢復問題。"
       }
     },
@@ -523,18 +523,18 @@
           },
           {
             "value": "b",
-            "label": "後端產生 Signed URL 給前端，前端直接 PUT 到 S3"
+            "label": "使用 Multipart Upload API，由伺服器分片上傳"
           },
           {
             "value": "c",
-            "label": "使用 Multipart Upload API，由伺服器分片上傳"
+            "label": "後端產生 Signed URL 給前端，前端直接 PUT 到 S3"
           },
           {
             "value": "d",
             "label": "上傳到 Cloudflare CDN，CDN 自動同步到 S3"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "Signed URL 讓前端繞過伺服器直接上傳到 S3，這是課程強調的「推薦做法」——省頻寬、不過伺服器、加快上傳。其他選項都會讓流量經過伺服器或用錯工具。"
       }
     },
@@ -1339,7 +1339,7 @@
         "options": [
           {
             "value": "a",
-            "label": "因為 AWS 和 GCP 預設沒有上限，一個無限迴圈就可能產生巨額帳單，alert 能及早發現異常"
+            "label": "因為不設 alert 就無法使用 CDN 和 Cloudflare R2"
           },
           {
             "value": "b",
@@ -1347,14 +1347,14 @@
           },
           {
             "value": "c",
-            "label": "因為 budget alert 會自動把帳單降低 50% 以上"
+            "label": "因為 AWS 和 GCP 預設沒有上限，一個無限迴圈就可能產生巨額帳單，alert 能及早發現異常"
           },
           {
             "value": "d",
-            "label": "因為不設 alert 就無法使用 CDN 和 Cloudflare R2"
+            "label": "因為 budget alert 會自動把帳單降低 50% 以上"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程明確指出AWS/GCP預設無上限、一個無限loop就能產生嚇人帳單，所以Day 1必須設alert來預警。其他選項都是錯誤的——alert本身不能降低費用、不是使用某些服務的前提條件。"
       },
       "demos": [
@@ -1499,7 +1499,7 @@
         "options": [
           {
             "value": "a",
-            "label": "馬上建立 Multi-region 架構，兩個 region 都部署完整 stack，確保最高可用性"
+            "label": "設定 RPO 為 0（streaming replication），確保完全沒有資料損失"
           },
           {
             "value": "b",
@@ -1507,11 +1507,11 @@
           },
           {
             "value": "c",
-            "label": "只做每小時的 DB backup，依賴手動 restore，不需要演練"
+            "label": "馬上建立 Multi-region 架構，兩個 region 都部署完整 stack，確保最高可用性"
           },
           {
             "value": "d",
-            "label": "設定 RPO 為 0（streaming replication），確保完全沒有資料損失"
+            "label": "只做每小時的 DB backup，依賴手動 restore，不需要演練"
           }
         ],
         "answer": "b",

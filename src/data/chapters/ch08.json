@@ -95,22 +95,22 @@
         "options": [
           {
             "value": "a",
-            "label": "React，因為資源最多、職缺最大、卡關最好查"
+            "label": "Svelte，因為是新興框架、觀念最先進"
           },
           {
             "value": "b",
-            "label": "Vue，因為最好上手、能最快做出東西"
-          },
-          {
-            "value": "c",
             "label": "Angular，因為是 Google 出的、最企業級"
           },
           {
+            "value": "c",
+            "label": "React，因為資源最多、職缺最大、卡關最好查"
+          },
+          {
             "value": "d",
-            "label": "Svelte，因為是新興框架、觀念最先進"
+            "label": "Vue，因為最好上手、能最快做出東西"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程明確提到「不確定就先 React」，原因是資源最多、職缺最大、卡關最好查。Vue 雖然好上手但適合已有專案方向的人，Angular 適合企業目標，Svelte 是新興黑馬但市佔仍小，都不是新手首選。"
       }
     },
@@ -259,22 +259,22 @@
         "options": [
           {
             "value": "a",
-            "label": "顯示數字 0"
-          },
-          {
-            "value": "b",
             "label": "什麼都不顯示（空白）"
           },
           {
+            "value": "b",
+            "label": "出現錯誤訊息"
+          },
+          {
             "value": "c",
-            "label": "顯示 <span>0</span>"
+            "label": "顯示數字 0"
           },
           {
             "value": "d",
-            "label": "出現錯誤訊息"
+            "label": "顯示 <span>0</span>"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "當 count = 0 時，count && <span>{count}</span> 會因為 0 是 falsy 而短路，但 0 本身會被渲染出來。正確做法應該用 count > 0 && <span>{count}</span> 做明確判斷，才能在計數為 0 時不顯示任何東西。"
       }
     },
@@ -565,7 +565,7 @@
         "options": [
           {
             "value": "a",
-            "label": "第一種會立刻執行函式，不是綁定事件；第二種傳入函式 reference，被點擊時才執行"
+            "label": "第一種 TypeScript 會報錯；第二種符合型別檢查"
           },
           {
             "value": "b",
@@ -573,14 +573,14 @@
           },
           {
             "value": "c",
-            "label": "第一種會導致效能問題；第二種會自動最佳化"
+            "label": "第一種會立刻執行函式，不是綁定事件；第二種傳入函式 reference，被點擊時才執行"
           },
           {
             "value": "d",
-            "label": "第一種 TypeScript 會報錯；第二種符合型別檢查"
+            "label": "第一種會導致效能問題；第二種會自動最佳化"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "onClick={handleClick()} 立刻呼叫函式，返回值被設為 onClick 的值（通常是 undefined），所以事件根本不會綁定。onClick={handleClick} 傳入函式本身，React 會在使用者點擊時才執行它，這是正確的做法。"
       }
     },
@@ -955,11 +955,11 @@
         "options": [
           {
             "value": "a",
-            "label": "子 component 也會 re-render，即使 props 沒變"
+            "label": "子 component 不會 re-render，React 很聰明會自動判斷"
           },
           {
             "value": "b",
-            "label": "子 component 不會 re-render，React 很聰明會自動判斷"
+            "label": "取決於子 component 內部有沒有使用 useState"
           },
           {
             "value": "c",
@@ -967,10 +967,10 @@
           },
           {
             "value": "d",
-            "label": "取決於子 component 內部有沒有使用 useState"
+            "label": "子 component 也會 re-render，即使 props 沒變"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "React 預設行為是「父 re-render → 所有子都 re-render」，即使 props 沒變。這是效能瓶頸的來源，需要用 React.memo、useMemo、useCallback 等工具才能優化。"
       }
     },
@@ -1119,7 +1119,7 @@
         "options": [
           {
             "value": "a",
-            "label": "中間經過的元件都要寫 user prop，即使它們根本不需要用到 user"
+            "label": "props 會發生命名衝突，導致資料覆蓋"
           },
           {
             "value": "b",
@@ -1127,14 +1127,14 @@
           },
           {
             "value": "c",
-            "label": "每個元件都要寫 useContext hook 才能接收 props"
+            "label": "中間經過的元件都要寫 user prop，即使它們根本不需要用到 user"
           },
           {
             "value": "d",
-            "label": "props 會發生命名衝突，導致資料覆蓋"
+            "label": "每個元件都要寫 useContext hook 才能接收 props"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "Props drilling 的痛點就是中間的元件 Layout、Sidebar、Menu 都要接收並傳遞 user，即使它們本身不需要這個資料。Context 的作用就是讓需要的元件直接取用，跳過中間層。"
       }
     },
@@ -1199,22 +1199,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用 useState 分別管理每個欄位（setProducts、setTotal、setDiscount、setShipping），邏輯清楚"
-          },
-          {
-            "value": "b",
             "label": "用 useReducer 集中管理購物車 state 和所有 action，邏輯改動時只需改 reducer"
           },
           {
+            "value": "b",
+            "label": "用 useState 搭配 useCallback 優化效能，就足以應付複雜的 state"
+          },
+          {
             "value": "c",
-            "label": "直接用全域 state 管理套件（Redux / Zustand），useReducer 功能不夠"
+            "label": "用 useState 分別管理每個欄位（setProducts、setTotal、setDiscount、setShipping），邏輯清楚"
           },
           {
             "value": "d",
-            "label": "用 useState 搭配 useCallback 優化效能，就足以應付複雜的 state"
+            "label": "直接用全域 state 管理套件（Redux / Zustand），useReducer 功能不夠"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "這個場景符合 useReducer 的三個條件：(1) state 是物件、多欄位 (2) 多種相關 action (3) action 之間有依賴關係（如加商品會影響總價、套用折扣也會影響總價）。useReducer 能把所有邏輯集中在 reducer 裡，比多個 useState 更好維護。"
       }
     },
@@ -1523,7 +1523,7 @@
         "options": [
           {
             "value": "a",
-            "label": "Zustand，因為學習曲線低、bundle size 小、是 2026 主流"
+            "label": "React Context，因為不用額外安裝、內建就有"
           },
           {
             "value": "b",
@@ -1531,14 +1531,14 @@
           },
           {
             "value": "c",
-            "label": "React Context，因為不用額外安裝、內建就有"
+            "label": "Jotai，因為派生 atom 功能比 Zustand 強大"
           },
           {
             "value": "d",
-            "label": "Jotai，因為派生 atom 功能比 Zustand 強大"
+            "label": "Zustand，因為學習曲線低、bundle size 小、是 2026 主流"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "Zustand 在學習曲線、檔案大小、2026 業界主流度上都最平衡，特別適合新專案。Context 性能差、Redux 學習曲線中等，Jotai 則適合需要細粒度派生狀態的場景。"
       }
     },
@@ -1611,22 +1611,22 @@
         "options": [
           {
             "value": "a",
-            "label": "馬上給所有 item component 套上 React.memo，防止 re-render"
-          },
-          {
-            "value": "b",
             "label": "使用 Virtual Scrolling，一次只渲染視窗內看得到的項目"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "把整個清單用 useMemo 包起來，cache 計算結果"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "使用 Code Splitting 把清單頁面分離成另一個 bundle"
+          },
+          {
+            "value": "d",
+            "label": "馬上給所有 item component 套上 React.memo，防止 re-render"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "Virtual Scrolling 是解決「一次渲染 1000+ 個 DOM 卡頓」的標準方案，只渲染看得見的部分而不是全部。React.memo、useMemo、Code Splitting 都不是針對這個問題的直接解方。"
       }
     },
@@ -1871,22 +1871,22 @@
         "options": [
           {
             "value": "a",
-            "label": "React Query（server state）+ Zustand（client state）+ React Hook Form + Zod（form）"
-          },
-          {
-            "value": "b",
             "label": "Next.js + TypeScript + Tailwind CSS"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "PostgreSQL + Drizzle ORM + Clerk"
+          },
+          {
+            "value": "c",
+            "label": "React Query（server state）+ Zustand（client state）+ React Hook Form + Zod（form）"
           },
           {
             "value": "d",
             "label": "Vercel Blob + Cloudflare R2 + Resend"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程明確列出 State / Data 層包含三部分：React Query 管理 server state、Zustand 管理 client state、React Hook Form + Zod 管理表單。其他選項分別是 Framework、Database、或 Storage/Email 層，不是資料管理的完整組合。"
       }
     },
@@ -2124,22 +2124,22 @@
         "options": [
           {
             "value": "a",
-            "label": "整個都寫成 Server Component，在 Server 端過濾文章，傳回過濾好的結果"
+            "label": "寫成 Server Component，但加上 useState 和 onChange 事件來處理搜尋邏輯"
           },
           {
             "value": "b",
-            "label": "Server Component 負責從資料庫抓文章，傳給 Client Component；Client Component 負責搜尋輸入和即時過濾"
-          },
-          {
-            "value": "c",
             "label": "整個都寫成 Client Component，用 useEffect 從 API 抓文章，這樣才能用 useState 做搜尋"
           },
           {
+            "value": "c",
+            "label": "整個都寫成 Server Component，在 Server 端過濾文章，傳回過濾好的結果"
+          },
+          {
             "value": "d",
-            "label": "寫成 Server Component，但加上 useState 和 onChange 事件來處理搜尋邏輯"
+            "label": "Server Component 負責從資料庫抓文章，傳給 Client Component；Client Component 負責搜尋輸入和即時過濾"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "Server Component 可以直接存取資料庫抓資料，但不能用 useState 和事件監聽；Client Component 則相反。最佳實作是 Server 端負責資料抓取，Client 端負責互動邏輯，兩者搭配才能兼得效能和互動性。"
       }
     },
@@ -2200,7 +2200,7 @@
         "options": [
           {
             "value": "a",
-            "label": "計算本身耗時不到 5ms，useMemo 的儲存和依賴比較成本反而更大"
+            "label": "應該用 React.memo 而不是 useMemo"
           },
           {
             "value": "b",
@@ -2208,14 +2208,14 @@
           },
           {
             "value": "c",
-            "label": "應該用 React.memo 而不是 useMemo"
+            "label": "計算本身耗時不到 5ms，useMemo 的儲存和依賴比較成本反而更大"
           },
           {
             "value": "d",
             "label": "useMemo 不支援複雜計算，只能用在簡單值"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程強調 useMemo 有成本——儲存結果 + 比較依賴。如果原本計算就很快（< 5ms），useMemo 的開銷反而使總耗時更長。這是『不是永遠包』的核心概念——要先 measure 再 optimize。"
       }
     }

@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
   if (!gate.ok) return gate.response;
 
   const { chapterId } = await req.json();
-  if (!chapterId) return NextResponse.json({ error: "chapter_id_required" }, { status: 400 });
+  if (chapterId === undefined || chapterId === null || chapterId === "") return NextResponse.json({ error: "chapter_id_required" }, { status: 400 });
 
   const chapter = await getChapter(Number(chapterId));
   if (!chapter) return NextResponse.json({ error: "chapter_not_found" }, { status: 404 });

@@ -110,15 +110,15 @@
         "options": [
           {
             "value": "a",
-            "label": "Dev → Build → Runtime"
+            "label": "Build → Artifact → 監控"
           },
           {
             "value": "b",
-            "label": "Dev → Artifact → Build"
+            "label": "Dev → Build → Runtime"
           },
           {
             "value": "c",
-            "label": "Build → Artifact → 監控"
+            "label": "Dev → Artifact → Build"
           },
           {
             "value": "d",
@@ -444,11 +444,11 @@
         "options": [
           {
             "value": "a",
-            "label": "Railway——連 GitHub、內建 DB 整合、push 即部署，最簡單上手"
+            "label": "Heroku——業界最成熟、功能最完整、最值得信賴"
           },
           {
             "value": "b",
-            "label": "Fly.io——全球多個 region、自動就近 routing、適合全球用戶"
+            "label": "Railway——連 GitHub、內建 DB 整合、push 即部署，最簡單上手"
           },
           {
             "value": "c",
@@ -456,10 +456,10 @@
           },
           {
             "value": "d",
-            "label": "Heroku——業界最成熟、功能最完整、最值得信賴"
+            "label": "Fly.io——全球多個 region、自動就近 routing、適合全球用戶"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "課程明確提到 Railway 的特色就是「最簡單、UI 漂亮、DB 整合超好」，且「不想學 Docker」的人最適合用 Railway 的 CLI 一鍵部署。Fly.io 是針對全球部署優化、Render 是功能平衡但比較像 Heroku、Heroku 已經貴到不行且取消免費方案，都不符合題目的「最簡單」需求。"
       }
     },
@@ -840,7 +840,7 @@
         "options": [
           {
             "value": "a",
-            "label": "在 .github/workflows/ 資料夾下寫一個 YAML 檔，裡面定義 event、job 和 step，push 上去就會自動跑"
+            "label": "安裝 GitHub 的桌面應用程式，在本機設定好自動化腳本，這樣 push 時才會執行"
           },
           {
             "value": "b",
@@ -848,14 +848,14 @@
           },
           {
             "value": "c",
-            "label": "安裝 GitHub 的桌面應用程式，在本機設定好自動化腳本，這樣 push 時才會執行"
+            "label": "在 .github/workflows/ 資料夾下寫一個 YAML 檔，裡面定義 event、job 和 step，push 上去就會自動跑"
           },
           {
             "value": "d",
             "label": "寫好測試程式後，在 main branch 建立一個特殊檔案 CI.js，GitHub 會自動偵測並執行"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "GitHub Actions 就是透過 .github/workflows/ 下的 YAML 檔定義自動化流程，只要 push 上去就自動執行。其他選項要嘛是需要手動觸發，要嘛是用錯工具或格式。"
       }
     },

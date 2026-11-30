@@ -43,7 +43,7 @@
         "options": [
           {
             "value": "a",
-            "label": "用 ref 包裝整個購物車物件，calculated 用 computed 監聽這個 ref"
+            "label": "用 reactive 包裝購物車物件，每次改動用 watch 手動觸發總價計算"
           },
           {
             "value": "b",
@@ -51,11 +51,11 @@
           },
           {
             "value": "c",
-            "label": "用 ref 分別存購物項目陣列和總價，改動時用 watch 手動更新總價"
+            "label": "用 ref 包裝整個購物車物件，calculated 用 computed 監聽這個 ref"
           },
           {
             "value": "d",
-            "label": "用 reactive 包裝購物車物件，每次改動用 watch 手動觸發總價計算"
+            "label": "用 ref 分別存購物項目陣列和總價，改動時用 watch 手動更新總價"
           }
         ],
         "answer": "b",
@@ -124,22 +124,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用 storeToRefs() 包裝 store，才能保持響應式"
+            "label": "用 store.$state.name 讀取，這樣不需要 storeToRefs"
           },
           {
             "value": "b",
-            "label": "直接從 store 解構 name，響應式會自動保持"
+            "label": "用 storeToRefs() 包裝 store，才能保持響應式"
           },
           {
             "value": "c",
-            "label": "用 store.$state.name 讀取，這樣不需要 storeToRefs"
+            "label": "直接從 store 解構 name，響應式會自動保持"
           },
           {
             "value": "d",
             "label": "定義一個本地的 ref 複製 store 的 name 值"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "因為 store 的狀態是物件參考，直接解構會失去響應式。storeToRefs() 會把每個狀態轉成 ref，才能在元件內保持響應式更新。其他選項都不能正確保持響應式。"
       }
     },
@@ -208,7 +208,7 @@
           },
           {
             "value": "b",
-            "label": "v-memo，只在 item.selected 改變時才重新渲染該項目"
+            "label": "用 v-if 隱藏看不見的項目"
           },
           {
             "value": "c",
@@ -216,10 +216,10 @@
           },
           {
             "value": "d",
-            "label": "用 v-if 隱藏看不見的項目"
+            "label": "v-memo，只在 item.selected 改變時才重新渲染該項目"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "v-memo 專門用來快取列表項目的渲染結果，只在指定的依賴值改變時才重新渲染，適合大列表效能優化。Teleport 是解決定位問題、Suspense 是處理非同步載入、v-if 會持續檢查都不是最佳方案。"
       }
     },

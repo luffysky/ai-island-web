@@ -79,22 +79,22 @@
         "options": [
           {
             "value": "a",
-            "label": "會不會寫出高效能的 code，效率越高薪水越高"
-          },
-          {
-            "value": "b",
             "label": "能不能把事情「做完」（ship），包括估時、溝通、文件、排優先序等專案管理能力"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "學歷背景和證照數量，名校畢業的工程師自然薪資更高"
+          },
+          {
+            "value": "c",
+            "label": "會不會寫出高效能的 code，效率越高薪水越高"
           },
           {
             "value": "d",
             "label": "工作年資有沒有達到 5 年以上，資深工程師才能談到百萬年薪"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "課程開頭直接點出：同等經驗的工程師差別在「能不能 ship」。估時不準、任務拖延、沒文件、不會溝通導致東西出不來，就升不上去；反之會專案管理的工程師信任度高、能升遷快、甚至能獨立撐 SaaS，這才是薪資差距的根本原因。"
       }
     },
@@ -175,22 +175,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為敏捷的文件更詳細，更容易追蹤進度"
-          },
-          {
-            "value": "b",
-            "label": "因為軟體的需求容易變化，敏捷可以邊做邊調整；瀑布需求一改就得整個重來"
-          },
-          {
-            "value": "c",
             "label": "因為敏捷不需要客戶參與，效率更高"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "因為瀑布只適合新創公司，而敏捷適合大公司"
+          },
+          {
+            "value": "c",
+            "label": "因為軟體的需求容易變化，敏捷可以邊做邊調整；瀑布需求一改就得整個重來"
+          },
+          {
+            "value": "d",
+            "label": "因為敏捷的文件更詳細，更容易追蹤進度"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "課程核心就在說三個流派適合不同情境。敏捷的優點是『歡迎需求變化』、『每 2-4 週小交付』，而瀑布的致命缺點正是『需求一改整個重來』。敏捷就是為了應對軟體業需求不確定的特性而誕生的。"
       },
       "demos": [
@@ -525,11 +525,11 @@
         "options": [
           {
             "value": "a",
-            "label": "工程師偷懶、故意報少時間"
+            "label": "人類大腦天生對未來太樂觀、只想到順利情況、沒考慮細節和中斷"
           },
           {
             "value": "b",
-            "label": "人類大腦天生對未來太樂觀、只想到順利情況、沒考慮細節和中斷"
+            "label": "估時的人經驗不足、應該找資深工程師才準"
           },
           {
             "value": "c",
@@ -537,10 +537,10 @@
           },
           {
             "value": "d",
-            "label": "估時的人經驗不足、應該找資深工程師才準"
+            "label": "工程師偷懶、故意報少時間"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "課程強調這是大腦結構問題（規劃謬誤、快樂路徑偏誤、細節隱藏、過度自信、沒考慮中斷），不是態度或經驗問題。即使資深工程師也容易低估，因為這是人類認知的普遍規律。"
       }
     },
@@ -1020,22 +1020,22 @@
         "options": [
           {
             "value": "a",
-            "label": "立刻等 DB 真的爆掉再處理，現在先不用管"
-          },
-          {
-            "value": "b",
-            "label": "這是個 Risk，應該評估機率×影響，決定要避免、緩解、轉移還是接受"
-          },
-          {
-            "value": "c",
             "label": "因為是技術問題，直接交給工程師去修，PM 不用參與"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "把「DB 可能爆掉」登記為 Issue，納入本週 sprint"
+          },
+          {
+            "value": "c",
+            "label": "立刻等 DB 真的爆掉再處理，現在先不用管"
+          },
+          {
+            "value": "d",
+            "label": "這是個 Risk，應該評估機率×影響，決定要避免、緩解、轉移還是接受"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "「DB 可能爆掉」是尚未發生的事，屬於 Risk（不是已經爆炸的 Issue）。PM 的工作就是用風險評估矩陣評估機率和影響，然後選擇合適的緩解策略（避免、緩解、轉移或接受），而不是等事情發生後才 firefighting。"
       },
       "demos": [
@@ -1146,22 +1146,22 @@
         "options": [
           {
             "value": "a",
-            "label": "等到會議前一天再跟 Tony 說，這樣他有時間準備"
+            "label": "在專案狀態報告裡寫清楚，Tony 自己看報告就會知道，不用特別說"
           },
           {
             "value": "b",
-            "label": "先主動告訴 Tony 延期的原因和你的解決方案，不讓他在會議上被 surprise"
+            "label": "等到會議前一天再跟 Tony 說，這樣他有時間準備"
           },
           {
             "value": "c",
-            "label": "只跟直屬主管報告，由主管再轉告 Tony，這樣比較正式"
+            "label": "先主動告訴 Tony 延期的原因和你的解決方案，不讓他在會議上被 surprise"
           },
           {
             "value": "d",
-            "label": "在專案狀態報告裡寫清楚，Tony 自己看報告就會知道，不用特別說"
+            "label": "只跟直屬主管報告，由主管再轉告 Tony，這樣比較正式"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "這課強調「別 surprise 高層」和「帶解法不帶問題」——你要主動、提前讓 Tony 知道壞消息和你的因應方案，這樣他在會議上才能有信心地回答，而不是被動挨質問。"
       },
       "demos": [
@@ -1625,18 +1625,18 @@
           },
           {
             "value": "b",
-            "label": "Linear 做 Issue Tracking + Notion 做文件 + Slack 溝通"
+            "label": "Trello 做 Issue Tracking + Notion 做文件 + Discord 溝通"
           },
           {
             "value": "c",
-            "label": "Asana 做 Issue Tracking + Coda 做文件 + Microsoft Teams 溝通"
+            "label": "Linear 做 Issue Tracking + Notion 做文件 + Slack 溝通"
           },
           {
             "value": "d",
-            "label": "Trello 做 Issue Tracking + Notion 做文件 + Discord 溝通"
+            "label": "Asana 做 Issue Tracking + Coda 做文件 + Microsoft Teams 溝通"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "課程明確指出「Linear（新創最熱）+ Notion（全能）+ Slack」是 2026 indie 真實組合，能撐到 100 人公司。10 人新創應該選輕便、快速的工具，而非 Jira（大企業標配、UI 慢、學習曲線陡）或 Asana（跨職能但工程功能弱）。"
       },
       "demos": [
@@ -1987,22 +1987,22 @@
         "options": [
           {
             "value": "a",
-            "label": "立刻找他談話，說『我注意到你最近 code review 常被打回，會擔心影響 deadline，能幫你嗎？』然後一起想辦法"
-          },
-          {
-            "value": "b",
-            "label": "再等幾個月觀察看看，如果真的沒改善再考慮處理"
-          },
-          {
-            "value": "c",
             "label": "自己接手他的工作做，這樣品質有保障，他可以減少壓力"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "在下次月度績效評估時才提出來，這樣比較正式"
+          },
+          {
+            "value": "c",
+            "label": "再等幾個月觀察看看，如果真的沒改善再考慮處理"
+          },
+          {
+            "value": "d",
+            "label": "立刻找他談話，說『我注意到你最近 code review 常被打回，會擔心影響 deadline，能幫你嗎？』然後一起想辦法"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "這課強調新手 Manager 常見錯誤之一是『避免困難對話』——拖延不講會導致後來非得開除不可。正確做法是立刻給 feedback，用『直接但 supportive』的方式處理（注意到 X、會擔心 Y、能幫你嗎），這樣既解決問題又保護關係。"
       },
       "demos": [
@@ -2140,22 +2140,22 @@
         "options": [
           {
             "value": "a",
-            "label": "AI 會接手大量行政工作，PM 要轉變成『AI 編排師』，但同時入門 PM 和中階 PM 的職缺會減少，競爭變得更激烈"
-          },
-          {
-            "value": "b",
             "label": "公司會裁減所有 PM，改由工程師直接決定產品方向，PM 這個職位會完全消失"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "PM 只需要學會用 AI 工具就能勝任，不需要累積任何 domain knowledge 或專業深度"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "產品開發會變得更簡單，因為 AI 能自動完成所有決策，PM 的重要性會降低"
+          },
+          {
+            "value": "d",
+            "label": "AI 會接手大量行政工作，PM 要轉變成『AI 編排師』，但同時入門 PM 和中階 PM 的職缺會減少，競爭變得更激烈"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "課程的核心是 PM 角色在進化而非消失：AI 接手 admin work（趨勢 1），但高階 PM 工作反而增加，同時需要更強的判斷力、垂直專精（趨勢 3）和 outcome 責任。中階和入門 PM 的職缺才是真正在縮減。"
       },
       "demos": [
@@ -2281,22 +2281,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Sprint Planning（衝刺規劃）"
-          },
-          {
-            "value": "b",
             "label": "Daily Standup（每日站會）"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "Sprint Review（衝刺審查）"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "Retrospective（回顧）"
+          },
+          {
+            "value": "d",
+            "label": "Sprint Planning（衝刺規劃）"
           }
         ],
-        "answer": "d",
+        "answer": "c",
         "explanation": "Retrospective 是團隊內部在 Sprint 結束後討論「What went well / What didn't」和訂定改善行動的會議。Sprint Review 是向 stakeholder demo 收 feedback，兩者目的不同。"
       },
       "demos": [

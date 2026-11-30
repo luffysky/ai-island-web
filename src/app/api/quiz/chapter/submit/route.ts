@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
     answers?: SubmittedAnswer[];
   };
 
-  if (!chapterId || !Array.isArray(answers)) {
+  if (typeof chapterId !== "number" || !Number.isInteger(chapterId) || chapterId < 0 || !Array.isArray(answers)) {
     return NextResponse.json({ error: "bad_payload" }, { status: 400 });
   }
 

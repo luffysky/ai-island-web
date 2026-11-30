@@ -297,22 +297,22 @@
         "options": [
           {
             "value": "a",
-            "label": "CI 是每次 push 自動測試和建置；CD 是通過後自動上線"
+            "label": "CI 是快取 npm 套件；CD 是清除部署紀錄"
           },
           {
             "value": "b",
-            "label": "CI 是持續整合程式碼；CD 是持續刪除舊版本"
-          },
-          {
-            "value": "c",
             "label": "CI 是定時檢查程式碼品質；CD 是手動部署到伺服器"
           },
           {
+            "value": "c",
+            "label": "CI 是每次 push 自動測試和建置；CD 是通過後自動上線"
+          },
+          {
             "value": "d",
-            "label": "CI 是快取 npm 套件；CD 是清除部署紀錄"
+            "label": "CI 是持續整合程式碼；CD 是持續刪除舊版本"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程明確定義 CI（Continuous Integration）是每 push 自動測試和 build，CD（Continuous Deployment）是通過測試後自動上線。其他選項都是似是而非的錯誤定義。"
       },
       "demos": [
@@ -469,18 +469,18 @@
           },
           {
             "value": "b",
-            "label": "Netlify，因為老牌社群最大、最穩定"
+            "label": "GitHub Pages，因為免費又簡單"
           },
           {
             "value": "c",
-            "label": "Cloudflare Pages，因為有 300+ 城市 CDN 和無頻寬限制"
+            "label": "Netlify，因為老牌社群最大、最穩定"
           },
           {
             "value": "d",
-            "label": "GitHub Pages，因為免費又簡單"
+            "label": "Cloudflare Pages，因為有 300+ 城市 CDN 和無頻寬限制"
           }
         ],
-        "answer": "c",
+        "answer": "d",
         "explanation": "Vercel 雖然 Next.js 支援最強，但流量有費用；Cloudflare Pages 擁有全球最廣的 CDN（300+ 城市）、無頻寬限制、免費 500 builds/月，最適合既要速度又要省錢的情況。"
       }
     },
@@ -693,11 +693,11 @@
         "options": [
           {
             "value": "a",
-            "label": "為了節省成本，Staging Database 比較便宜"
+            "label": "Vercel 系統規定一定要這樣做"
           },
           {
             "value": "b",
-            "label": "因為 Preview 是給設計師看的，不需要真實資料"
+            "label": "為了節省成本，Staging Database 比較便宜"
           },
           {
             "value": "c",
@@ -705,7 +705,7 @@
           },
           {
             "value": "d",
-            "label": "Vercel 系統規定一定要這樣做"
+            "label": "因為 Preview 是給設計師看的，不需要真實資料"
           }
         ],
         "answer": "c",
@@ -1041,11 +1041,11 @@
         "options": [
           {
             "value": "a",
-            "label": "立刻開 hotfix branch、修好就馬上部署到 production，因為很急"
+            "label": "直接在 production database 改資料，比部署 code 快"
           },
           {
             "value": "b",
-            "label": "開 hotfix branch、快速 review、部署，但改成週一早上執行，避開週五下午這個危險時段"
+            "label": "立刻開 hotfix branch、修好就馬上部署到 production，因為很急"
           },
           {
             "value": "c",
@@ -1053,10 +1053,10 @@
           },
           {
             "value": "d",
-            "label": "直接在 production database 改資料，比部署 code 快"
+            "label": "開 hotfix branch、快速 review、部署，但改成週一早上執行，避開週五下午這個危險時段"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "Hotfix 確實需要快速流程，但部署時機同樣重要——週五下午出事沒人改。正確做法是快速修+review，但選在流量低峰、有人值班的時段（週一早上）才部署。倉促在週五部署會讓問題更嚴重。"
       },
       "demos": [
@@ -1167,7 +1167,7 @@
         "options": [
           {
             "value": "a",
-            "label": "npm，因為它是 Node 內建，最安全可靠"
+            "label": "bun，因為它是最新的工具，一定是最好的"
           },
           {
             "value": "b",
@@ -1175,11 +1175,11 @@
           },
           {
             "value": "c",
-            "label": "yarn，因為它是 Facebook 出的，生態最完整"
+            "label": "npm，因為它是 Node 內建，最安全可靠"
           },
           {
             "value": "d",
-            "label": "bun，因為它是最新的工具，一定是最好的"
+            "label": "yarn，因為它是 Facebook 出的，生態最完整"
           }
         ],
         "answer": "b",
@@ -1234,7 +1234,7 @@
         "options": [
           {
             "value": "a",
-            "label": "GitHub Flow：從 main 開短期 branch、PR review 後直接 merge 回 main 並部署"
+            "label": "Long-lived branches：開長期分支保持各版本穩定、每週才合一次"
           },
           {
             "value": "b",
@@ -1242,14 +1242,14 @@
           },
           {
             "value": "c",
-            "label": "Trunk-Based：所有人都直接 push 到 main、用 feature flag 控制功能開關"
+            "label": "GitHub Flow：從 main 開短期 branch、PR review 後直接 merge 回 main 並部署"
           },
           {
             "value": "d",
-            "label": "Long-lived branches：開長期分支保持各版本穩定、每週才合一次"
+            "label": "Trunk-Based：所有人都直接 push 到 main、用 feature flag 控制功能開關"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "GitHub Flow 最適合小型團隊與頻繁部署的場景。Git Flow 太複雜、適合大型多版本軟體；Trunk-Based 需要成熟 feature flag 系統；Long-lived branches 違反 branching 心法，會拖延上線時間。"
       },
       "demos": [
@@ -1439,18 +1439,18 @@
           },
           {
             "value": "b",
-            "label": "先讚美這段邏輯清晰，指出問題在哪、為什麼要分開處理、怎麼改，最後給鼓勵"
-          },
-          {
-            "value": "c",
             "label": "只在代碼下方標註「有問題」，讓對方自己猜是什麼意思"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "用 Suggest changes 直接修改代碼，不用寫解釋"
+          },
+          {
+            "value": "d",
+            "label": "先讚美這段邏輯清晰，指出問題在哪、為什麼要分開處理、怎麼改，最後給鼓勵"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "好的 review 要用 sandwich pattern：先讚美、再指出具體問題和改進方向、最後鼓勵。這樣才是「教學 + 建立共識」而不是單純批評，也符合「什麼錯、為什麼錯、怎麼改」的三要素。"
       },
       "demos": [
@@ -1560,11 +1560,11 @@
         "options": [
           {
             "value": "a",
-            "label": "1.2.1"
+            "label": "1.3.0"
           },
           {
             "value": "b",
-            "label": "1.3.0"
+            "label": "1.2.1"
           },
           {
             "value": "c",
@@ -1664,7 +1664,7 @@
         "options": [
           {
             "value": "a",
-            "label": "只有 1-2 個完全獨立的應用程式，互相不需要共用程式碼"
+            "label": "所有應用程式都用不同的技術棧和團隊，release cycle 完全不同"
           },
           {
             "value": "b",
@@ -1672,11 +1672,11 @@
           },
           {
             "value": "c",
-            "label": "團隊規模小，不需要 CI/CD 加速"
+            "label": "只有 1-2 個完全獨立的應用程式，互相不需要共用程式碼"
           },
           {
             "value": "d",
-            "label": "所有應用程式都用不同的技術棧和團隊，release cycle 完全不同"
+            "label": "團隊規模小，不需要 CI/CD 加速"
           }
         ],
         "answer": "b",
@@ -1840,22 +1840,22 @@
         "options": [
           {
             "value": "a",
-            "label": "UI 元件要在 App 內某頁才看得到，改一個按鈕要點很多步才能驗證"
-          },
-          {
-            "value": "b",
             "label": "npm 套件太多，安裝速度太慢"
           },
           {
+            "value": "b",
+            "label": "設計師用的設計軟體和工程師用的程式碼無法同步"
+          },
+          {
             "value": "c",
-            "label": "TypeScript 型別檢查太嚴格"
+            "label": "UI 元件要在 App 內某頁才看得到，改一個按鈕要點很多步才能驗證"
           },
           {
             "value": "d",
-            "label": "設計師用的設計軟體和工程師用的程式碼無法同步"
+            "label": "TypeScript 型別檢查太嚴格"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程開頭明確列出「痛點」：元件要在 App 內才看得到、改 1 個 button 要點 5 步才能驗證。Storybook 就是為了解決這個問題，提供獨立的 component playground，讓開發者不用跑整個 App 也能快速開發和測試元件。"
       }
     },
@@ -2064,22 +2064,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為 Unit Test 最容易寫，所以要寫最多"
-          },
-          {
-            "value": "b",
-            "label": "Unit Test 快速、便宜、容易找到 bug 根源；E2E Test 慢且昂貴，只用來驗證核心使用者旅程"
-          },
-          {
-            "value": "c",
             "label": "因為 E2E Test 用 Playwright 執行，比 Vitest 效能差"
           },
           {
-            "value": "d",
+            "value": "b",
+            "label": "因為 Unit Test 最容易寫，所以要寫最多"
+          },
+          {
+            "value": "c",
             "label": "Unit Test 不需要 mock，所以比 Integration Test 更重要"
+          },
+          {
+            "value": "d",
+            "label": "Unit Test 快速、便宜、容易找到 bug 根源；E2E Test 慢且昂貴，只用來驗證核心使用者旅程"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "Testing Pyramid 的核心概念是投資報酬率：Unit Test 執行快、成本低、能快速定位問題，適合大量撰寫；E2E Test 需要真實瀏覽器執行且慢速，應該只用在驗證核心使用者流程（Happy path），才是務實的測試策略。"
       }
     },
@@ -2184,7 +2184,7 @@
         "options": [
           {
             "value": "a",
-            "label": "在網站上線後定期測量速度，如果太慢就優化程式碼"
+            "label": "選擇輕量級的套件庫，例如用 date-fns 取代 moment.js"
           },
           {
             "value": "b",
@@ -2196,7 +2196,7 @@
           },
           {
             "value": "d",
-            "label": "選擇輕量級的套件庫，例如用 date-fns 取代 moment.js"
+            "label": "在網站上線後定期測量速度，如果太慢就優化程式碼"
           }
         ],
         "answer": "b",
@@ -2292,22 +2292,22 @@
         "options": [
           {
             "value": "a",
-            "label": "使用語意化 HTML（如 <button>、<nav>、<main>）而不是用 <div> 加 CSS 模擬"
+            "label": "只在上線前才進行無障礙檢測和修正"
           },
           {
             "value": "b",
-            "label": "為所有網頁元素都加上 ARIA 屬性，確保完整的無障礙標籤"
+            "label": "使用語意化 HTML（如 <button>、<nav>、<main>）而不是用 <div> 加 CSS 模擬"
           },
           {
             "value": "c",
-            "label": "只在上線前才進行無障礙檢測和修正"
+            "label": "為所有網頁元素都加上 ARIA 屬性，確保完整的無障礙標籤"
           },
           {
             "value": "d",
             "label": "使用 axe DevTools 自動測試就足夠，不需要手動測試"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "課程明確指出「語意化 HTML > ARIA（80% 解決）」且列為「必做（投資報酬比高）」的第一項。ARIA 應該只在 HTML 本身無法表達時才補強；自動測試只能抓 50%，剩下需要手動測；無障礙應該從 day 1 就做，不要後補。"
       }
     },
@@ -2617,11 +2617,11 @@
         "options": [
           {
             "value": "a",
-            "label": "MIT License"
+            "label": "Apache 2.0 License"
           },
           {
             "value": "b",
-            "label": "Apache 2.0 License"
+            "label": "BSD License"
           },
           {
             "value": "c",
@@ -2629,7 +2629,7 @@
           },
           {
             "value": "d",
-            "label": "BSD License"
+            "label": "MIT License"
           }
         ],
         "answer": "c",

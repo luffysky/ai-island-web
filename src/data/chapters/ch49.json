@@ -81,22 +81,22 @@
         "options": [
           {
             "value": "a",
-            "label": "純 LLM、因為它回答了你的問題"
+            "label": "Workflow Bot、因為它有規劃流程的能力"
           },
           {
             "value": "b",
-            "label": "LLM with Tool Use、因為它呼叫了工具"
-          },
-          {
-            "value": "c",
             "label": "Agent、因為它有多輪迴圈、自己決定下一步、有目標導向"
           },
           {
+            "value": "c",
+            "label": "LLM with Tool Use、因為它呼叫了工具"
+          },
+          {
             "value": "d",
-            "label": "Workflow Bot、因為它有規劃流程的能力"
+            "label": "純 LLM、因為它回答了你的問題"
           }
         ],
-        "answer": "c",
+        "answer": "b",
         "explanation": "Agent 的核心是「多輪迴圈 + 自主決策 + 目標導向」。這個例子中 AI 不是被告訴做什麼，而是自己拆解任務、看結果決定下一步（是否需要查簽證），這正是 Agent 的定義。LLM with Tool Use 只能一次呼叫工具就結束，無法自主迴圈。"
       }
     },
@@ -157,11 +157,11 @@
           },
           {
             "value": "c",
-            "label": "它的回答速度更快，因為用了最新的 AI 模型"
+            "label": "它能同時跟很多使用者聊天，效率更高"
           },
           {
             "value": "d",
-            "label": "它能同時跟很多使用者聊天，效率更高"
+            "label": "它的回答速度更快，因為用了最新的 AI 模型"
           }
         ],
         "answer": "b",
@@ -241,18 +241,18 @@
           },
           {
             "value": "b",
-            "label": "2024 下半年 Devin、Cursor Agent 等工具讓 Agent 從 demo 變成真的能用"
-          },
-          {
-            "value": "c",
             "label": "2023 年 LangChain 推出 Agent 框架，業界開始嘗試客服應用"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "2025 年各大 SaaS 開始加入 Agent 模式，成為產品標配"
+          },
+          {
+            "value": "d",
+            "label": "2024 下半年 Devin、Cursor Agent 等工具讓 Agent 從 demo 變成真的能用"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "課程強調 2024 下半年是「**關鍵轉折**」，Agent 從炫但不實用的 demo，真正演進到能寫完整 feature、改多個檔案的實用工具。這是從『不能用』到『真的能用』的分界點，也是課程標題『進化簡史』的核心主軸。"
       }
     },
@@ -421,22 +421,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Plan-and-Execute 先把全部步驟規劃好再執行，ReAct 是邊想邊做邊調整"
-          },
-          {
-            "value": "b",
-            "label": "Plan-and-Execute 用得到工具，ReAct 用不到工具"
-          },
-          {
-            "value": "c",
             "label": "Plan-and-Execute 只能處理短任務，ReAct 可以處理長任務"
           },
           {
-            "value": "d",
+            "value": "b",
+            "label": "Plan-and-Execute 先把全部步驟規劃好再執行，ReAct 是邊想邊做邊調整"
+          },
+          {
+            "value": "c",
             "label": "Plan-and-Execute 需要使用者點擊確認每一步，ReAct 不需要"
+          },
+          {
+            "value": "d",
+            "label": "Plan-and-Execute 用得到工具，ReAct 用不到工具"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "這是 Plan-and-Execute 的核心概念—先由 Planner 產出完整步驟清單，再由 Executor 逐步執行。ReAct 則是即時思考和行動，每一步都邊想邊做。其他選項都不符合課程內容。"
       }
     },
@@ -501,18 +501,18 @@
           },
           {
             "value": "b",
-            "label": "Pipeline（流水線）pattern，讓每個 agent 依序處理"
-          },
-          {
-            "value": "c",
             "label": "Swarm（蜂群）pattern，讓四個 agent 同時討論再投票"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "用一個全能 agent 處理所有步驟會更快"
+          },
+          {
+            "value": "d",
+            "label": "Pipeline（流水線）pattern，讓每個 agent 依序處理"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "這是明確的「線性流程」—分類 → 找答案 → 寫回信 → 檢查，每步依序進行，正是 Pipeline pattern 的典型場景。Supervisor 用來拆任務給平行的 agent，Swarm 用來投票決策，都不適合；全能 agent 違反了「專業分工」的核心原則。"
       }
     },
@@ -569,7 +569,7 @@
         "options": [
           {
             "value": "a",
-            "label": "直接執行工具函數，調用具體的業務邏輯"
+            "label": "限制 Agent 最多只能用多少個工具"
           },
           {
             "value": "b",
@@ -581,7 +581,7 @@
           },
           {
             "value": "d",
-            "label": "限制 Agent 最多只能用多少個工具"
+            "label": "直接執行工具函數，調用具體的業務邏輯"
           }
         ],
         "answer": "b",
@@ -668,22 +668,22 @@
         "options": [
           {
             "value": "a",
-            "label": "改 system prompt（告訴它新職業是客服）和換掉工具（改成查知識庫、發送訊息等）"
+            "label": "改 run_tool 函式內部的實作，換一個新的搜尋引擎"
           },
           {
             "value": "b",
-            "label": "改 while 迴圈的條件判斷，讓它自動回覆客人訊息"
-          },
-          {
-            "value": "c",
             "label": "改 Claude 模型，換成一個更擅長客服的 LLM"
           },
           {
+            "value": "c",
+            "label": "改 system prompt（告訴它新職業是客服）和換掉工具（改成查知識庫、發送訊息等）"
+          },
+          {
             "value": "d",
-            "label": "改 run_tool 函式內部的實作，換一個新的搜尋引擎"
+            "label": "改 while 迴圈的條件判斷，讓它自動回覆客人訊息"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程強調『專屬的關鍵就兩件事：改 system prompt（它的職業）+ 換工具（它的能力）。骨架不動』，所以只需要改提示詞和工具清單，Agent Loop 的骨架完全不用改。"
       }
     },
@@ -916,22 +916,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Claude 直接連接到你的作業系統，像裝在電腦裡一樣"
-          },
-          {
-            "value": "b",
-            "label": "Claude 看截圖理解畫面，透過 API 工具執行滑鼠鍵盤動作，再看新截圖決定下一步"
-          },
-          {
-            "value": "c",
             "label": "Claude 用自然語言指令給瀏覽器，瀏覽器自動執行用戶的需求"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "Claude 可以完全自動化任何工作，不需要人類介入"
+          },
+          {
+            "value": "c",
+            "label": "Claude 看截圖理解畫面，透過 API 工具執行滑鼠鍵盤動作，再看新截圖決定下一步"
+          },
+          {
+            "value": "d",
+            "label": "Claude 直接連接到你的作業系統，像裝在電腦裡一樣"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "課程明確說明核心循環是「截圖→理解→規劃→執行工具→看新截圖」。Claude 是透過視覺 + 工具的組合來操控電腦，不是直接連接系統，也不是百分百自動化。"
       }
     },
@@ -1000,22 +1000,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Browser Agent 用 AI 看頁面自動決定操作，不用事先寫死 selector"
-          },
-          {
-            "value": "b",
-            "label": "Browser Agent 速度比傳統爬蟲快 10 倍"
-          },
-          {
-            "value": "c",
             "label": "Browser Agent 可以破解 CAPTCHA 和反爬蟲機制"
           },
           {
-            "value": "d",
+            "value": "b",
+            "label": "Browser Agent 用 AI 看頁面自動決定操作，不用事先寫死 selector"
+          },
+          {
+            "value": "c",
             "label": "Browser Agent 只能用 Python 寫，傳統爬蟲可以用任何語言"
+          },
+          {
+            "value": "d",
+            "label": "Browser Agent 速度比傳統爬蟲快 10 倍"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "課程明確指出『傳統爬蟲：寫 selector、針對每個網站』vs『Browser Agent：給目標、AI 自己看頁面操作』，核心差異就是 AI 的自主判斷能力，不需要預先寫死每個網站的選擇器。其他選項都是課程未提及或明確反駁的（如限制中提到 CAPTCHA 會被擋、速度是 5-15 秒）。"
       }
     },
@@ -1176,18 +1176,18 @@
           },
           {
             "value": "b",
-            "label": "Assistants 是託管 agent 平台，自動管 state 和 memory；Skills 是把知識封裝成可重用模組，需要時才載入"
+            "label": "Assistants 用 Tools，Skills 也用 Tools，兩個本質上是同一個東西"
           },
           {
             "value": "c",
-            "label": "Assistants 支援檔案上傳，Skills 不支援，所以 Assistants 更強大"
+            "label": "Assistants 是託管 agent 平台，自動管 state 和 memory；Skills 是把知識封裝成可重用模組，需要時才載入"
           },
           {
             "value": "d",
-            "label": "Assistants 用 Tools，Skills 也用 Tools，兩個本質上是同一個東西"
+            "label": "Assistants 支援檔案上傳，Skills 不支援，所以 Assistants 更強大"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "Assistants 解決的是『怎麼自動管理對話狀態、記憶和工具執行』；Skills 解決的是『怎麼把複雜的專業知識和流程有效組織起來，避免佔用 context』。兩個設計目標不同，不能直接比較強弱。"
       }
     },
@@ -1324,11 +1324,11 @@
         "options": [
           {
             "value": "a",
-            "label": "把 Claude 聊天機器人的對話能力搬到桌面上，讓使用者可以更方便地聊天"
+            "label": "提供一個聊天界面，協助使用者寫更好的程式碼"
           },
           {
             "value": "b",
-            "label": "讓不寫程式的知識工作者（如 PM、行銷、營運）能用 agent 的自主能力來完成工作任務"
+            "label": "把 Claude 聊天機器人的對話能力搬到桌面上，讓使用者可以更方便地聊天"
           },
           {
             "value": "c",
@@ -1336,10 +1336,10 @@
           },
           {
             "value": "d",
-            "label": "提供一個聊天界面，協助使用者寫更好的程式碼"
+            "label": "讓不寫程式的知識工作者（如 PM、行銷、營運）能用 agent 的自主能力來完成工作任務"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "課文明確說『把 Claude Code 的自主能力，帶給「不寫 code 的知識工作」』，Cowork 的對象正是 PM、行銷、營運等非工程師，讓他們也能用 agent 的自主規劃和多步驟完成能力。"
       },
       "demos": [
@@ -1528,11 +1528,11 @@
         "options": [
           {
             "value": "a",
-            "label": "客戶的訊息字數超過 100 字時"
+            "label": "只有當 AI 找不到相關知識庫資料時"
           },
           {
             "value": "b",
-            "label": "當客戶情緒激動、複雜度高或緊急程度高時"
+            "label": "客戶的訊息字數超過 100 字時"
           },
           {
             "value": "c",
@@ -1540,10 +1540,10 @@
           },
           {
             "value": "d",
-            "label": "只有當 AI 找不到相關知識庫資料時"
+            "label": "當客戶情緒激動、複雜度高或緊急程度高時"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "課程強調分層的核心是 AI 處理 80% 能答的問題，但 5% 複雜、情緒相關的問題要立刻轉真人。情緒偵測和複雜度評估是升級決策的關鍵因素，不是根據字數或盲目轉真人。"
       }
     },
@@ -2046,22 +2046,22 @@
         "options": [
           {
             "value": "a",
-            "label": "RAG 只能查知識，不能看照片和執行理賠動作"
+            "label": "RAG 在 2026 年技術還不成熟"
           },
           {
             "value": "b",
-            "label": "RAG 太貴，無法大規模應用"
-          },
-          {
-            "value": "c",
             "label": "RAG 無法連接公司的資料庫系統"
           },
           {
+            "value": "c",
+            "label": "RAG 太貴，無法大規模應用"
+          },
+          {
             "value": "d",
-            "label": "RAG 在 2026 年技術還不成熟"
+            "label": "RAG 只能查知識，不能看照片和執行理賠動作"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "課程強調『純 RAG：知道知識、但不會做事』，保險理賠需要三能力：看照片（多模態）、查理賠 SOP（RAG）、執行動作如計算理賠金（Agent），單靠 RAG 只能做第二項。"
       }
     },
@@ -2253,7 +2253,7 @@
           },
           {
             "value": "b",
-            "label": "點對點（三個 agent 直接互相傳訊息）"
+            "label": "廣播式（同時發送訊息給所有 agent，各自回報）"
           },
           {
             "value": "c",
@@ -2261,7 +2261,7 @@
           },
           {
             "value": "d",
-            "label": "廣播式（同時發送訊息給所有 agent，各自回報）"
+            "label": "點對點（三個 agent 直接互相傳訊息）"
           }
         ],
         "answer": "a",
@@ -2329,11 +2329,11 @@
         "options": [
           {
             "value": "a",
-            "label": "Short-term（context window）—直接放在 prompt 裡查詢"
+            "label": "Long-term Semantic Memory（向量資料庫）—搜尋相關事實"
           },
           {
             "value": "b",
-            "label": "Long-term Semantic Memory（向量資料庫）—搜尋相關事實"
+            "label": "Short-term（context window）—直接放在 prompt 裡查詢"
           },
           {
             "value": "c",
@@ -2344,7 +2344,7 @@
             "label": "記憶壓縮—先把舊對話摘要才能查詢"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "咖啡館名字是使用者說過的「重要事實」，應該用 Vector DB 存語義記憶、用相似度搜尋取出。Episodic Memory 也能用，但課程強調 Semantic Memory 是專門為「抽取和查詢事實」設計的；Short-term 放不了一週前的資訊；記憶壓縮是為了管理記憶量、不是為了查詢特定資訊。"
       }
     },

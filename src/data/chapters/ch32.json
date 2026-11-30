@@ -444,22 +444,22 @@
         "options": [
           {
             "value": "a",
-            "label": "值 receiver（例如 func (r Rectangle)），因為簡單"
-          },
-          {
-            "value": "b",
             "label": "指標 receiver（例如 func (r *Rectangle)），才能改到原本的 struct"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "兩種都可以，Go 會自動選最適合的"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "不能改，要改就用 constructor 函數"
+          },
+          {
+            "value": "d",
+            "label": "值 receiver（例如 func (r Rectangle)），因為簡單"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "值 receiver 只會複製一份 struct，改了也只是改複製品；指標 receiver 才能改到原本的 struct。Scale 例子就示範了這點。"
       },
       "playgrounds": [
@@ -660,7 +660,7 @@
         "options": [
           {
             "value": "a",
-            "label": "因為所有 goroutine 共用同一個 i 變數，應該用參數傳值把 i 傳進 goroutine 裡"
+            "label": "因為忘記用 sync.WaitGroup，應該加 wg.Add() 和 wg.Wait() 就能修正"
           },
           {
             "value": "b",
@@ -668,14 +668,14 @@
           },
           {
             "value": "c",
-            "label": "因為忘記用 sync.WaitGroup，應該加 wg.Add() 和 wg.Wait() 就能修正"
+            "label": "因為 Go 的 runtime 有 bug，應該改用 OS Thread 就不會有這問題"
           },
           {
             "value": "d",
-            "label": "因為 Go 的 runtime 有 bug，應該改用 OS Thread 就不會有這問題"
+            "label": "因為所有 goroutine 共用同一個 i 變數，應該用參數傳值把 i 傳進 goroutine 裡"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "迴圈變數 i 只有一份，所有 goroutine 都指向同一個 i。當迴圈跑完 i 已經是最後值，各 goroutine 再去讀 i 就都拿到最後的數字。正確做法是用參數 `go func(n int){ ... }(i)` 把當下的 i 值傳進去，每個 goroutine 就能各自持有一份副本。"
       },
       "playgrounds": [
@@ -732,22 +732,22 @@
         "options": [
           {
             "value": "a",
-            "label": "無緩衝 channel 發送時，如果沒有 goroutine 同時在接收，發送方會卡住"
-          },
-          {
-            "value": "b",
-            "label": "有緩衝 channel 可以先放資料進去，不一定要馬上有人接收"
-          },
-          {
-            "value": "c",
             "label": "任何 goroutine 都可以呼叫 close() 來關閉 channel"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "可以用 for range 迴圈來接收 channel 的資料，直到 channel 被關閉"
+          },
+          {
+            "value": "c",
+            "label": "有緩衝 channel 可以先放資料進去，不一定要馬上有人接收"
+          },
+          {
+            "value": "d",
+            "label": "無緩衝 channel 發送時，如果沒有 goroutine 同時在接收，發送方會卡住"
           }
         ],
-        "answer": "c",
+        "answer": "a",
         "explanation": "只有發送方該 close channel，不是任意 goroutine 都能關。對已關閉的 channel 發送會 panic，所以關閉的權責要明確。"
       },
       "playgrounds": [
@@ -800,22 +800,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用 select 同時等三個 channel、誰先有資料就處理誰"
-          },
-          {
-            "value": "b",
             "label": "用 context 設定一個 timeout、三個 API 輪流試"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "用 goroutine 開三條、然後用 if-else 判斷哪個先完成"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "用 switch 語句列舉三種情況、依序檢查"
+          },
+          {
+            "value": "d",
+            "label": "用 select 同時等三個 channel、誰先有資料就處理誰"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "select 就是為了「同時等多個 channel」設計的——case 分別對應三個 API 的 channel，哪個先回應就處理哪個。context 是用來傳遞取消/超時信號，goroutine 配 if-else 則無法優雅地「誰先就用誰」，switch 也不適合等待 channel。"
       },
       "playgrounds": [
@@ -1001,18 +1001,18 @@
           },
           {
             "value": "b",
-            "label": "不能呼叫 `calcPrice()`，因為小寫開頭表示只在 utils package 內使用"
-          },
-          {
-            "value": "c",
             "label": "需要在 go.mod 裡特別設定才能使用小寫函數"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "可以呼叫，但要改成 `utils.CalcPrice()` 的寫法"
+          },
+          {
+            "value": "d",
+            "label": "不能呼叫 `calcPrice()`，因為小寫開頭表示只在 utils package 內使用"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "Go 用大小寫控制 export，小寫開頭的函數只能在同 package 內使用，其他 package 無法存取，不管有沒有 import。這是 Go 的命名規則，不需要 public/private 關鍵字。"
       },
       "demos": [
@@ -1155,22 +1155,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Go 1.22+ 增強了 ServeMux，內建支援 HTTP method + 路徑參數，不一定需要框架"
+            "label": "標準庫自動幫你處理所有 JSON 轉換和驗證"
           },
           {
             "value": "b",
-            "label": "Go 標準庫的 http server 速度比所有框架都快"
+            "label": "Go 1.22+ 增強了 ServeMux，內建支援 HTTP method + 路徑參數，不一定需要框架"
           },
           {
             "value": "c",
-            "label": "因為 Hugo 和 Caddy 都是用標準庫寫的，所以標準庫一定比框架好"
+            "label": "Go 標準庫的 http server 速度比所有框架都快"
           },
           {
             "value": "d",
-            "label": "標準庫自動幫你處理所有 JSON 轉換和驗證"
+            "label": "因為 Hugo 和 Caddy 都是用標準庫寫的，所以標準庫一定比框架好"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "課程重點是強調 Go 1.22+ 前 ServeMux 太弱需要框架，但 1.22 後內建路由和參數支援變強，所以「不一定要框架」。其他選項都是誇大或歪曲課意。"
       },
       "demos": [
@@ -1391,11 +1391,11 @@
         "options": [
           {
             "value": "a",
-            "label": "因為 database/sql 速度比較慢，GORM 和 sqlx 執行效率更好"
+            "label": "因為 database/sql 很 raw，Scan 要手動寫很煩、容易出 bug，GORM 和 sqlx 可以簡化這些重複工作"
           },
           {
             "value": "b",
-            "label": "因為 database/sql 很 raw，Scan 要手動寫很煩、容易出 bug，GORM 和 sqlx 可以簡化這些重複工作"
+            "label": "因為 database/sql 速度比較慢，GORM 和 sqlx 執行效率更好"
           },
           {
             "value": "c",
@@ -1406,7 +1406,7 @@
             "label": "因為標準庫沒有提供 soft delete 功能，只有 ORM 才能做到"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "課程明確指出標準庫 database/sql 的缺點是「寫 Scan 很煩、容易 bug」，這正是 GORM 和 sqlx 要解決的問題。其他選項都超出課程範圍或是錯誤説法。"
       },
       "demos": [
@@ -1489,7 +1489,7 @@
         "options": [
           {
             "value": "a",
-            "label": "bcrypt 用來加密密碼存進資料庫，JWT 用來生成登入後的 token 給客戶端"
+            "label": "JWT 用來驗證密碼是否正確，bcrypt 用來生成登入 token"
           },
           {
             "value": "b",
@@ -1497,14 +1497,14 @@
           },
           {
             "value": "c",
-            "label": "JWT 用來驗證密碼是否正確，bcrypt 用來生成登入 token"
+            "label": "bcrypt 只在註冊時用一次，之後所有驗證都改用 JWT"
           },
           {
             "value": "d",
-            "label": "bcrypt 只在註冊時用一次，之後所有驗證都改用 JWT"
+            "label": "bcrypt 用來加密密碼存進資料庫，JWT 用來生成登入後的 token 給客戶端"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "bcrypt 是單向 hash 函數，用來安全地儲存和驗證密碼；JWT 是簽名的 token，用來在登入後代表使用者身份。兩者在認證流程中分工不同、缺一不可。"
       },
       "demos": [
@@ -1663,22 +1663,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為 Go 編譯出單一 binary、沒有外部依賴，所以 Docker image 可以非常小（5MB 左右），遠比 Node.js 或 Python 應用小"
+            "label": "因為 Go 支援 docker-compose，所以可以一次啟動整個應用 stack"
           },
           {
             "value": "b",
-            "label": "因為 Go 可以跨平台編譯，所以 Docker 會自動幫你編譯成所有平台的版本"
+            "label": "因為 Go 編譯出單一 binary、沒有外部依賴，所以 Docker image 可以非常小（5MB 左右），遠比 Node.js 或 Python 應用小"
           },
           {
             "value": "c",
-            "label": "因為 Go 可以使用 UPX 壓縮，所以 Docker image 永遠不會超過 1MB"
+            "label": "因為 Go 可以跨平台編譯，所以 Docker 會自動幫你編譯成所有平台的版本"
           },
           {
             "value": "d",
-            "label": "因為 Go 支援 docker-compose，所以可以一次啟動整個應用 stack"
+            "label": "因為 Go 可以使用 UPX 壓縮，所以 Docker image 永遠不會超過 1MB"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "課程的核心優勢就是 Go 編譯出單一 binary 無需依賴，搭配 multi-stage Dockerfile 和 CGO_ENABLED=0，最終 image 可以只有 5-30MB，遠小於 Node.js（200-500MB）或 Python（300-1000MB）的應用。其他選項雖然都是課程提到的技巧，但不是 Go 部署的根本優勢。"
       },
       "demos": [
@@ -1962,11 +1962,11 @@
         "options": [
           {
             "value": "a",
-            "label": "用 panic 直接讓程式爆掉，因為查詢失敗了"
+            "label": "用 fmt.Errorf 包裝原始錯誤並加上上下文訊息，回傳給呼叫方"
           },
           {
             "value": "b",
-            "label": "用 fmt.Errorf 包裝原始錯誤並加上上下文訊息，回傳給呼叫方"
+            "label": "用 panic 直接讓程式爆掉，因為查詢失敗了"
           },
           {
             "value": "c",
@@ -1977,7 +1977,7 @@
             "label": "用 errors.New 產生新的錯誤訊息，覆蓋掉原始的 sql.ErrNoRows"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "查詢資料庫是預期會失敗的操作（使用者不存在很常見），應該用 error 處理而非 panic。用 fmt.Errorf 搭配 %w 可以包裝原始錯誤並保留上下文，讓呼叫方既能看到『發生了什麼』也能用 errors.Is 檢查是否是 NoRows。"
       }
     },

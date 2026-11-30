@@ -199,22 +199,22 @@
         "options": [
           {
             "value": "a",
-            "label": "把 count 加入 useEffect 的依賴陣列 [count]，這樣每次 count 變化時都會重新執行 setInterval"
-          },
-          {
-            "value": "b",
-            "label": "用 functional setter `setCount(prev => prev + 1)` 來讀取最新的 state，而不是直接在 setInterval 裡引用 count 變數"
-          },
-          {
-            "value": "c",
             "label": "把 setInterval 移到 useEffect 外面，這樣就能直接存取最新的 count 值"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "改用 useRef 存 count 的值，這樣 setInterval 就能拿到最新的引用"
+          },
+          {
+            "value": "c",
+            "label": "把 count 加入 useEffect 的依賴陣列 [count]，這樣每次 count 變化時都會重新執行 setInterval"
+          },
+          {
+            "value": "d",
+            "label": "用 functional setter `setCount(prev => prev + 1)` 來讀取最新的 state，而不是直接在 setInterval 裡引用 count 變數"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "Stale Closure 問題是因為空依賴 [] 讓 setInterval 只建立一次、抓住初始的 count。解法不是改依賴（會無限建立 interval），而是用 functional setter `prev => prev + 1` 讓 React 自動給你最新 state，不靠外層變數引用。"
       },
       "demos": [
@@ -280,22 +280,22 @@
         "options": [
           {
             "value": "a",
-            "label": "useTransition — 把 setLikes(likes + 1) 包起來，避免阻塞 UI"
-          },
-          {
-            "value": "b",
-            "label": "useOptimistic — 先在 UI 上加 1，背景再送請求，失敗自動回復"
-          },
-          {
-            "value": "c",
             "label": "Actions — 直接在 form 裡寫 async 函式，用 formData 傳送按讚資料"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "useState — 建立一個 state 儲存讚數，然後 onClick 時更新它"
+          },
+          {
+            "value": "c",
+            "label": "useOptimistic — 先在 UI 上加 1，背景再送請求，失敗自動回復"
+          },
+          {
+            "value": "d",
+            "label": "useTransition — 把 setLikes(likes + 1) 包起來，避免阻塞 UI"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "useOptimistic 的核心就是『樂觀更新』：UI 立刻展示結果，背景再做真實請求，失敗就自動復原。其他選項都不符合『先改 UI、再確認』的需求。"
       }
     },

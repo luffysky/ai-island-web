@@ -66,22 +66,22 @@
         "options": [
           {
             "value": "a",
-            "label": "先用 Midjourney 生關鍵幀圖鎖住角色/場景，再用 image-to-video 讓圖動起來"
-          },
-          {
-            "value": "b",
             "label": "直接用 text-to-video 打字生片，一次到位最省事"
           },
           {
+            "value": "b",
+            "label": "每次都換不同工具生，比較誰運氣好"
+          },
+          {
             "value": "c",
-            "label": "用 video-to-video 把真人影片改成動畫"
+            "label": "先用 Midjourney 生關鍵幀圖鎖住角色/場景，再用 image-to-video 讓圖動起來"
           },
           {
             "value": "d",
-            "label": "每次都換不同工具生，比較誰運氣好"
+            "label": "用 video-to-video 把真人影片改成動畫"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "text-to-video 最難控制、同角色會變臉；image-to-video 因為你先用一張圖鎖死第一格（角色/場景/光線），AI 只負責加動作，穩定度遠高。『先出圖、再讓圖動』是一個人穩定產片的核心工作流。"
       },
       "demos": [
@@ -152,15 +152,15 @@
           },
           {
             "value": "b",
-            "label": "CTA（最後 3 秒）"
-          },
-          {
-            "value": "c",
             "label": "片尾的背景音樂"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "影片的總長度要剛好 60 秒"
+          },
+          {
+            "value": "d",
+            "label": "CTA（最後 3 秒）"
           }
         ],
         "answer": "a",
@@ -241,7 +241,7 @@
         "options": [
           {
             "value": "a",
-            "label": "多語言的產品教學/FAQ 這類『重複、資訊型』內容"
+            "label": "強調『這都是我親身經歷』的信任型分享"
           },
           {
             "value": "b",
@@ -249,14 +249,14 @@
           },
           {
             "value": "c",
-            "label": "需要即時回應觀眾情緒的直播"
+            "label": "多語言的產品教學/FAQ 這類『重複、資訊型』內容"
           },
           {
             "value": "d",
-            "label": "強調『這都是我親身經歷』的信任型分享"
+            "label": "需要即時回應觀眾情緒的直播"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "AI 虛擬人最強的是重複、資訊型、要多語的場景（教學/FAQ/多國行銷），可複製又省時。反之，主打真情感或『親身經歷』的內容容易掉進恐怖谷、被識破會傷公信力，並不適合。"
       },
       "demos": [
@@ -334,11 +334,11 @@
         "options": [
           {
             "value": "a",
-            "label": "Luma 的 image-to-video——先放產品圖、寫『rotate 360, slight zoom』讓它動，寫實感最好"
+            "label": "用 text-to-video 直接打『a rotating product』一次生成"
           },
           {
             "value": "b",
-            "label": "用 text-to-video 直接打『a rotating product』一次生成"
+            "label": "Luma 的 image-to-video——先放產品圖、寫『rotate 360, slight zoom』讓它動，寫實感最好"
           },
           {
             "value": "c",
@@ -349,7 +349,7 @@
             "label": "Sora，因為它能生 60 秒"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "產品展示要『寫實＋可控』，Luma 的 image-to-video 寫實感與物理感最強；先放你掌控的產品圖再加旋轉動作，遠比 text-to-video 直接生（會亂跳、產品長相不穩）可靠。選工具看需求重點，不是看誰貴或誰能生最長。"
       },
       "demos": [
@@ -434,22 +434,22 @@
         "options": [
           {
             "value": "a",
-            "label": "一次只做同一類工作（一口氣寫完所有腳本、一天拍完 10 支），避免大腦頻繁切換的高成本"
-          },
-          {
-            "value": "b",
-            "label": "因為它會自動幫你生成影片"
-          },
-          {
-            "value": "c",
             "label": "因為批量做品質一定比較好"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "因為一次拍完就不用寫腳本了"
+          },
+          {
+            "value": "c",
+            "label": "一次只做同一類工作（一口氣寫完所有腳本、一天拍完 10 支），避免大腦頻繁切換的高成本"
+          },
+          {
+            "value": "d",
+            "label": "因為它會自動幫你生成影片"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "Batching 的原理是『減少大腦切換成本』——把同類工作集中做（寫腳本歸寫腳本、拍攝歸拍攝），比『想一支→拍一支→剪一支→再想下一支』省時約 3 倍，也更不容易累到棄坑。搭配 6 公式和月企劃，就成了可持續的量產系統。"
       },
       "demos": [
@@ -535,11 +535,11 @@
           },
           {
             "value": "c",
-            "label": "強調自己按生成的速度最快"
+            "label": "保證客戶用了影片就會爆紅"
           },
           {
             "value": "d",
-            "label": "保證客戶用了影片就會爆紅"
+            "label": "強調自己按生成的速度最快"
           }
         ],
         "answer": "a",

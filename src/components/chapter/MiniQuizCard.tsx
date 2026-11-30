@@ -56,7 +56,11 @@ export function MiniQuizCard({ quiz, onPass, lessonRef }: { quiz: MiniQuiz; onPa
               className={`w-full text-left px-3 py-2 rounded-lg border text-sm transition ${style}`}
             >
               <div className="flex items-center justify-between">
-                <span>{opt.label}</span>
+                {/* 顯示選項字母：解析常寫「選項 b …」，沒標字母學員對不起來 */}
+                <span>
+                  <span className="mr-1.5 font-mono text-xs text-fg-muted">{String(opt.value).toUpperCase()}.</span>
+                  {opt.label}
+                </span>
                 {submitted && isThisAnswer && <Check size={16} className="text-green-400" />}
                 {submitted && isSelected && !isThisAnswer && <X size={16} className="text-red-400" />}
               </div>

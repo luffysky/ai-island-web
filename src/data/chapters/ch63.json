@@ -70,11 +70,11 @@
         "options": [
           {
             "value": "a",
-            "label": "Claude Opus 4.7，因為它的寫作品質最好"
+            "label": "Gemini 2.5 Pro，因為它的 context 最長"
           },
           {
             "value": "b",
-            "label": "Claude Haiku 或 Gemini Flash，因為它們便宜又快"
+            "label": "Claude Opus 4.7，因為它的寫作品質最好"
           },
           {
             "value": "c",
@@ -82,10 +82,10 @@
           },
           {
             "value": "d",
-            "label": "Gemini 2.5 Pro，因為它的 context 最長"
+            "label": "Claude Haiku 或 Gemini Flash，因為它們便宜又快"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "課程明確指出大量處理/批次場景應該用 Haiku/Flash/GPT mini，而且列出的價格速算表顯示 Haiku 和 Flash 是最便宜的選項。Opus 和 GPT-5 雖然強大但對批次工作來說浪費錢；Context 長度在批次工作中不是優先考慮。"
       },
       "demos": [
@@ -369,7 +369,7 @@
         "options": [
           {
             "value": "a",
-            "label": "角色是告訴 AI 你是誰，Chain of Thought 是要求 AI 展示推理過程"
+            "label": "角色會輸出 JSON，Chain of Thought 會輸出表格"
           },
           {
             "value": "b",
@@ -377,14 +377,14 @@
           },
           {
             "value": "c",
-            "label": "角色會輸出 JSON，Chain of Thought 會輸出表格"
+            "label": "角色是進階工法，Chain of Thought 是基礎工法"
           },
           {
             "value": "d",
-            "label": "角色是進階工法，Chain of Thought 是基礎工法"
+            "label": "角色是告訴 AI 你是誰，Chain of Thought 是要求 AI 展示推理過程"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "角色是在 Prompt 開頭設定 AI 的身份（如 SEO 專家），而 Chain of Thought 是要求 AI 逐步展示思考邏輯。兩者解決不同問題：角色提升回答品質，Chain of Thought 增加邏輯透明度。"
       },
       "demos": [
@@ -501,11 +501,11 @@
           },
           {
             "value": "c",
-            "label": "在 messages 中加入 system prompt"
+            "label": "使用 tools 參數定義可用的工具"
           },
           {
             "value": "d",
-            "label": "使用 tools 參數定義可用的工具"
+            "label": "在 messages 中加入 system prompt"
           }
         ],
         "answer": "a",
@@ -618,22 +618,22 @@
         "options": [
           {
             "value": "a",
-            "label": "向量維度太高，embedding 模型無法處理"
-          },
-          {
-            "value": "b",
             "label": "chunk 太大，模型吃不下內容，也難以精準計算相似度"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "Vector DB 會自動拆分，但會很慢"
+          },
+          {
+            "value": "c",
+            "label": "向量維度太高，embedding 模型無法處理"
           },
           {
             "value": "d",
             "label": "embedding 成本會變成五倍"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "課程明確提到『不能把整本書當一個 chunk、太大模型吃不下、相似度也算不準』。這是 Chunking 策略的核心原因——太大的 chunk 會導致 LLM context 溢出，同時相似度計算會不夠精準。其他選項都是常見的似是而非答案。"
       },
       "demos": [

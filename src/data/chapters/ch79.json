@@ -67,7 +67,7 @@
         "options": [
           {
             "value": "a",
-            "label": "預測「下一個 token（字）」是什麼"
+            "label": "壓縮檔案讓它變小"
           },
           {
             "value": "b",
@@ -75,14 +75,14 @@
           },
           {
             "value": "c",
-            "label": "計算兩個數字相加"
+            "label": "預測「下一個 token（字）」是什麼"
           },
           {
             "value": "d",
-            "label": "壓縮檔案讓它變小"
+            "label": "計算兩個數字相加"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "LLM 的核心是 next-token prediction（下一個詞預測）。把這件事做到極致、就湧現出聊天、寫程式、翻譯等能力。"
       },
       "xp": 15,
@@ -137,18 +137,18 @@
           },
           {
             "value": "b",
-            "label": "token 是文字被切開後的一小塊、不一定等於一個字"
+            "label": "token 只有英文才有、中文不用 tokenize"
           },
           {
             "value": "c",
-            "label": "token 只有英文才有、中文不用 tokenize"
+            "label": "token 是文字被切開後的一小塊、不一定等於一個字"
           },
           {
             "value": "d",
             "label": "token 跟 API 費用完全無關"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "token 是 tokenization 切出來的一小塊、可能是半個英文字或一個中文字。API 照 token 計費、context window 也以 token 計。"
       },
       "xp": 20,
@@ -203,7 +203,7 @@
           },
           {
             "value": "b",
-            "label": "Key 和 Value"
+            "label": "Query 和 Query"
           },
           {
             "value": "c",
@@ -211,7 +211,7 @@
           },
           {
             "value": "d",
-            "label": "Query 和 Query"
+            "label": "Key 和 Value"
           }
         ],
         "answer": "a",
@@ -265,7 +265,7 @@
         "options": [
           {
             "value": "a",
-            "label": "預訓練（pre-training）"
+            "label": "量化（quantization）"
           },
           {
             "value": "b",
@@ -277,7 +277,7 @@
           },
           {
             "value": "d",
-            "label": "量化（quantization）"
+            "label": "預訓練（pre-training）"
           }
         ],
         "answer": "c",
@@ -335,18 +335,18 @@
           },
           {
             "value": "b",
-            "label": "載入一個現成模型、直接拿來做文字生成"
-          },
-          {
-            "value": "c",
             "label": "把模型上傳到雲端"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "把圖片轉成文字"
+          },
+          {
+            "value": "d",
+            "label": "載入一個現成模型、直接拿來做文字生成"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "pipeline 是高階工具、幫你載入別人訓練好的現成模型並直接使用（這裡是文字生成）、不是自己訓練。"
       },
       "xp": 20,
@@ -401,18 +401,18 @@
           },
           {
             "value": "b",
-            "label": "凍結原模型、只訓練外掛的一小組參數"
-          },
-          {
-            "value": "c",
             "label": "把模型層數全部刪掉一半"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "改用 CPU 而不是 GPU"
+          },
+          {
+            "value": "d",
+            "label": "凍結原模型、只訓練外掛的一小組參數"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "LoRA 凍結原模型全部參數、只在旁邊加一小組可訓練的 adapter、要訓練的參數量大幅下降、因此省顯卡省時間。"
       },
       "xp": 20,
@@ -572,22 +572,22 @@
         "options": [
           {
             "value": "a",
-            "label": "重新訓練整個模型"
-          },
-          {
-            "value": "b",
             "label": "從向量資料庫檢索出最相關的資料、塞進 prompt"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "把問題翻譯成英文"
+          },
+          {
+            "value": "c",
+            "label": "重新訓練整個模型"
           },
           {
             "value": "d",
             "label": "把模型量化成 4-bit"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "RAG 先把問題轉成向量、去向量資料庫檢索最相關的文件片段、連同問題一起給 LLM、讓它根據真實資料回答、藉此降低幻覺。"
       },
       "xp": 20,
@@ -635,22 +635,22 @@
         "options": [
           {
             "value": "a",
-            "label": "prompt（zero/few-shot）→ RAG → fine-tune"
-          },
-          {
-            "value": "b",
-            "label": "fine-tune → RAG → prompt"
-          },
-          {
-            "value": "c",
             "label": "RAG → prompt → 從零訓練"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "從零訓練 → fine-tune → prompt"
+          },
+          {
+            "value": "c",
+            "label": "fine-tune → RAG → prompt"
+          },
+          {
+            "value": "d",
+            "label": "prompt（zero/few-shot）→ RAG → fine-tune"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "先用 prompt（最便宜、最快）試；不夠再用 RAG 補知識與出處；都不行才考慮 fine-tune（LoRA/QLoRA）。能用便宜的解決就別花貴的。"
       },
       "xp": 25,

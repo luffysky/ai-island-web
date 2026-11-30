@@ -158,22 +158,22 @@
         "options": [
           {
             "value": "a",
-            "label": "在 vite.config.ts 的 server.proxy 中設定"
-          },
-          {
-            "value": "b",
             "label": "在 .env 檔案中用 VITE_ 開頭的變數設定"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "在 index.html 中用 <meta> tag 設定"
+          },
+          {
+            "value": "c",
+            "label": "在 vite.config.ts 的 server.proxy 中設定"
           },
           {
             "value": "d",
             "label": "在 src/main.tsx 中用 fetch 攔截器設定"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "vite.config.ts 的 server.proxy 就是用來設定開發環境 API 轉發的地方。.env 變數是給應用程式讀取的設定值（如 API 網址），不是代理設定。"
       }
     },
@@ -239,22 +239,22 @@
         "options": [
           {
             "value": "a",
-            "label": "unplugin-auto-import"
-          },
-          {
-            "value": "b",
-            "label": "unplugin-vue-components"
-          },
-          {
-            "value": "c",
             "label": "vite-plugin-svgr"
           },
           {
-            "value": "d",
+            "value": "b",
+            "label": "unplugin-auto-import"
+          },
+          {
+            "value": "c",
             "label": "vite-plugin-pwa"
+          },
+          {
+            "value": "d",
+            "label": "unplugin-vue-components"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "unplugin-auto-import 可以設定 imports: ['react'] 來自動引入 React 的常用函數（如 useState），讓開發者寫程式時不需要手動寫 import 語句。其他選項分別是用於 PWA、Vue 元件自動引入、和 SVG 元件化。"
       }
     }

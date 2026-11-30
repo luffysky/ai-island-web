@@ -360,22 +360,22 @@
         "options": [
           {
             "value": "a",
-            "label": "讓 Angular 知道每筆資料的身分，更新時只重新渲染有變化的項目，提升效能"
-          },
-          {
-            "value": "b",
             "label": "用來追蹤迴圈執行的次數，防止無窮迴圈"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "讓清單的順序保持不變，避免資料被排序"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "用來綁定事件監聽器，讓每個項目都能響應點擊"
+          },
+          {
+            "value": "d",
+            "label": "讓 Angular 知道每筆資料的身分，更新時只重新渲染有變化的項目，提升效能"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "track 的作用就像 React 的 key，它告訴 Angular 如何識別清單中的每一筆資料。Angular 更新清單時，只會重新渲染有實際變化的項目，而不是整個清單都重新算一遍，這是效能優化的關鍵。其他選項都是誤解 track 的用途。"
       }
     },
@@ -428,22 +428,22 @@
         "options": [
           {
             "value": "a",
-            "label": "1"
-          },
-          {
-            "value": "b",
-            "label": "5"
-          },
-          {
-            "value": "c",
             "label": "6"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "0"
+          },
+          {
+            "value": "c",
+            "label": "1"
+          },
+          {
+            "value": "d",
+            "label": "5"
           }
         ],
-        "answer": "c",
+        "answer": "a",
         "explanation": "count.set(5) 先把值設成 5，再用 count.update(n => n + 1) 依舊值加 1，所以最後是 6。記住 set() 是直接換值、update() 是根據現在的值去改。"
       }
     },
@@ -564,11 +564,11 @@
         "options": [
           {
             "value": "a",
-            "label": "用 input() 函式接收、拿到的是 signal、讀值時要加括號 ()"
+            "label": "用 output() 函式接收、拿到的是普通變數、直接讀取"
           },
           {
             "value": "b",
-            "label": "用 output() 函式接收、拿到的是普通變數、直接讀取"
+            "label": "用 input() 函式接收、拿到的是 signal、讀值時要加括號 ()"
           },
           {
             "value": "c",
@@ -579,7 +579,7 @@
             "label": "用 input() 函式接收、拿到的是普通變數、加 .value 才能讀"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "input() 是新版接收父層資料的方式，回傳的是 signal 型別，所以讀取時要像呼叫函式一樣加括號 ()（例如 title()）。output() 是用來發事件的、@Input 是舊版裝飾器、signal 也不需要 .value。"
       }
     },
@@ -1196,18 +1196,18 @@
           },
           {
             "value": "b",
-            "label": "用響應式表單搭配 FormBuilder，因為欄位多、規則複雜、還要動態增減"
-          },
-          {
-            "value": "c",
             "label": "兩種混用，模板表單寫簡單欄位、響應式表單寫複雜欄位"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "用模板表單就可以，只要多加幾個驗證器就能應付複雜情況"
+          },
+          {
+            "value": "d",
+            "label": "用響應式表單搭配 FormBuilder，因為欄位多、規則複雜、還要動態增減"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "響應式表單用程式描述表單邏輯，適合多欄位、複雜驗證、動態增減的情況；模板表單(ngModel)只適合簡單表單如登入。這個情境需要 FormBuilder 定義規則、支援動態新增欄位，明確指向響應式表單。"
       }
     },
@@ -1468,11 +1468,11 @@
         "options": [
           {
             "value": "a",
-            "label": "OnPush 會偵測到物件內部變化，畫面會更新"
+            "label": "應該改用預設策略，OnPush 無法處理物件內部變化"
           },
           {
             "value": "b",
-            "label": "OnPush 只看參考有沒有變，物件內部改動會被跳過、畫面不更新"
+            "label": "OnPush 會偵測到物件內部變化，畫面會更新"
           },
           {
             "value": "c",
@@ -1480,10 +1480,10 @@
           },
           {
             "value": "d",
-            "label": "應該改用預設策略，OnPush 無法處理物件內部變化"
+            "label": "OnPush 只看參考有沒有變，物件內部改動會被跳過、畫面不更新"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "OnPush 的核心概念就是「只在 input 參考變了才檢查」——物件參考沒變，即使內部屬性改動也會被跳過。這正是為什麼要配合 Signal（它知道內部變化）或確保傳入新參考，才能觸發更新。"
       },
       "demos": [
@@ -1658,22 +1658,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為真的 service 會在測試時出錯，假的 service 比較穩定"
+            "label": "因為假的 service 執行速度比真的快 10 倍"
           },
           {
             "value": "b",
-            "label": "因為測試元件邏輯時，不需要真的打 API，只要驗證元件跟 service 互動是否正確"
-          },
-          {
-            "value": "c",
             "label": "因為 Jasmine 和 Karma 不支援真實的 service 連線"
           },
           {
+            "value": "c",
+            "label": "因為測試元件邏輯時，不需要真的打 API，只要驗證元件跟 service 互動是否正確"
+          },
+          {
             "value": "d",
-            "label": "因為假的 service 執行速度比真的快 10 倍"
+            "label": "因為真的 service 會在測試時出錯，假的 service 比較穩定"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "課程強調 DI 的好處就是「測元件時不用真的打 API」，所以注入假 service 是為了隔離測試環節、只驗證元件邏輯本身，而不被外部 API 或真實資料影響。其他選項都不是主要原因。"
       }
     },
@@ -1726,22 +1726,22 @@
         "options": [
           {
             "value": "a",
-            "label": "React，因為生態最大、第三方套件最多"
-          },
-          {
-            "value": "b",
-            "label": "Vue，因為上手最快、能快速交付功能"
-          },
-          {
-            "value": "c",
             "label": "Angular，因為原生 TS + 全內建 + DI + 約定統一、最適合大型企業團隊"
           },
           {
-            "value": "d",
+            "value": "b",
+            "label": "React，因為生態最大、第三方套件最多"
+          },
+          {
+            "value": "c",
             "label": "都可以，三個框架沒有本質差別"
+          },
+          {
+            "value": "d",
+            "label": "Vue，因為上手最快、能快速交付功能"
           }
         ],
-        "answer": "c",
+        "answer": "a",
         "explanation": "課程明確指出 Angular 是『大型 / 企業 / 多人團隊 / 重型別與一致性』的最佳選擇，具備原生 TS、全配套路由/表單/DI、以及約定統一的優勢。React 生態大但需自己拼、Vue 則更適合中小專案快速上手。"
       },
       "demos": [
@@ -1913,15 +1913,15 @@
           },
           {
             "value": "b",
-            "label": "因為 computed 可以直接在範本上寫，比 filter 更簡潔"
-          },
-          {
-            "value": "c",
             "label": "因為在範本裡寫邏輯會導致記憶體洩漏"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "因為 computed 是 signal 的升級版，任何衍生值都必須用它來做"
+          },
+          {
+            "value": "d",
+            "label": "因為 computed 可以直接在範本上寫，比 filter 更簡潔"
           }
         ],
         "answer": "a",

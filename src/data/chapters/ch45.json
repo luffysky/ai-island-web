@@ -71,7 +71,7 @@
         "options": [
           {
             "value": "a",
-            "label": "每個職能被衡量的成功定義不同，導致 incentive 不同，自然行為就不同"
+            "label": "不同職能的人能力差異大，專業知識無法互補"
           },
           {
             "value": "b",
@@ -83,10 +83,10 @@
           },
           {
             "value": "d",
-            "label": "不同職能的人能力差異大，專業知識無法互補"
+            "label": "每個職能被衡量的成功定義不同，導致 incentive 不同，自然行為就不同"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "課程開頭就明確說「99% 不是人不好、是 incentive 不同」。工程被 measure ship 速度、設計被 measure UX 一致、業務被 measure deal close 數，因為衡量標準不同，各職能自然會優先選擇對自己 incentive 有利的行動，這才是衝突的系統性根源。"
       }
     },
@@ -235,22 +235,22 @@
         "options": [
           {
             "value": "a",
-            "label": "要像 thinking partner 一樣主動了解產品、提出建議，而不是被動接 spec 執行"
+            "label": "把所有溝通透過正式會議進行，定期寫長篇狀態報告給 PdM"
           },
           {
             "value": "b",
-            "label": "一定要參加所有客戶訪談和會議，完整掌握每個細節"
-          },
-          {
-            "value": "c",
             "label": "估時要盡量低估，這樣才能快速完成工作，提升 PdM 對你的評價"
           },
           {
+            "value": "c",
+            "label": "一定要參加所有客戶訪談和會議，完整掌握每個細節"
+          },
+          {
             "value": "d",
-            "label": "把所有溝通透過正式會議進行，定期寫長篇狀態報告給 PdM"
+            "label": "要像 thinking partner 一樣主動了解產品、提出建議，而不是被動接 spec 執行"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "課程核心強調「關係好 = ship 快」，而建立信任的四大方法中，最底層的是轉變心態——從純粹執行者變成 thinking partner，主動了解 product、提出建議、質疑需求價值。這比單純參加會議或低估時程更能贏得 PdM 信任。"
       }
     },
@@ -315,7 +315,7 @@
         "options": [
           {
             "value": "a",
-            "label": "業務和工程的激勵系統本質上對立——業務想快速 close deal 賺佣金，工程想保持品質和穩定性"
+            "label": "公司缺少客服團隊，讓業務和工程直接面對客戶"
           },
           {
             "value": "b",
@@ -323,14 +323,14 @@
           },
           {
             "value": "c",
-            "label": "工程師的薪資太高，導致客製化專案沒有利潤空間"
+            "label": "業務和工程的激勵系統本質上對立——業務想快速 close deal 賺佣金，工程想保持品質和穩定性"
           },
           {
             "value": "d",
-            "label": "公司缺少客服團隊，讓業務和工程直接面對客戶"
+            "label": "工程師的薪資太高，導致客製化專案沒有利潤空間"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程開頭明確指出「兩個 incentive 系統性對立」——業務的 KPI 和佣金來自簽單數和金額，工程則以品質、roadmap 穩定性為目標。這個根本上的利益衝突才是所有具體衝突的源頭，而不是單純的溝通問題或資源問題。"
       }
     },
@@ -458,22 +458,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為客服每天接觸真實客戶痛點、看到誤用、UI 困惑、Bug 影響等 raw signal，這些資訊比 PdM 訪談還準"
-          },
-          {
-            "value": "b",
             "label": "因為客服的 KPI（response time、resolution time）比工程的 KPI 更重要"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "因為客服人數比工程師多，所以意見要被聽見"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "因為客服直接面對公開負評，所以工程必須優先做客服要求的事"
+          },
+          {
+            "value": "d",
+            "label": "因為客服每天接觸真實客戶痛點、看到誤用、UI 困惑、Bug 影響等 raw signal，這些資訊比 PdM 訪談還準"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "課程強調客服是『離客戶最近的人』，他們蒐集到的客戶真實痛點、feature 誤用、UI 困惑、bug 影響人數等資訊，是 raw 且準確的決策信號。這是客服的 super power，而不是因為他們的 KPI 數字或人數多少。"
       },
       "demos": [
@@ -547,22 +547,22 @@
         "options": [
           {
             "value": "a",
-            "label": "功能開發完成、準備上線時才通知法務審查"
-          },
-          {
-            "value": "b",
-            "label": "寫規格書階段就主動 ping 法務，因為涉及客戶資料的新用途"
-          },
-          {
-            "value": "c",
             "label": "只要確認技術可行就行，法務的事交給法務部門自己想"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "等客戶簽約後再處理法務問題，不用提前準備"
+          },
+          {
+            "value": "c",
+            "label": "功能開發完成、準備上線時才通知法務審查"
+          },
+          {
+            "value": "d",
+            "label": "寫規格書階段就主動 ping 法務，因為涉及客戶資料的新用途"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "課程強調 「Engage early」—新功能涉及客戶資料新用途時，要在 spec 階段就通知法務，不要等開發完才問。早期修改便宜，後期修改成本高。其他選項都違反了「早期互動」的原則。"
       },
       "demos": [
@@ -644,11 +644,11 @@
           },
           {
             "value": "c",
-            "label": "分 6 個月認列 $200，因為是預付款"
+            "label": "等到一年結束後才認列，因為服務還沒完全提供"
           },
           {
             "value": "d",
-            "label": "等到一年結束後才認列，因為服務還沒完全提供"
+            "label": "分 6 個月認列 $200，因為是預付款"
           }
         ],
         "answer": "b",
@@ -818,18 +818,18 @@
           },
           {
             "value": "b",
-            "label": "工程做決策時缺乏 visibility，不知道 downstream（資料層）的影響；反之 Data team 也沒有及早參與工程決策"
+            "label": "工程團队故意不告訴 Data team，想獨占資料的掌控權"
           },
           {
             "value": "c",
-            "label": "工程團队故意不告訴 Data team，想獨占資料的掌控權"
+            "label": "工程做決策時缺乏 visibility，不知道 downstream（資料層）的影響；反之 Data team 也沒有及早參與工程決策"
           },
           {
             "value": "d",
             "label": "Data team 工具太多，選擇 Snowflake 還是 BigQuery 一直吵架"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "課程透過 schema 變動、event tracking、production 存取等例子，都指向同一個根本問題：工程和 Data 之間缺少「shared visibility 和事前溝通」。解決方案（schema as API、event tracking spec、data contract）也都是在建立溝通機制。其他選項都是衍生或無關的表面原因。"
       },
       "demos": [
@@ -907,22 +907,22 @@
         "options": [
           {
             "value": "a",
-            "label": "立即告訴老闆這個延期問題、說明原因和你的處理方案，讓他提前有心理準備"
+            "label": "先自己想辦法把問題解決，如果解決不了再告訴老闆"
           },
           {
             "value": "b",
-            "label": "等到董事會前一天再告訴老闆，這樣他最近才知道最新狀況"
+            "label": "立即告訴老闆這個延期問題、說明原因和你的處理方案，讓他提前有心理準備"
           },
           {
             "value": "c",
-            "label": "先自己想辦法把問題解決，如果解決不了再告訴老闆"
+            "label": "等到董事會前一天再告訴老闆，這樣他最近才知道最新狀況"
           },
           {
             "value": "d",
             "label": "告訴老闆有些技術挑戰，但先不說延期的事，避免他擔心"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "課程強調「不要 surprise」是 manage up 的第一原則——壞消息要提早告訴老闆，不能讓他從別人（如董事會）那裡才知道。同時要帶著解決方案，讓老闆有充分準備。"
       },
       "demos": [
@@ -1105,11 +1105,11 @@
         "options": [
           {
             "value": "a",
-            "label": "「我們優化了 database query、改進了 caching layer、減少了 N+1 問題。」"
+            "label": "「花了 3 週重構 caching strategy、用 Redis 取代舊方案、refactor 了 10 個關鍵路徑。」"
           },
           {
             "value": "b",
-            "label": "「效能變好了、系統更穩定、速度快了很多。」"
+            "label": "「我們優化了 database query、改進了 caching layer、減少了 N+1 問題。」"
           },
           {
             "value": "c",
@@ -1117,7 +1117,7 @@
           },
           {
             "value": "d",
-            "label": "「花了 3 週重構 caching strategy、用 Redis 取代舊方案、refactor 了 10 個關鍵路徑。」"
+            "label": "「效能變好了、系統更穩定、速度快了很多。」"
           }
         ],
         "answer": "c",
@@ -1451,22 +1451,22 @@
         "options": [
           {
             "value": "a",
-            "label": "工程師的設計確實有問題，他知道自己錯了所以不反駁"
-          },
-          {
-            "value": "b",
             "label": "工程師來自高權力距離文化，傾向不在公開場合質疑權威人物，而是用更委婉的方式私下溝通"
           },
           {
+            "value": "b",
+            "label": "工程師的設計確實有問題，他知道自己錯了所以不反駁"
+          },
+          {
             "value": "c",
-            "label": "工程師英文不好，沒聽懂主管的意思"
+            "label": "工程師性格內向，不適合在國際團隊工作"
           },
           {
             "value": "d",
-            "label": "工程師性格內向，不適合在國際團隊工作"
+            "label": "工程師英文不好，沒聽懂主管的意思"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "這是典型的『高權力距離』vs『低權力距離』文化碰撞。美西主管習慣直接給feedback（低權力距離），但亞洲工程師來自避免在公開場合質疑上級的文化（高權力距離），所以傾向會後私下溝通。對策是主管應在1-on-1或私下邀請他的意見，而非期待他在會議上直接push back。"
       },
       "demos": [
@@ -1544,22 +1544,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為要寫完整的簡報檔，讓老闆看得清楚"
-          },
-          {
-            "value": "b",
             "label": "因為要先想好你想傳達什麼、對方可能反應、自己能接受什麼、不能接受什麼，這樣才能在對話中不慌張、有信心"
           },
           {
+            "value": "b",
+            "label": "因為要決定用什麼溝通方式，email、電話還是面對面"
+          },
+          {
             "value": "c",
-            "label": "因為要把所有細節都背起來，這樣對話時才不會被問倒"
+            "label": "因為要寫完整的簡報檔，讓老闆看得清楚"
           },
           {
             "value": "d",
-            "label": "因為要決定用什麼溝通方式，email、電話還是面對面"
+            "label": "因為要把所有細節都背起來，這樣對話時才不會被問倒"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "準備的核心是整理自己的思路和預期，不是為了完美背誦。寫下關鍵問題（訊息、對方反應、理想結果、可接受的妥協）能讓你在實際對話中思路清晰、能彈性回應，而不是被嚇得亂了陣腳。"
       },
       "demos": [
@@ -2273,7 +2273,7 @@
         "options": [
           {
             "value": "a",
-            "label": "資料庫 CPU 使用率達到 95% 並持續 5 分鐘"
+            "label": "資料庫 CPU 使用率短暫飆到 60% 但立刻恢復"
           },
           {
             "value": "b",
@@ -2281,14 +2281,14 @@
           },
           {
             "value": "c",
-            "label": "資料庫 CPU 使用率短暫飆到 60% 但立刻恢復"
+            "label": "出現 1 個 5xx 錯誤"
           },
           {
             "value": "d",
-            "label": "出現 1 個 5xx 錯誤"
+            "label": "資料庫 CPU 使用率達到 95% 並持續 5 分鐘"
           }
         ],
-        "answer": "c",
+        "answer": "a",
         "explanation": "Alert 只應該在『真的需要人』的時候才 page。短暫飆升到 60% 是正常波動，不值得半夜吵醒工程師；但 95% 持續 5 分鐘、或 1% 錯誤率持續 5 分鐘這類「持久的異常」才需要立即處理。單一 5xx 錯誤也不用 page，因為偶發錯誤很正常。"
       },
       "demos": [

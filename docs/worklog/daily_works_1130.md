@@ -36,3 +36,27 @@
 
 - 部署後到 Google Search Console 重新提交 `sitemap.xml`。
 - 拍板：新商業模式的方案與定價；`robots.ts` 要不要讓 AI 爬蟲讀 `/dictionary`。
+
+---
+
+# 同日續：上線 + 實測 + 全站課程審查
+
+## 🚀 上線
+第一批（`ba76a3f8`）fast-forward 合併 `main` → Vercel 已上線；正式站 sitemap 實測含 2,583 條辭典、`.ics` 回 `text/calendar`。
+
+## 🧪 測試帳號 + 登入後實測（localhost production build、接正式 DB）
+- 建測試帳號 `claude-qa@ai-island.test`（無密碼，用 service role 產 magic link 登入），`profiles.role = admin`。
+- ✅ 首頁關卡地圖：塞第 1 關 160 課進度 → Stage 1 顯示 ✓、Stage 2 變 current（測完已刪進度）。
+- ✅ Widget 齒輪設定：關「農曆」→ 存檔 → DB `config.showLunar=false`。
+- ✅ `/admin/api-keys`：建測試 key → 停用、額度改 500 → DB 已更新、`audit_logs` 2 筆。
+
+## 🐞 實測抓到的 bug（已修）
+- **Ch00「環境準備」永遠記不了進度**：`lesson_progress.chapter_id` CHECK 是 `>= 1`，第一章 id=0 → `/api/me/lesson-reward` 回 500。migration `supabase/lesson_progress_allow_ch0_migration.sql`（放寬成 0–200）**已執行**。
+- 同類：`chapter-progress`（`!cid` 把 Ch00 進度丟掉）、`notify-lesson`、`quiz/chapter/submit`、`admin/quiz/generate|save` 都把 chapterId=0 當成沒填 → 改成整數判斷。
+
+## 📚 全站課程審查 → `docs/content/content_audit_1130.md`
+腳本全量掃描 + 4 組分段人工閱讀。最嚴重：程式碼 `<…>` 被吃掉（8.2 等 11 課，git 歷史也沒有完整版）、爬蟲章教繞過驗證碼/反爬、台灣個資法罰款等法律內容錯誤、`eval()` LLM 輸出、模型價格表過時、多題測驗正解錯誤、約 45 組重複課。
+- ✅ **測驗答案偏斜**（a 683 / b 496 / c 49 / d 12）：打散 672 題（只動解析沒提字母的）→ a 496 / b 379 / c 189 / d 176；章節小測、複習頁加 A–D 標示。
+- ⚠️ JSON 已改、**DB 尚未同步**：`node scripts/import_chapters_to_db.mjs`（本次被權限擋下，待林董跑或授權）。同步前兩邊各自一致、不會判錯。
+
+## 📣 SEO / 宣傳 → `docs/business/seo_growth_plan_1130.md`

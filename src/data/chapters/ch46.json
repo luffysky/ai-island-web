@@ -169,7 +169,7 @@
         "options": [
           {
             "value": "a",
-            "label": "監督式學習——需要大量已標籤的貓咪照片（有的標「有貓」、有的標「沒貓」）"
+            "label": "三種方法都要用，才能訓練出最好的模型"
           },
           {
             "value": "b",
@@ -181,10 +181,10 @@
           },
           {
             "value": "d",
-            "label": "三種方法都要用，才能訓練出最好的模型"
+            "label": "監督式學習——需要大量已標籤的貓咪照片（有的標「有貓」、有的標「沒貓」）"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "影像分類（判斷照片內容）是課程明確舉的監督式學習例子，因為我們有「輸入（照片）和正確答案（有沒有貓）的配對資料」。非監督式沒有答案標籤，增強式是試錯獲獎勵，都不適合這個任務。"
       }
     },
@@ -365,11 +365,11 @@
           },
           {
             "value": "c",
-            "label": "因為 Attention 能雙向處理、所以字序不重要、自動找到關聯"
+            "label": "因為 Attention 用 GPU 平行運算、速度快所以記憶力變好"
           },
           {
             "value": "d",
-            "label": "因為 Attention 用 GPU 平行運算、速度快所以記憶力變好"
+            "label": "因為 Attention 能雙向處理、所以字序不重要、自動找到關聯"
           }
         ],
         "answer": "a",
@@ -445,22 +445,22 @@
         "options": [
           {
             "value": "a",
-            "label": "透過理解文字意思，直接生成完整的答案"
-          },
-          {
-            "value": "b",
             "label": "一個超大型的『猜下一個字機器』，透過預測機率最高的下一個 token 來逐字產生輸出"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "將使用者的問題轉換成程式碼，然後執行程式取得結果"
+          },
+          {
+            "value": "c",
+            "label": "透過理解文字意思，直接生成完整的答案"
           },
           {
             "value": "d",
             "label": "儲存所有訓練資料的內容，根據關鍵字直接查詢並回傳相關文本"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "課程明確指出 LLM 本質是『超大型猜下一個字機器』——透過 Tokenize、Embedding、Transformer 運算產生機率分布，選擇機率最高的 token，然後迴圈重複直到完成。這就是 ChatGPT 革命的全部。"
       }
     },
@@ -508,7 +508,7 @@
         "options": [
           {
             "value": "a",
-            "label": "選擇一家最強的廠商（如 OpenAI），所有任務都用它，這樣最穩定"
+            "label": "永遠用最便宜的模型（Gemini Flash），因為便宜就是最划算"
           },
           {
             "value": "b",
@@ -516,11 +516,11 @@
           },
           {
             "value": "c",
-            "label": "永遠用最便宜的模型（Gemini Flash），因為便宜就是最划算"
+            "label": "只用開源模型自架，這樣不用付費也不用擔心當機"
           },
           {
             "value": "d",
-            "label": "只用開源模型自架，這樣不用付費也不用擔心當機"
+            "label": "選擇一家最強的廠商（如 OpenAI），所有任務都用它，這樣最穩定"
           }
         ],
         "answer": "b",
@@ -632,7 +632,7 @@
         "options": [
           {
             "value": "a",
-            "label": "Input 成本遠高於 output，因為文件很長"
+            "label": "兩者成本差不多，因為 token 數量接近"
           },
           {
             "value": "b",
@@ -640,14 +640,14 @@
           },
           {
             "value": "c",
-            "label": "兩者成本差不多，因為 token 數量接近"
+            "label": "Input 成本遠高於 output，因為文件很長"
           },
           {
             "value": "d",
             "label": "無法估算，因為不知道摘要會用幾個 token"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "Input 是 50k tokens × $3/M，output 摘要只約 1k tokens × $15/M。雖然 output 的單位價格高，但 input 的總量（50k）遠大於 output（1k），所以 input 成本遠高。"
       }
     },
@@ -679,22 +679,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為 AI 無法理解模糊的指令，所以精確的 prompt 才能引導 AI 給出你真正需要的答案"
-          },
-          {
-            "value": "b",
             "label": "因為精確的 prompt 會使用更多 token，讓 AI 有更多資訊去思考"
           },
           {
+            "value": "b",
+            "label": "因為精確度越高，AI 生成的文字就越長、越詳細"
+          },
+          {
             "value": "c",
-            "label": "因為只有精確的 prompt 才能讓 AI 使用 Chain-of-Thought 進行推理"
+            "label": "因為 AI 無法理解模糊的指令，所以精確的 prompt 才能引導 AI 給出你真正需要的答案"
           },
           {
             "value": "d",
-            "label": "因為精確度越高，AI 生成的文字就越長、越詳細"
+            "label": "因為只有精確的 prompt 才能讓 AI 使用 Chain-of-Thought 進行推理"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程強調「模糊 prompt = 模糊答案」，核心概念是：AI 會自己「想」，但如果 prompt 不精確，AI 想出來的答案未必是你要的。只有給 AI 明確的語言、框架、行為要求，才能得到精確的結果。"
       },
       "demos": [
@@ -949,22 +949,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為 LLM 本身只會生文字，無法直接連接外界系統或 API"
-          },
-          {
-            "value": "b",
             "label": "因為使用者不想要 LLM 直接回答問題"
           },
           {
+            "value": "b",
+            "label": "因為所有的 LLM 模型都必須使用 Tool Use 才能運作"
+          },
+          {
             "value": "c",
-            "label": "因為 Tool Use 可以讓 LLM 生成更長的文字回應"
+            "label": "因為 LLM 本身只會生文字，無法直接連接外界系統或 API"
           },
           {
             "value": "d",
-            "label": "因為所有的 LLM 模型都必須使用 Tool Use 才能運作"
+            "label": "因為 Tool Use 可以讓 LLM 生成更長的文字回應"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程明確指出『LLM 本身只會生文字』，所以需要 Tool Use 來讓它呼叫外界的 API、資料庫或執行動作。Tool Use 是將 LLM 從『會講話的玩具』變成『能做事的助手』的關鍵。"
       }
     },
@@ -1021,15 +1021,15 @@
           },
           {
             "value": "b",
-            "label": "因為 JSON 格式本身太複雜，LLM 的 token 不夠用"
+            "label": "因為傳統方法無法支援中文，只有結構化輸出才行"
           },
           {
             "value": "c",
-            "label": "因為 prompt 寫得不夠清楚，只要把範例寫更詳細就能完全解決"
+            "label": "因為 JSON 格式本身太複雜，LLM 的 token 不夠用"
           },
           {
             "value": "d",
-            "label": "因為傳統方法無法支援中文，只有結構化輸出才行"
+            "label": "因為 prompt 寫得不夠清楚，只要把範例寫更詳細就能完全解決"
           }
         ],
         "answer": "a",
@@ -1378,22 +1378,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用普通 PostgreSQL 的 SQL 計算 cosine 相似度，省錢又簡單"
+            "label": "用 Chroma，因為它是最新最強的向量資料庫"
           },
           {
             "value": "b",
-            "label": "用 pgvector（PostgreSQL extension），既免費又夠快，適合這個規模"
+            "label": "用普通 PostgreSQL 的 SQL 計算 cosine 相似度，省錢又簡單"
           },
           {
             "value": "c",
-            "label": "立即上 Pinecone，因為一定要用 SaaS 才能做向量搜尋"
+            "label": "用 pgvector（PostgreSQL extension），既免費又夠快，適合這個規模"
           },
           {
             "value": "d",
-            "label": "用 Chroma，因為它是最新最強的向量資料庫"
+            "label": "立即上 Pinecone，因為一定要用 SaaS 才能做向量搜尋"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "50 萬筆向量用 pgvector 搭 HNSW 索引可以在 50ms 內完成搜尋，免費且夠快；普通 SQL 會很慢（秒級以上）；Pinecone 適合更大規模（億級以上）且有預算時；Chroma 主要用於本機開發或試水階段。"
       }
     },
@@ -1578,15 +1578,15 @@
           },
           {
             "value": "b",
-            "label": "優勢是完全免費開源，缺點是只能用 OpenAI 的模型"
+            "label": "優勢是比 Vercel AI SDK 快 10 倍，缺點是不支援向量資料庫"
           },
           {
             "value": "c",
-            "label": "優勢是自動處理所有 AI 複雜性，缺點是必須學會 LangGraph 才能用"
+            "label": "優勢是完全免費開源，缺點是只能用 OpenAI 的模型"
           },
           {
             "value": "d",
-            "label": "優勢是比 Vercel AI SDK 快 10 倍，缺點是不支援向量資料庫"
+            "label": "優勢是自動處理所有 AI 複雜性，缺點是必須學會 LangGraph 才能用"
           }
         ],
         "answer": "a",
@@ -1666,11 +1666,11 @@
           },
           {
             "value": "c",
-            "label": "10 行以上——要重寫整個串流邏輯"
+            "label": "無法改——兩個模型架構差異太大，必須用不同的 SDK"
           },
           {
             "value": "d",
-            "label": "無法改——兩個模型架構差異太大，必須用不同的 SDK"
+            "label": "10 行以上——要重寫整個串流邏輯"
           }
         ],
         "answer": "a",
@@ -1746,22 +1746,22 @@
         "options": [
           {
             "value": "a",
-            "label": "LlamaIndex 能處理更多種類的 LLM provider"
-          },
-          {
-            "value": "b",
-            "label": "用更少的程式碼完成 RAG，並內建 RAG 專用的各種工具和策略"
-          },
-          {
-            "value": "c",
             "label": "LlamaIndex 支援的資料來源比 LangChain 多很多倍"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "LlamaIndex 的 Agent 功能比 LangChain 更強大"
+          },
+          {
+            "value": "c",
+            "label": "LlamaIndex 能處理更多種類的 LLM provider"
+          },
+          {
+            "value": "d",
+            "label": "用更少的程式碼完成 RAG，並內建 RAG 專用的各種工具和策略"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "課程明確指出 LlamaIndex 專做 RAG、用 3 行程式碼搞定 LangChain 需要 30 行的事，核心優勢是把 chunking/embedding/retrieval/synthesis 全包，內建各種 retrieval 策略。其他選項都不是主要優勢。"
       }
     },
@@ -1821,22 +1821,22 @@
         "options": [
           {
             "value": "a",
-            "label": "直接 Fine-tune，一次訓練就解決"
+            "label": "只用 Prompt 塞所有文件進去"
           },
           {
             "value": "b",
-            "label": "先用 Prompt + Few-shot，不夠再試 RAG"
-          },
-          {
-            "value": "c",
             "label": "用 RAG 搭配 Fine-tune，效果最好"
           },
           {
+            "value": "c",
+            "label": "直接 Fine-tune，一次訓練就解決"
+          },
+          {
             "value": "d",
-            "label": "只用 Prompt 塞所有文件進去"
+            "label": "先用 Prompt + Few-shot，不夠再試 RAG"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "課程主要路徑是 Prompt → Few-shot → RAG → Fine-tune，因為還在測試階段規則常改，Fine-tune 重訓費時又貴。3 千篇文件適合 RAG，但先從低成本的 Prompt 試起，不夠才升級，這樣最符合黃金路徑。"
       },
       "demos": [
@@ -2035,22 +2035,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Ollama——安裝簡單、OpenAI 相容 API、本機跑、免費"
-          },
-          {
-            "value": "b",
             "label": "vLLM——高效能推論、適合企業生產級部署、需要多 GPU"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "llama.cpp——必須手動編譯 C++ 代碼、最適合新手學習"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "直接用 Hugging Face Transformers——官方庫最穩定、速度最快"
+          },
+          {
+            "value": "d",
+            "label": "Ollama——安裝簡單、OpenAI 相容 API、本機跑、免費"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "課程明確說 Ollama 是「最簡單、推薦個人」，只需 5 行指令就能跑、API 也跟 OpenAI 相容。vLLM 是企業級、llama.cpp 需要編譯、Transformers 不在這課的三大方案中。"
       }
     },
@@ -2103,22 +2103,22 @@
         "options": [
           {
             "value": "a",
-            "label": "使用多模型路由，讓 80% 的簡單問題用便宜模型（如 Gemini Flash）、只有 20% 複雜問題用旗艦模型"
-          },
-          {
-            "value": "b",
-            "label": "把所有使用者都強制改用開源模型，完全停用付費 API"
-          },
-          {
-            "value": "c",
             "label": "縮短 System Prompt，讓每次 API call 的 token 數量減半"
           },
           {
-            "value": "d",
+            "value": "b",
+            "label": "使用多模型路由，讓 80% 的簡單問題用便宜模型（如 Gemini Flash）、只有 20% 複雜問題用旗艦模型"
+          },
+          {
+            "value": "c",
             "label": "要求所有使用者用 Batch API 批次提交問題，等待 24 小時才回覆"
+          },
+          {
+            "value": "d",
+            "label": "把所有使用者都強制改用開源模型，完全停用付費 API"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "課程明確指出「多模型路由」可省 50-70%，且實例展示 80% 場景用便宜模型、20% 用貴模型就能從 20% 毛利變 80%。其他選項雖然也是成本優化方法，但沒有像路由那樣既能大幅省成本又能維持使用體驗的平衡。"
       }
     },
@@ -2191,15 +2191,15 @@
           },
           {
             "value": "b",
-            "label": "文字模型會被圖片生成模型完全取代，不再需要處理文本"
+            "label": "語音和影片功能還不成熟，企業應該繼續只用純文字LLM"
           },
           {
             "value": "c",
-            "label": "只有OpenAI和Google能做出多模態AI，其他公司無法跟進"
+            "label": "文字模型會被圖片生成模型完全取代，不再需要處理文本"
           },
           {
             "value": "d",
-            "label": "語音和影片功能還不成熟，企業應該繼續只用純文字LLM"
+            "label": "只有OpenAI和Google能做出多模態AI，其他公司無法跟進"
           }
         ],
         "answer": "a",
@@ -2346,18 +2346,18 @@
           },
           {
             "value": "b",
-            "label": "選擇 OpenAI Enterprise 或 Zero Data Retention 方案，並在傳送前用 Presidio 等工具過濾 PII"
+            "label": "使用免費的 API 服務，因為費用更低且隱私保護相同"
           },
           {
             "value": "c",
-            "label": "使用免費的 API 服務，因為費用更低且隱私保護相同"
+            "label": "選擇 OpenAI Enterprise 或 Zero Data Retention 方案，並在傳送前用 Presidio 等工具過濾 PII"
           },
           {
             "value": "d",
             "label": "只要在用戶界面上告訴使用者「不要輸入敏感資訊」就可以了"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "課程強調隱私保護的多層防守：要選擇有隱私保障的 API 方案（OpenAI Enterprise/ZDR），同時主動過濾使用者輸入的敏感資訊（PII）。直接傳輸敏感資料會有洩漏風險，光靠告知也不夠。"
       },
       "demos": [

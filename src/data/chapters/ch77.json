@@ -126,7 +126,7 @@
         "options": [
           {
             "value": "a",
-            "label": "監督式學習的分類（classification）"
+            "label": "強化式學習"
           },
           {
             "value": "b",
@@ -134,14 +134,14 @@
           },
           {
             "value": "c",
-            "label": "非監督式學習"
+            "label": "監督式學習的分類（classification）"
           },
           {
             "value": "d",
-            "label": "強化式學習"
+            "label": "非監督式學習"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "因為你有現成的標準答案（過去顧客買或不買的紀錄），所以用監督式；而預測「買或不買」是類別預測，不是數字預測，所以是分類而非迴歸。"
       },
       "demos": [
@@ -196,18 +196,18 @@
           },
           {
             "value": "b",
-            "label": "因為要用模型沒看過的資料去考它，才能知道它是真的學會規律、還是只是背題目"
-          },
-          {
-            "value": "c",
             "label": "因為業界規定一定要這樣做，不然模型沒有法律效力"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "因為訓練集和測試集需要用不同的演算法處理，所以必須分開"
+          },
+          {
+            "value": "d",
+            "label": "因為要用模型沒看過的資料去考它，才能知道它是真的學會規律、還是只是背題目"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "課程強調第⑥步評估的關鍵是用「它沒看過的資料」考，才能知道模型是真學會還是過度擬合（只背題目）。這就是為什麼要切分資料——用藏起來的測試資料才能做公正評估。其他選項都不符合課程邏輯。"
       },
       "demos": [
@@ -284,22 +284,22 @@
         "options": [
           {
             "value": "a",
-            "label": "只需改 1 行（import 和 model 那行），fit 和 predict 都不用改"
-          },
-          {
-            "value": "b",
-            "label": "需要改 3 行以上，因為決策樹和線性迴歸的介面不同"
-          },
-          {
-            "value": "c",
             "label": "需要改 2 行，還要重新調整 X 和 y 的格式"
           },
           {
-            "value": "d",
+            "value": "b",
+            "label": "只需改 1 行（import 和 model 那行），fit 和 predict 都不用改"
+          },
+          {
+            "value": "c",
             "label": "需要全部重寫，決策樹不支援 fit/predict 方法"
+          },
+          {
+            "value": "d",
+            "label": "需要改 3 行以上，因為決策樹和線性迴歸的介面不同"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "課程強調 sklearn 的統一介面設計——所有模型都用同一套 fit/predict 方法，只需改動 import 語句和建立模型那一行，其他程式碼完全不變。這就是 sklearn 容易入門的關鍵特性。"
       },
       "demos": [
@@ -436,22 +436,22 @@
         "options": [
           {
             "value": "a",
-            "label": "兩筆都直接砍掉，異常值就是要清除"
+            "label": "只砍掉 0 元那筆，50 億元保留，因為很明顯 0 元才是錯誤"
           },
           {
             "value": "b",
-            "label": "先判斷它們是真的極端情況還是錯誤資料，再決定要不要砍"
+            "label": "兩筆都直接砍掉，異常值就是要清除"
           },
           {
             "value": "c",
-            "label": "用中位數補上去，讓它們變成合理的數字"
+            "label": "先判斷它們是真的極端情況還是錯誤資料，再決定要不要砍"
           },
           {
             "value": "d",
-            "label": "只砍掉 0 元那筆，50 億元保留，因為很明顯 0 元才是錯誤"
+            "label": "用中位數補上去，讓它們變成合理的數字"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "課程強調不要無腦砍異常值，要先判斷它是打錯資料還是真的存在極端情況（例如 50 億的豪宅或待售未定價的房子）。0 元可能是未標價，50 億可能是真的豪宅，都需要檢查業務背景後再決定。"
       },
       "demos": [
@@ -502,7 +502,7 @@
         "options": [
           {
             "value": "a",
-            "label": "城市用 one-hot encoding 拆成 0/1 欄位，年薪用 StandardScaler 縮放，scaler 只在訓練集 fit"
+            "label": "城市和年薪都用 StandardScaler 縮放，然後訓練集和測試集都要 fit_transform"
           },
           {
             "value": "b",
@@ -510,14 +510,14 @@
           },
           {
             "value": "c",
-            "label": "城市和年薪都用 StandardScaler 縮放，然後訓練集和測試集都要 fit_transform"
+            "label": "城市用 one-hot encoding，年薪也用 one-hot encoding，兩者都不需縮放"
           },
           {
             "value": "d",
-            "label": "城市用 one-hot encoding，年薪也用 one-hot encoding，兩者都不需縮放"
+            "label": "城市用 one-hot encoding 拆成 0/1 欄位，年薪用 StandardScaler 縮放，scaler 只在訓練集 fit"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "one-hot encoding 用於無順序的類別（城市），避免模型誤認有大小關係；StandardScaler 處理數值型特徵，KNN 對尺度敏感需要縮放；scaler 必須只在訓練集 fit 才能正確學習統計特性，測試集只 transform。"
       },
       "demos": [
@@ -700,22 +700,22 @@
         "options": [
           {
             "value": "a",
-            "label": "做分類；sigmoid 把線性算分的結果壓成 0~1 的機率，再用門檻判成兩類"
-          },
-          {
-            "value": "b",
             "label": "做迴歸；sigmoid 把機率轉換成連續的預測數值"
           },
           {
+            "value": "b",
+            "label": "做分類；sigmoid 把線性算分的結果壓成 0~1 的機率，再用門檻判成兩類"
+          },
+          {
             "value": "c",
-            "label": "做分類；sigmoid 直接決定要分成幾個類別"
+            "label": "做迴歸；sigmoid 只是用來加速模型訓練的函式"
           },
           {
             "value": "d",
-            "label": "做迴歸；sigmoid 只是用來加速模型訓練的函式"
+            "label": "做分類；sigmoid 直接決定要分成幾個類別"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "邏輯迴歸是分類演算法，不是迴歸。sigmoid 的工作就是把線性模型的輸出（可以是任意數值）壓縮到 0~1 之間變成機率，然後用門檻（預設 0.5）判斷是否屬於某一類。"
       },
       "demos": [
@@ -770,11 +770,11 @@
           },
           {
             "value": "b",
-            "label": "讓樹長得更快，加速模型訓練速度"
+            "label": "減少特徵數量，只保留最重要的幾個"
           },
           {
             "value": "c",
-            "label": "減少特徵數量，只保留最重要的幾個"
+            "label": "讓樹長得更快，加速模型訓練速度"
           },
           {
             "value": "d",
@@ -996,7 +996,7 @@
         "options": [
           {
             "value": "a",
-            "label": "改用 XGBoost 或 LightGBM，因為它們用 Boosting 一個接一個修正錯誤，通常能榨出更高分"
+            "label": "用 Bagging 方法集合多個隨機森林，因為 Boosting 只用在圖像資料"
           },
           {
             "value": "b",
@@ -1008,10 +1008,10 @@
           },
           {
             "value": "d",
-            "label": "用 Bagging 方法集合多個隨機森林，因為 Boosting 只用在圖像資料"
+            "label": "改用 XGBoost 或 LightGBM，因為它們用 Boosting 一個接一個修正錯誤，通常能榨出更高分"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "XGBoost / LightGBM 採用 Boosting（串聯補錯）策略，後面的樹專門修正前面的錯誤，在表格資料競賽中通常能擊敗 Bagging 的隨機森林。其他選項都違反了課程重點：隨機森林增樹效果有限；深度學習是圖像文字才用；多個隨機森林還是 Bagging 不是 Boosting。"
       },
       "demos": [
@@ -1062,22 +1062,22 @@
         "options": [
           {
             "value": "a",
-            "label": "過擬合，應該加更多訓練資料、簡化模型或加正規化"
+            "label": "欠擬合，應該增加正規化來防止背死"
           },
           {
             "value": "b",
-            "label": "欠擬合，應該換一個更複雜的模型"
+            "label": "過擬合，應該加更多訓練資料、簡化模型或加正規化"
           },
           {
             "value": "c",
-            "label": "過擬合，應該減少訓練資料以免模型太強"
+            "label": "欠擬合，應該換一個更複雜的模型"
           },
           {
             "value": "d",
-            "label": "欠擬合，應該增加正規化來防止背死"
+            "label": "過擬合，應該減少訓練資料以免模型太強"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "訓練分數遠高於測試分數，表示模型「背起來」了訓練資料但沒學到通用規律，這是過擬合的典型症狀。解法就是加資料、簡化模型或加正規化來收斂模型。"
       },
       "demos": [
@@ -1194,7 +1194,7 @@
         "options": [
           {
             "value": "a",
-            "label": "模型平均預測差 50 萬，但效果比永遠猜「平均房價」還爛，需要檢查模型或特徵"
+            "label": "R² 負數代表程式有 bug，需要重新計算"
           },
           {
             "value": "b",
@@ -1202,14 +1202,14 @@
           },
           {
             "value": "c",
-            "label": "R² 負數代表程式有 bug，需要重新計算"
+            "label": "模型解釋了 50% 的變異，說明特徵選擇不錯"
           },
           {
             "value": "d",
-            "label": "模型解釋了 50% 的變異，說明特徵選擇不錯"
+            "label": "模型平均預測差 50 萬，但效果比永遠猜「平均房價」還爛，需要檢查模型或特徵"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "MAE = 50 萬只是說「平均差多少」，不代表模型好壞；但 R² = -0.2（負數）代表模型比「永遠猜平均值」還差，這通常表示模型或特徵有大問題，需要檢查。R² 負數不是 bug，是警訊。"
       },
       "demos": [
@@ -1297,22 +1297,22 @@
         "options": [
           {
             "value": "a",
-            "label": "precision，因為不想誤診健康的人"
-          },
-          {
-            "value": "b",
             "label": "recall，因為不想漏掉真正有病的人"
           },
           {
+            "value": "b",
+            "label": "F1，因為它永遠是最準確的指標"
+          },
+          {
             "value": "c",
-            "label": "accuracy，因為它能代表模型的整體表現"
+            "label": "precision，因為不想誤診健康的人"
           },
           {
             "value": "d",
-            "label": "F1，因為它永遠是最準確的指標"
+            "label": "accuracy，因為它能代表模型的整體表現"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "癌症篩檢的代價是「漏掉病人很危險」，所以要看 recall（有多少真患者被抓到），寧可多驗（precision 低一點）也不要漏人。precision 才是在乎「誤刪正常信」的垃圾信過濾場景。"
       },
       "demos": [
@@ -1465,18 +1465,18 @@
           },
           {
             "value": "b",
-            "label": "因為 Pipeline 會自動確保前處理只用訓練集的統計、測試時套同一套、不會外洩測試集資訊"
+            "label": "因為 Pipeline 可以讓模型訓練速度變快"
           },
           {
             "value": "c",
-            "label": "因為 Pipeline 可以讓模型訓練速度變快"
+            "label": "因為 Pipeline 會自動確保前處理只用訓練集的統計、測試時套同一套、不會外洩測試集資訊"
           },
           {
             "value": "d",
             "label": "因為 Pipeline 可以自動選擇最好的前處理方法"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "Pipeline 的核心價值是防止 data leakage：fit 時前處理只學訓練集統計、predict 時自動套用同一套到測試集。如果先全部縮放再切分，會不小心讓測試集資訊滲進訓練過程。"
       },
       "demos": [
@@ -1527,22 +1527,22 @@
         "options": [
           {
             "value": "a",
-            "label": "K-means 是監督式學習，需要提供訓練資料的正確答案"
-          },
-          {
-            "value": "b",
-            "label": "K-means 自動決定最適合的群數 k，使用者不需要事先指定"
-          },
-          {
-            "value": "c",
             "label": "K-means 通過反覆調整中心位置和重新分配點的方式進行分群，對尺度敏感需要先縮放"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "K-means 分出的群會自動帶有名字標籤，例如「VIP客戶」或「流失客戶」"
+          },
+          {
+            "value": "c",
+            "label": "K-means 自動決定最適合的群數 k，使用者不需要事先指定"
+          },
+          {
+            "value": "d",
+            "label": "K-means 是監督式學習，需要提供訓練資料的正確答案"
           }
         ],
-        "answer": "c",
+        "answer": "a",
         "explanation": "K-means 是非監督式（沒有答案），通過循環調整中心點和群分配工作。它對資料的尺度敏感（如金額 vs 年齡單位差異大），所以需要先縮放。分出的群只有編號（0/1/2），標籤名稱要使用者自己看群特性後貼上。"
       },
       "demos": [
@@ -1659,22 +1659,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用 class_weight=\"balanced\" 讓模型更重視少數的詐欺案件"
+            "label": "用 recall、F1、AUC 等指標來評估模型在少數類上的表現"
           },
           {
             "value": "b",
-            "label": "用 SMOTE 對訓練集進行過採樣，製造合成的詐欺樣本"
-          },
-          {
-            "value": "c",
             "label": "用 accuracy 作為模型的主要評估指標，因為它最能反映模型好壞"
           },
           {
+            "value": "c",
+            "label": "用 class_weight=\"balanced\" 讓模型更重視少數的詐欺案件"
+          },
+          {
             "value": "d",
-            "label": "用 recall、F1、AUC 等指標來評估模型在少數類上的表現"
+            "label": "用 SMOTE 對訓練集進行過採樣，製造合成的詐欺樣本"
           }
         ],
-        "answer": "c",
+        "answer": "b",
         "explanation": "不平衡資料不能只看 accuracy，因為模型可能「全猜多數類」就拿到 98% 的假高分。應該改看 recall、F1、AUC 才能真正評估少數類的預測能力。"
       },
       "demos": [

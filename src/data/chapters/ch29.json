@@ -142,22 +142,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用 cheerio.load() 解析 HTML → 用 fetch() 抓網頁 → 用 $ 選取元素"
+            "label": "cheerio 和 fetch 可以同時執行，順序無關緊要"
           },
           {
             "value": "b",
-            "label": "用 fetch() 抓網頁 → 用 res.text() 拿 HTML 文字 → 用 cheerio.load() 解析"
-          },
-          {
-            "value": "c",
             "label": "用 $ 直接選取遠端網頁元素 → 用 fetch() 確認連線 → cheerio 最後才處理"
           },
           {
+            "value": "c",
+            "label": "用 cheerio.load() 解析 HTML → 用 fetch() 抓網頁 → 用 $ 選取元素"
+          },
+          {
             "value": "d",
-            "label": "cheerio 和 fetch 可以同時執行，順序無關緊要"
+            "label": "用 fetch() 抓網頁 → 用 res.text() 拿 HTML 文字 → 用 cheerio.load() 解析"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "fetch + cheerio 的正確流程是：先用 fetch() 請求網頁拿到 response、再用 res.text() 轉換成 HTML 文字、最後用 cheerio.load() 把 HTML 解析成可用 jQuery 語法選取的物件。順序很重要，不能顛倒。"
       }
     },
@@ -294,7 +294,7 @@
         "options": [
           {
             "value": "a",
-            "label": "Puppeteer，因為它是最老牌的爬蟲工具"
+            "label": "Playwright，因為它有 Codegen 可以自動錄製操作"
           },
           {
             "value": "b",
@@ -302,11 +302,11 @@
           },
           {
             "value": "c",
-            "label": "Puppeteer，因為它有自動等待（auto-wait）功能"
+            "label": "Puppeteer，因為它是最老牌的爬蟲工具"
           },
           {
             "value": "d",
-            "label": "Playwright，因為它有 Codegen 可以自動錄製操作"
+            "label": "Puppeteer，因為它有自動等待（auto-wait）功能"
           }
         ],
         "answer": "b",
@@ -498,22 +498,22 @@
         "options": [
           {
             "value": "a",
-            "label": "會導致記憶體爆炸（OOM），應該用 Stream 配合 pipeline 邊下載邊存檔"
+            "label": "應該用 AbortController 手動取消 fetch，避免無限等待"
           },
           {
             "value": "b",
-            "label": "會超時，應該改用 AbortSignal.timeout() 來設定逾時時間"
-          },
-          {
-            "value": "c",
             "label": "fetch 會自動分片下載，res.text() 沒問題，可以直接用"
           },
           {
+            "value": "c",
+            "label": "會導致記憶體爆炸（OOM），應該用 Stream 配合 pipeline 邊下載邊存檔"
+          },
+          {
             "value": "d",
-            "label": "應該用 AbortController 手動取消 fetch，避免無限等待"
+            "label": "會超時，應該改用 AbortSignal.timeout() 來設定逾時時間"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程明確說大檔（>100MB）要用 Stream + pipeline 來避免把整個檔放在記憶體。res.text() 會一次載入全檔導致 OOM，這是 Stream 設計的核心目的；其他選項都是 AbortController 或 Timeout 的功能，不符合這個情境。"
       }
     },
@@ -654,7 +654,7 @@
         "options": [
           {
             "value": "a",
-            "label": "CDP 比 Puppeteer 快很多倍、能明顯提升爬蟲效率"
+            "label": "Puppeteer 會在未來版本被移除、所以必須改用 CDP"
           },
           {
             "value": "b",
@@ -666,7 +666,7 @@
           },
           {
             "value": "d",
-            "label": "Puppeteer 會在未來版本被移除、所以必須改用 CDP"
+            "label": "CDP 比 Puppeteer 快很多倍、能明顯提升爬蟲效率"
           }
         ],
         "answer": "b",
@@ -1042,22 +1042,22 @@
         "options": [
           {
             "value": "a",
-            "label": "直接用 stealth plugin，自動修改 webdriver、plugins、languages 等隱藏指標"
-          },
-          {
-            "value": "b",
-            "label": "只修改 navigator.webdriver，因為這是網站最主要的偵測方式"
-          },
-          {
-            "value": "c",
             "label": "模擬人類打字和滑鼠移動，這樣就不會被 canvas fingerprint 偵測"
           },
           {
-            "value": "d",
+            "value": "b",
+            "label": "直接用 stealth plugin，自動修改 webdriver、plugins、languages 等隱藏指標"
+          },
+          {
+            "value": "c",
             "label": "改變螢幕解析度和時區，讓 fingerprint 每次都不一樣"
+          },
+          {
+            "value": "d",
+            "label": "只修改 navigator.webdriver，因為這是網站最主要的偵測方式"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "stealth plugin 是一套完整解決方案，內建自動修 17+ 個偵測指標（webdriver、plugins、languages、platform、WebGL 等），最省力。其他選項都只針對某個單一指標，無法全面對抗。"
       }
     },
@@ -1198,15 +1198,15 @@
           },
           {
             "value": "b",
-            "label": "因為 RSS 和 Sitemap 是用 XML 格式，比爬 HTML 更不容易被法律限制"
-          },
-          {
-            "value": "c",
             "label": "因為 Google 認可 RSS 和 Sitemap，所以任何人都可以自由使用"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "因為使用 rss-parser 和 fast-xml-parser 套件會自動避免違反 ToS"
+          },
+          {
+            "value": "d",
+            "label": "因為 RSS 和 Sitemap 是用 XML 格式，比爬 HTML 更不容易被法律限制"
           }
         ],
         "answer": "a",
@@ -1392,7 +1392,7 @@
         "options": [
           {
             "value": "a",
-            "label": "能在編譯期就抓出型別錯誤，避免 runtime 才發現網站欄位變了、資料格式不對等問題"
+            "label": "型別系統可以讓爬蟲速度變快，處理大量資料時效能更好"
           },
           {
             "value": "b",
@@ -1400,14 +1400,14 @@
           },
           {
             "value": "c",
-            "label": "Zod 會自動檢測網站有沒有改版，如果改版就停止爬蟲"
+            "label": "能在編譯期就抓出型別錯誤，避免 runtime 才發現網站欄位變了、資料格式不對等問題"
           },
           {
             "value": "d",
-            "label": "型別系統可以讓爬蟲速度變快，處理大量資料時效能更好"
+            "label": "Zod 會自動檢測網站有沒有改版，如果改版就停止爬蟲"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "爬蟲容易因為網站改版、欄位 null、資料格式錯誤而出問題。TS 型別系統 + Zod 在編譯期和 runtime 驗證，能提早發現問題，不會等到線上才爆炸。其他選項都超出課程範圍或說法不對。"
       }
     },
@@ -1472,22 +1472,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為爬蟲沒人在用，出問題時不會有人主動發現，所以要靠監控工具自動告警"
-          },
-          {
-            "value": "b",
-            "label": "因為爬蟲的程式碼特別複雜，比 web app 容易出錯"
-          },
-          {
-            "value": "c",
             "label": "因為爬蟲一旦啟動就無法停止，需要時時監控"
           },
           {
-            "value": "d",
+            "value": "b",
+            "label": "因為爬蟲沒人在用，出問題時不會有人主動發現，所以要靠監控工具自動告警"
+          },
+          {
+            "value": "c",
             "label": "因為爬蟲需要連接網路，要監控網路連線狀態"
+          },
+          {
+            "value": "d",
+            "label": "因為爬蟲的程式碼特別複雜，比 web app 容易出錯"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "課程開頭就強調『爬蟲不像 web app、沒人在用就沒人發現壞了』，這是爬蟲監控的核心原因——沒有使用者會主動回報問題，所以必須用 Sentry、Healthchecks.io 等工具主動監控並推送告警。"
       }
     },
@@ -1568,22 +1568,22 @@
         "options": [
           {
             "value": "a",
-            "label": "可以設定 40 個 Cron Jobs 自動排程每天爬蟲"
+            "label": "可以在 Vercel 上跑 Puppeteer 爬蟲，但需要升級到 Pro 方案"
           },
           {
             "value": "b",
-            "label": "免費方案只能設 1 個 Cron Job，但 Timeout 10 秒足以處理簡單爬蟲"
+            "label": "可以設定 40 個 Cron Jobs 自動排程每天爬蟲"
           },
           {
             "value": "c",
-            "label": "可以在 Vercel 上跑 Puppeteer 爬蟲，但需要升級到 Pro 方案"
+            "label": "免費方案只能設 1 個 Cron Job，但 Timeout 10 秒足以處理簡單爬蟲"
           },
           {
             "value": "d",
             "label": "Vercel Hobby 免費方案完全不支援 Cron Job，必須自己另外寫排程"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "Vercel Hobby 免費方案確實只能設 1 個 Cron Job（Pro 才有 40 個），Timeout 10 秒對基本爬蟲（用 cheerio）夠用。Vercel 整體不支援 Puppeteer（chromium 太大），Cron Jobs 則是 Vercel 內建功能，不是完全不支援。"
       }
     },
@@ -1656,22 +1656,22 @@
         "options": [
           {
             "value": "a",
-            "label": "付費讓 API 服務幫你處理反爬和渲染，直接拿乾淨的 HTML 或結構化資料"
+            "label": "爬取超過 100 萬筆資料，用 API 服務是最經濟的選擇"
           },
           {
             "value": "b",
-            "label": "用免費的 API 服務爬取大量資料，成本比自己寫更便宜"
+            "label": "付費讓 API 服務幫你處理反爬和渲染，直接拿乾淨的 HTML 或結構化資料"
           },
           {
             "value": "c",
-            "label": "學習 Web Scraping 技術，練習寫爬蟲程式的最佳方式"
+            "label": "用免費的 API 服務爬取大量資料，成本比自己寫更便宜"
           },
           {
             "value": "d",
-            "label": "爬取超過 100 萬筆資料，用 API 服務是最經濟的選擇"
+            "label": "學習 Web Scraping 技術，練習寫爬蟲程式的最佳方式"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "Web Scraping API 的核心價值就是『付費換省心』——你不用自己搞代理、反爬、渲染，直接打 API 就能拿乾淨資料，這對接案快交付、商業 SaaS 最適合。相反地，個人練習、爆量資料反而不適合用付費 API。"
       }
     },
@@ -1744,11 +1744,11 @@
         "options": [
           {
             "value": "a",
-            "label": "Cloudflare Workers Cron 定時器"
+            "label": "Next.js API Route 的 setTimeout"
           },
           {
             "value": "b",
-            "label": "Next.js API Route 的 setTimeout"
+            "label": "Cloudflare Workers Cron 定時器"
           },
           {
             "value": "c",
@@ -1759,7 +1759,7 @@
             "label": "PostgreSQL 的 scheduled trigger"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "課程架構圖明確顯示排程由『Cloudflare Workers Cron』負責，每天早上 6 點觸發 Bun + Playwright 爬蟲。其他選項雖然技術上可行，但不是本課選擇的設計方案（Cloudflare Workers Cron 因為免費且可靠）。"
       }
     },
@@ -1908,7 +1908,7 @@
         "options": [
           {
             "value": "a",
-            "label": "用 Tesseract.js，設定語言為 chi_tra+eng，跑完後自己寫 regex 解析文字"
+            "label": "用 Claude Vision，直接讓 AI 看圖、告訴它要什麼欄位、回傳結構化 JSON"
           },
           {
             "value": "b",
@@ -1916,14 +1916,14 @@
           },
           {
             "value": "c",
-            "label": "用 Claude Vision，直接讓 AI 看圖、告訴它要什麼欄位、回傳結構化 JSON"
+            "label": "用 Tesseract.js，設定語言為 chi_tra+eng，跑完後自己寫 regex 解析文字"
           },
           {
             "value": "d",
             "label": "三個方案都可以，準確度是一樣的"
           }
         ],
-        "answer": "c",
+        "answer": "a",
         "explanation": "課程明確指出 Claude Vision 的殺手鐧就是「結構化抽取」——不只讀文字，而是理解並自動萃取你要的欄位格式；Tesseract 和 PaddleOCR 是純 OCR，抽完文字後還要自己寫邏輯來解析。"
       }
     },

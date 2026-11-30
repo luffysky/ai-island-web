@@ -157,22 +157,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用 tsc 編譯成 JS，再用 node 跑 JS 檔案"
+            "label": "用 node 直接跑 .ts 檔案，不裝任何套件"
           },
           {
             "value": "b",
-            "label": "用 tsx 搭配 watch mode，直接跑 TS"
-          },
-          {
-            "value": "c",
             "label": "用 npm i -g typescript 裝全域版本，直接跑 .ts"
           },
           {
+            "value": "c",
+            "label": "用 tsx 搭配 watch mode，直接跑 TS"
+          },
+          {
             "value": "d",
-            "label": "用 node 直接跑 .ts 檔案，不裝任何套件"
+            "label": "用 tsc 編譯成 JS，再用 node 跑 JS 檔案"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "tsx 是開發的主流工具，可以直接跑 TS 不用編譯，而且有 watch mode 支援邊改邊重跑。tsc 是編譯工具（production 用），node 不能直接跑 .ts（會 SyntaxError），全域 typescript 違反專案隔離原則。"
       }
     },
@@ -237,18 +237,18 @@
           },
           {
             "value": "b",
-            "label": "let count: number = 0; 因為是 let 宣告，需要明確標註型別讓 TS 知道"
+            "label": "function add(a, b) { return a + b; } 參數不標型別沒關係，TS 會自動推導"
           },
           {
             "value": "c",
-            "label": "let x: any = getData(); 用 any 最安全，避免型別檢查出錯"
+            "label": "let count: number = 0; 因為是 let 宣告，需要明確標註型別讓 TS 知道"
           },
           {
             "value": "d",
-            "label": "function add(a, b) { return a + b; } 參數不標型別沒關係，TS 會自動推導"
+            "label": "let x: any = getData(); 用 any 最安全，避免型別檢查出錯"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "const 可以讓 TS 推導不用寫，但 let 一定要標型別；any 會放棄檢查應改用 unknown；函式參數必須明確標型別、TS 才能檢查呼叫端的正確性。"
       }
     },
@@ -654,22 +654,22 @@
         "options": [
           {
             "value": "a",
-            "label": "User 型別，因為 find() 一定會找到符合的元素"
-          },
-          {
-            "value": "b",
             "label": "User | undefined 型別，因為 find() 可能找不到符合條件的元素"
           },
           {
+            "value": "b",
+            "label": "any 型別，因為 find() 不知道會找到什麼"
+          },
+          {
             "value": "c",
-            "label": "User[] 型別，因為 find() 回傳的是一個陣列"
+            "label": "User 型別，因為 find() 一定會找到符合的元素"
           },
           {
             "value": "d",
-            "label": "any 型別，因為 find() 不知道會找到什麼"
+            "label": "User[] 型別，因為 find() 回傳的是一個陣列"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "find() 在找不到符合條件的元素時會回傳 undefined，所以型別是 User | undefined。使用前一定要檢查（if 判斷），否則會有 runtime 錯誤。"
       }
     },
@@ -826,18 +826,18 @@
           },
           {
             "value": "b",
-            "label": "Pick<User, 'id' | 'name' | 'email'>，只保留需要的欄位"
+            "label": "Readonly<User>，讓欄位變唯讀"
           },
           {
             "value": "c",
-            "label": "Omit<User, 'password'>，移除密碼欄位"
+            "label": "Pick<User, 'id' | 'name' | 'email'>，只保留需要的欄位"
           },
           {
             "value": "d",
-            "label": "Readonly<User>，讓欄位變唯讀"
+            "label": "Omit<User, 'password'>，移除密碼欄位"
           }
         ],
-        "answer": "c",
+        "answer": "d",
         "explanation": "Omit 就是拿掉不要的欄位，直接 Omit<User, 'password'> 最簡潔。Pick 也可以但要列舉保留的欄位，Partial 和 Readonly 解決的是欄位必填性和可寫性，不是「隱藏欄位」的問題。"
       }
     },
@@ -902,22 +902,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用傳統 enum，因為它有雙向映射、最安全"
-          },
-          {
-            "value": "b",
             "label": "用 as const + literal union，因為能取值、型別安全、編譯後沒額外 code"
           },
           {
+            "value": "b",
+            "label": "用傳統 enum，因為它有雙向映射、最安全"
+          },
+          {
             "value": "c",
-            "label": "用純 literal union（type Status = \"GET\" | \"POST\"），因為最簡單"
+            "label": "三種都可以，看團隊偏好"
           },
           {
             "value": "d",
-            "label": "三種都可以，看團隊偏好"
+            "label": "用純 literal union（type Status = \"GET\" | \"POST\"），因為最簡單"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "需要拿值跟遍歷就不能用純 literal union；傳統 enum 2026 不推薦且 tree-shake 差。as const 才是既能取值、編譯後乾淨、又符合現代標準的選擇。"
       }
     },
@@ -1138,11 +1138,11 @@
         "options": [
           {
             "value": "a",
-            "label": "import { User } from \"./user\"; 一般 import 就可以"
+            "label": "import type { User } from \"./user\"; 用 type-only import"
           },
           {
             "value": "b",
-            "label": "import type { User } from \"./user\"; 用 type-only import"
+            "label": "import User from \"./user\"; 用 default import"
           },
           {
             "value": "c",
@@ -1150,10 +1150,10 @@
           },
           {
             "value": "d",
-            "label": "import User from \"./user\"; 用 default import"
+            "label": "import { User } from \"./user\"; 一般 import 就可以"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "當只需要型別、不在執行時使用（不 new、不呼叫）時，應該用 type-only import。這樣編譯後不會留下 import 語句，不影響 bundle 大小，也避免循環依賴問題。一般 import 雖然也能拿型別，但不如 type-only 明確意圖。"
       }
     },
@@ -1382,22 +1382,22 @@
         "options": [
           {
             "value": "a",
-            "label": "strictNullChecks 不允許 price 是 null，要改成 price: number | null"
-          },
-          {
-            "value": "b",
             "label": "strictPropertyInitialization 要求 class 屬性必須初始化，price 沒有預設值或在 constructor 內設定"
           },
           {
+            "value": "b",
+            "label": "useUnknownInCatchVariables 禁止使用 number 型別，要改成 unknown"
+          },
+          {
             "value": "c",
-            "label": "strictFunctionTypes 不允許在 class 內宣告屬性，要改用 method"
+            "label": "strictNullChecks 不允許 price 是 null，要改成 price: number | null"
           },
           {
             "value": "d",
-            "label": "useUnknownInCatchVariables 禁止使用 number 型別，要改成 unknown"
+            "label": "strictFunctionTypes 不允許在 class 內宣告屬性，要改用 method"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "strict 模式中的 strictPropertyInitialization 規則強制要求 class 屬性必須在宣告時或 constructor 內初始化，否則編譯器會報錯。price 屬性既沒有預設值，constructor 也沒有設定它，所以違反這個規則。"
       },
       "demos": [
@@ -1672,7 +1672,7 @@
           },
           {
             "value": "b",
-            "label": "TypeScript 的型別推導功能不夠強大，無法自動判斷 API 回傳資料的正確型別"
+            "label": "TypeScript 編譯後會移除所有型別資訊，導致無法在任何時候檢查資料"
           },
           {
             "value": "c",
@@ -1680,7 +1680,7 @@
           },
           {
             "value": "d",
-            "label": "TypeScript 編譯後會移除所有型別資訊，導致無法在任何時候檢查資料"
+            "label": "TypeScript 的型別推導功能不夠強大，無法自動判斷 API 回傳資料的正確型別"
           }
         ],
         "answer": "a",
@@ -1820,22 +1820,22 @@
         "options": [
           {
             "value": "a",
-            "label": "一次把所有 .js 都改成 .ts，然後開啟 strict 模式，最後修錯誤"
-          },
-          {
-            "value": "b",
-            "label": "先設定 tsconfig 讓 JS 和 TS 共存（allowJs: true），從入口檔開始一個一個改，每改完跑測試，最後再漸進開嚴格選項"
-          },
-          {
-            "value": "c",
             "label": "先開 strict: true 和 noImplicitAny: true，確保型別檢查最嚴格，再開始改檔案"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "把所有檔案改成 .ts，檔名改好就算完成，不用馬上寫型別註解"
+          },
+          {
+            "value": "c",
+            "label": "一次把所有 .js 都改成 .ts，然後開啟 strict 模式，最後修錯誤"
+          },
+          {
+            "value": "d",
+            "label": "先設定 tsconfig 讓 JS 和 TS 共存（allowJs: true），從入口檔開始一個一個改，每改完跑測試，最後再漸進開嚴格選項"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "漸進式遷移的核心是「分階段」：第 1 階段寬鬆環境準備（allowJs + 關嚴格模式），第 2 階段按順序改檔案，第 3 階段才漸進開嚴格。這樣可以避免一次改太多檔導致改不完，也能邊改邊測試確保功能不破。"
       }
     },
@@ -2138,22 +2138,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Pick<User, \"id\" | \"name\" | \"email\" | \"createdAt\">"
+            "label": "Record<User, string>"
           },
           {
             "value": "b",
-            "label": "Omit<User, \"password\">"
-          },
-          {
-            "value": "c",
             "label": "Partial<User>"
           },
           {
+            "value": "c",
+            "label": "Pick<User, \"id\" | \"name\" | \"email\" | \"createdAt\">"
+          },
+          {
             "value": "d",
-            "label": "Record<User, string>"
+            "label": "Omit<User, \"password\">"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "Omit 是「黑名單」做法，直接去掉 password 就得到公開版本，最簡潔。Pick 雖然也行但要列舉所有保留欄位，不夠簡潔；Partial 是變成可選欄位，不符合需求；Record 是用來建立 key-value 物件，不是用來改造既有型別。"
       }
     },
@@ -2210,22 +2210,22 @@
         "options": [
           {
             "value": "a",
-            "label": "const config = { apiUrl: \"https://api.example.com\", timeout: 5000 } as { apiUrl: string; timeout: number };"
-          },
-          {
-            "value": "b",
             "label": "const config: { apiUrl: string; timeout: number } = { apiUrl: \"https://api.example.com\", timeout: 5000 };"
           },
           {
+            "value": "b",
+            "label": "const config = { apiUrl: \"https://api.example.com\", timeout: 5000 }; // 不需要任何型別標註"
+          },
+          {
             "value": "c",
-            "label": "const config = { apiUrl: \"https://api.example.com\", timeout: 5000 } satisfies { apiUrl: string; timeout: number };"
+            "label": "const config = { apiUrl: \"https://api.example.com\", timeout: 5000 } as { apiUrl: string; timeout: number };"
           },
           {
             "value": "d",
-            "label": "const config = { apiUrl: \"https://api.example.com\", timeout: 5000 }; // 不需要任何型別標註"
+            "label": "const config = { apiUrl: \"https://api.example.com\", timeout: 5000 } satisfies { apiUrl: string; timeout: number };"
           }
         ],
-        "answer": "c",
+        "answer": "d",
         "explanation": "satisfies 會檢查物件是否符合型別規範，但保留具體的字面值資訊；as 和 : Type 都會把具體值擦成籠統的型別，失去精確資訊；不標註則完全沒有型別檢查。"
       }
     }

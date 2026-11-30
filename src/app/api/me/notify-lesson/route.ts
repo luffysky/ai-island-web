@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
   const chapterId = Number(body.chapter_id);
   const lessonId = String(body.lesson_id ?? "");
   const xp = Number(body.xp ?? 10);
-  if (!chapterId || !lessonId) return NextResponse.json({ error: "bad_input" }, { status: 400 });
+  if (!Number.isInteger(chapterId) || chapterId < 0 || !lessonId) return NextResponse.json({ error: "bad_input" }, { status: 400 });
   // fire-and-forget
   notifyLessonComplete({ userId: user.id, chapterId, lessonId, xp }).catch(() => {});
   return NextResponse.json({ ok: true });

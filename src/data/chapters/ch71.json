@@ -38,7 +38,7 @@
             "value": "a"
           },
           {
-            "label": "程式是「組合」出來的、組合會產生意外",
+            "label": "AI 故意整你、讓你 debug 練習",
             "value": "b"
           },
           {
@@ -46,11 +46,11 @@
             "value": "c"
           },
           {
-            "label": "AI 故意整你、讓你 debug 練習",
+            "label": "程式是「組合」出來的、組合會產生意外",
             "value": "d"
           }
         ],
-        "answer": "d",
+        "answer": "b",
         "explanation": "前三個是真實原因（context 不完整 / integration complexity / environment drift）。AI 不會故意——它只是在「部分資訊」下盡力寫程式。"
       },
       "demos": [
@@ -178,23 +178,23 @@
         "question": "「整頁空白、F12 Network 看到一個 API 是紅色 500」——這個 bug 最可能在哪一層？",
         "options": [
           {
-            "label": "畫面層（前端排版問題）",
+            "label": "瀏覽器版本太舊",
             "value": "a"
           },
           {
-            "label": "狀態層（React state 沒更新）",
+            "label": "後端邏輯層 / 資料層",
             "value": "b"
           },
           {
-            "label": "後端邏輯層 / 資料層",
+            "label": "狀態層（React state 沒更新）",
             "value": "c"
           },
           {
-            "label": "瀏覽器版本太舊",
+            "label": "畫面層（前端排版問題）",
             "value": "d"
           }
         ],
-        "answer": "c",
+        "answer": "b",
         "explanation": "500 是伺服器內部錯誤、表示請求送到了但後端炸了。問題在後端那一側、前端的畫面 / 狀態層暫時可以不看。"
       },
       "demos": [

@@ -145,22 +145,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Godot"
-          },
-          {
-            "value": "b",
-            "label": "Unreal Engine"
-          },
-          {
-            "value": "c",
             "label": "Unity"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "Phaser"
+          },
+          {
+            "value": "c",
+            "label": "Godot"
+          },
+          {
+            "value": "d",
+            "label": "Unreal Engine"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "Godot 同時符合三個條件：開源免費、2D 超強、輕量易上手。雖然 Unity 也適合 2D Indie，但要付費；Unreal 是 3D 為主；Phaser 則是 Web 遊戲工具，不適合 Steam。"
       },
       "demos": [
@@ -423,7 +423,7 @@
         "options": [
           {
             "value": "a",
-            "label": "GameObject 是容器，Component 是掛在上面的行為邏輯"
+            "label": "GameObject 和 Component 是獨立的，沒有特別關係"
           },
           {
             "value": "b",
@@ -431,14 +431,14 @@
           },
           {
             "value": "c",
-            "label": "GameObject 和 Component 是獨立的，沒有特別關係"
+            "label": "GameObject 是容器，Component 是掛在上面的行為邏輯"
           },
           {
             "value": "d",
             "label": "GameObject 用來畫圖，Component 用來處理音樂"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程核心就是『GameObject = 容器、Component = 行為』。你寫的 PlayerController 就是一個 Component，掛到 GameObject 上就自動執行。其他選項都是反過來或完全錯誤的概念。"
       }
     },
@@ -871,22 +871,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為玩家需要感受到「動作→獎勵→進步→想再來」的循環，才會持續想玩下去"
-          },
-          {
-            "value": "b",
             "label": "因為遊戲一定要有複雜的技術系統和大量內容"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "因為沒有 Loop 就無法製作出高品質的視覺和音效"
+          },
+          {
+            "value": "c",
+            "label": "因為玩家需要感受到「動作→獎勵→進步→想再來」的循環，才會持續想玩下去"
           },
           {
             "value": "d",
             "label": "因為玩家只在乎遊戲的故事和角色設定"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "Core Game Loop 的本質就是讓玩家感受到「我在進步、我變強了、我想再玩一次」的正向循環。沒有這個循環，玩家就沒有被激勵的理由繼續玩。其他選項都偏離了課程重點（技術≠爽、內容是後期、故事不是 loop 的核心）。"
       }
     },
@@ -1026,18 +1026,18 @@
           },
           {
             "value": "b",
-            "label": "邊做遊戲邊有副業收入，累積 5-10 年後才考慮轉為純開發者"
+            "label": "選擇手遊開發，因為 IAP 變現能力最強，風險最低"
           },
           {
             "value": "c",
-            "label": "選擇手遊開發，因為 IAP 變現能力最強，風險最低"
+            "label": "邊做遊戲邊有副業收入，累積 5-10 年後才考慮轉為純開發者"
           },
           {
             "value": "d",
             "label": "直接投入 Console 開發，因為審查通過的遊戲銷量最穩定"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "課程明確指出「模型 2：遊戲 + 副業」是 Indie 開發者的現實做法——先靠接案或教課過活，遊戲作為熱情項目，5-10 年累積後才能轉為純開發者。其他選項違反課程核心心法（完成 > 完美）或忽視 Indie 的高風險現實。"
       },
       "demos": [

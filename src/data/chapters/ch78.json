@@ -388,7 +388,7 @@
         "options": [
           {
             "value": "a",
-            "label": "預測很準、因為前向傳播的算法設計得很好"
+            "label": "預測準不準要看資料難度、與權重初始化無關"
           },
           {
             "value": "b",
@@ -396,7 +396,7 @@
           },
           {
             "value": "c",
-            "label": "預測準不準要看資料難度、與權重初始化無關"
+            "label": "預測很準、因為前向傳播的算法設計得很好"
           },
           {
             "value": "d",
@@ -454,22 +454,22 @@
         "options": [
           {
             "value": "a",
-            "label": "房價用 Cross-Entropy、貓狗分類用 MSE"
+            "label": "兩個任務都用 Cross-Entropy 最安全"
           },
           {
             "value": "b",
-            "label": "房價用 MSE、貓狗分類用 Cross-Entropy"
+            "label": "房價用 Cross-Entropy、貓狗分類用 MSE"
           },
           {
             "value": "c",
-            "label": "兩個任務都用 MSE 最安全"
+            "label": "房價用 MSE、貓狗分類用 Cross-Entropy"
           },
           {
             "value": "d",
-            "label": "兩個任務都用 Cross-Entropy 最安全"
+            "label": "兩個任務都用 MSE 最安全"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "迴歸任務（房價）用 MSE 來量預測與實際的距離；分類任務（貓狗）用 Cross-Entropy 來量機率押得準不準。選錯損失函數模型會學得很差，而且不會報錯。"
       },
       "demos": [
@@ -520,22 +520,22 @@
         "options": [
           {
             "value": "a",
-            "label": "反向傳播先算出每個權重對誤差的責任，梯度下降再依照責任往讓 loss 變小的方向調整權重"
-          },
-          {
-            "value": "b",
             "label": "梯度下降先調整權重，反向傳播再倒推每個權重該負多少責任"
           },
           {
+            "value": "b",
+            "label": "反向傳播先算出每個權重對誤差的責任，梯度下降再依照責任往讓 loss 變小的方向調整權重"
+          },
+          {
             "value": "c",
-            "label": "反向傳播和梯度下降同時進行，一起決定怎麼改權重"
+            "label": "梯度下降先算出誤差，反向傳播再根據誤差調整所有權重"
           },
           {
             "value": "d",
-            "label": "梯度下降先算出誤差，反向傳播再根據誤差調整所有權重"
+            "label": "反向傳播和梯度下降同時進行，一起決定怎麼改權重"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "反向傳播是倒著計算責任（用微積分的連鎖律），梯度下降則是根據這些責任（梯度）往下坡方向微調權重。順序很重要：先知道責任→再走下坡路。其他選項都顛倒或混淆了兩者的功能。"
       },
       "demos": [
@@ -606,22 +606,22 @@
         "options": [
           {
             "value": "a",
-            "label": "把學習率調小"
+            "label": "把模型層數加倍"
           },
           {
             "value": "b",
-            "label": "馬上換成 SGD 優化器"
-          },
-          {
-            "value": "c",
             "label": "增加更多訓練資料"
           },
           {
+            "value": "c",
+            "label": "把學習率調小"
+          },
+          {
             "value": "d",
-            "label": "把模型層數加倍"
+            "label": "馬上換成 SGD 優化器"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程明確指出『loss 變 NaN 或爆來爆去 → 先把學習率調小』，這是最划算的第一招。學習率太大會跨過頭導致不穩定，縮小它就能解決。換優化器、加資料或改模型架構都是更後續的步驟。"
       },
       "demos": [
@@ -714,7 +714,7 @@
         "options": [
           {
             "value": "a",
-            "label": "8.0"
+            "label": "無法計算，因為沒有設定學習率"
           },
           {
             "value": "b",
@@ -722,14 +722,14 @@
           },
           {
             "value": "c",
-            "label": "15.0"
+            "label": "8.0"
           },
           {
             "value": "d",
-            "label": "無法計算，因為沒有設定學習率"
+            "label": "15.0"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "y = x² + 2x，對 x 微分得 dy/dx = 2x + 2。當 x = 3.0 時，梯度 = 2(3) + 2 = 8.0。.backward() 會自動計算並存在 x.grad 中，不需要手算微積分或設定學習率。"
       },
       "demos": [
@@ -780,11 +780,11 @@
         "options": [
           {
             "value": "a",
-            "label": "因為梯度預設會累加，不清掉會把上一輪的梯度也算進來，導致訓練效果變差"
+            "label": "為了釋放記憶體，避免 GPU 跑太慢"
           },
           {
             "value": "b",
-            "label": "為了釋放記憶體，避免 GPU 跑太慢"
+            "label": "確保 loss 函數能正確計算"
           },
           {
             "value": "c",
@@ -792,10 +792,10 @@
           },
           {
             "value": "d",
-            "label": "確保 loss 函數能正確計算"
+            "label": "因為梯度預設會累加，不清掉會把上一輪的梯度也算進來，導致訓練效果變差"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "PyTorch 的梯度會自動累加，如果不呼叫 zero_grad() 清空，上一輪的梯度會混進這一輪的計算，造成更新方向錯誤。這是新手最容易踩的坑。"
       },
       "demos": [
@@ -982,15 +982,15 @@
           },
           {
             "value": "b",
-            "label": "模型不夠複雜，應該加更多層和參數"
+            "label": "學習率設定錯誤，應該降低學習率繼續訓練"
           },
           {
             "value": "c",
-            "label": "資料不夠，必須馬上進行資料增強"
+            "label": "模型不夠複雜，應該加更多層和參數"
           },
           {
             "value": "d",
-            "label": "學習率設定錯誤，應該降低學習率繼續訓練"
+            "label": "資料不夠，必須馬上進行資料增強"
           }
         ],
         "answer": "a",
@@ -1554,7 +1554,7 @@
           },
           {
             "value": "b",
-            "label": "生成式 AI 使用 Transformer 架構，傳統 AI 不使用"
+            "label": "生成式 AI 只能生圖片，傳統 AI 只能生文字"
           },
           {
             "value": "c",
@@ -1562,7 +1562,7 @@
           },
           {
             "value": "d",
-            "label": "生成式 AI 只能生圖片，傳統 AI 只能生文字"
+            "label": "生成式 AI 使用 Transformer 架構，傳統 AI 不使用"
           }
         ],
         "answer": "a",
@@ -1682,22 +1682,22 @@
         "options": [
           {
             "value": "a",
-            "label": "過擬合。應該進行 Early Stopping、加 Dropout 或增加訓練資料"
-          },
-          {
-            "value": "b",
             "label": "欠擬合。應該加大模型、增加層數或提高學習率"
           },
           {
+            "value": "b",
+            "label": "過擬合。應該進行 Early Stopping、加 Dropout 或增加訓練資料"
+          },
+          {
             "value": "c",
-            "label": "學習率太大。應該調小學習率並檢查資料正規化"
+            "label": "驗證集有問題。應該重新切分訓練集和驗證集"
           },
           {
             "value": "d",
-            "label": "驗證集有問題。應該重新切分訓練集和驗證集"
+            "label": "學習率太大。應該調小學習率並檢查資料正規化"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "訓練 loss 下降但驗證 loss 上升且分岔，是過擬合的典型表現——模型在訓練資料上表現好，但在未見過的驗證資料上泛化能力差。對症下藥是 Early Stopping（及時停止）、加 Dropout（隨機丟棄神經元）或增加訓練資料。"
       },
       "demos": [

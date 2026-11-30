@@ -37,11 +37,11 @@
         "question": "Mobile 觸控按鈕、最小可點擊面積建議多少？",
         "options": [
           {
-            "label": "24x24 px",
+            "label": "32x32 px",
             "value": "a"
           },
           {
-            "label": "32x32 px",
+            "label": "60x60 px",
             "value": "b"
           },
           {
@@ -49,7 +49,7 @@
             "value": "c"
           },
           {
-            "label": "60x60 px",
+            "label": "24x24 px",
             "value": "d"
           }
         ],
@@ -218,22 +218,22 @@
         "options": [
           {
             "value": "a",
-            "label": "產品標題 → 開始免費試用按鈕 → 副標說明"
-          },
-          {
-            "value": "b",
-            "label": "產品標題 → 副標說明 → 開始免費試用按鈕"
-          },
-          {
-            "value": "c",
             "label": "無須信用卡提示 → 產品標題 → 開始免費試用按鈕"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "開始免費試用按鈕 → 產品標題 → 副標說明"
+          },
+          {
+            "value": "c",
+            "label": "產品標題 → 副標說明 → 開始免費試用按鈕"
+          },
+          {
+            "value": "d",
+            "label": "產品標題 → 開始免費試用按鈕 → 副標說明"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "根據視覺層次設計，頁面上半部分吸引注意力（標題最大、粗）→ 中間說明（副標中等大小、淡灰色）→ 行動按鈕（對比色、誘導點擊）。這個順序引導用戶理解價值、再採取行動。"
       }
     },
@@ -560,7 +560,7 @@
         "options": [
           {
             "value": "a",
-            "label": "確認購買=Primary、繼續購物=Secondary、刪除此項目=Destructive"
+            "label": "三個都用 Primary，讓使用者自行判斷"
           },
           {
             "value": "b",
@@ -568,14 +568,14 @@
           },
           {
             "value": "c",
-            "label": "確認購買=Secondary、繼續購物=Primary、刪除此項目=Destructive"
+            "label": "確認購買=Primary、繼續購物=Secondary、刪除此項目=Destructive"
           },
           {
             "value": "d",
-            "label": "三個都用 Primary，讓使用者自行判斷"
+            "label": "確認購買=Secondary、繼續購物=Primary、刪除此項目=Destructive"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "同一畫面只能有 1 個 Primary（主動作），因此「確認購買」是主按鈕；「繼續購物」是次要動作用 Secondary；「刪除」是危險動作必須用紅色的 Destructive。"
       }
     },
@@ -1104,15 +1104,15 @@
           },
           {
             "value": "b",
-            "label": "Modal 回饋模式"
-          },
-          {
-            "value": "c",
             "label": "Banner 持續警告"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "Inline feedback 欄位驗證"
+          },
+          {
+            "value": "d",
+            "label": "Modal 回饋模式"
           }
         ],
         "answer": "a",
@@ -1388,22 +1388,22 @@
         "options": [
           {
             "value": "a",
-            "label": "State transition、Micro-animation、Choreographed"
-          },
-          {
-            "value": "b",
             "label": "Micro-animation、State transition、Choreographed"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "State transition、Choreographed、Micro-animation"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "Choreographed、Micro-animation、State transition"
+          },
+          {
+            "value": "d",
+            "label": "State transition、Micro-animation、Choreographed"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "按鈕改色是最簡單的狀態切換（State transition）；卡片浮起涉及 transform 和 shadow 的搭配回饋（Micro-animation）；多個商品逐一出現是多元素有編排順序的複雜互動（Choreographed）。越基本越簡單、越特別越複雜。"
       }
     },
@@ -1472,7 +1472,7 @@
         "options": [
           {
             "value": "a",
-            "label": "改 Primitive Tokens 的 --blue-500 值"
+            "label": "改 Component Tokens 的 --button-bg 值"
           },
           {
             "value": "b",
@@ -1480,7 +1480,7 @@
           },
           {
             "value": "c",
-            "label": "改 Component Tokens 的 --button-bg 值"
+            "label": "改 Primitive Tokens 的 --blue-500 值"
           },
           {
             "value": "d",

@@ -98,7 +98,7 @@
         "options": [
           {
             "value": "a",
-            "label": "WHERE 子句"
+            "label": "GROUP BY 子句"
           },
           {
             "value": "b",
@@ -106,7 +106,7 @@
           },
           {
             "value": "c",
-            "label": "GROUP BY 子句"
+            "label": "WHERE 子句"
           },
           {
             "value": "d",
@@ -233,11 +233,11 @@
         "options": [
           {
             "value": "a",
-            "label": "擁有者有完全權限（讀寫執行），群組和其他人只有讀和執行權限"
+            "label": "擁有者有讀寫權限，群組和其他人有執行權限"
           },
           {
             "value": "b",
-            "label": "擁有者有讀寫權限，群組和其他人有執行權限"
+            "label": "擁有者有完全權限（讀寫執行），群組和其他人只有讀和執行權限"
           },
           {
             "value": "c",
@@ -248,7 +248,7 @@
             "label": "只有擁有者可以執行這個檔案，其他人無法存取"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "755 = 7(擁有者) 5(群組) 5(其他)，其中 7=4+2+1(讀寫執行)，5=4+1(讀執行)。所以擁有者有 rwx，群組和其他人有 rx。"
       }
     },
@@ -499,11 +499,11 @@
         "options": [
           {
             "value": "a",
-            "label": "用 PUT，因為 PUT 是冪等的，多次呼叫結果一樣"
+            "label": "用 PATCH，因為 PATCH 用來部分更新資料"
           },
           {
             "value": "b",
-            "label": "用 PATCH，因為 PATCH 用來部分更新資料"
+            "label": "用 PUT，因為 PUT 是冪等的，多次呼叫結果一樣"
           },
           {
             "value": "c",
@@ -514,7 +514,7 @@
             "label": "用 DELETE 後再 POST，因為要完全取代舊資料"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "PATCH 就是用來做部分更新的，只改動你指定的欄位；PUT 是整筆取代（所有欄位都要送），兩者是不同用途。"
       },
       "demos": [

@@ -21,6 +21,8 @@
 - [ ] 🔴 **搜尋金鑰加量**：Brave/Tavily key 貼 `/settings/ai-keys`。
 - [ ] 🔴 **機會島**：定期審 `/admin/opportunities/sources` 待審佇列、加信任 RSS；unverified 機會人工覆核。
 - [ ] 🔴 **安全帳號**：Owner MFA、Cloudflare WAF、~~開 Dependabot~~ ✅ 1130 已加 `.github/dependabot.yml`（到 GitHub repo Settings → Code security 確認 Dependabot alerts/updates 是開的）、定期備份、刪除多餘 client OAuth。
+- [ ] 🔴 **同步測驗打散到 DB**：`node scripts/import_chapters_to_db.mjs`（1130 JSON 已改、自動執行被權限擋）。
+- [ ] 🔴 測試帳號 `claude-qa@ai-island.test`（admin、無密碼）不用時可降回 member 或刪除。
 - [ ] 🔴 **Google Search Console**：1130 sitemap 已補辭典 2,583 頁 + 機會島，部署後重新提交 `sitemap.xml`。
 - [ ] 🔴 **生圖素材**（卡住首頁 5 層視差、模式卡、§4.1.4 圖文解說）：五層 stage-layer 同尺寸對齊版、三隻角色去背、夜景 CTA／五模式小圖、課程操作圖 110+ 張（現 61 張）。見 `index-img.md`。
 - [ ] 🔴 **Lottie URL**：寵物 4 隻 + 訊息軍師 12 情境（`/admin/lottie-settings`，沒貼也會 fallback 動）。
@@ -135,6 +137,18 @@
 - [ ] B8 AI 草稿語意抽查（手動 QA）。
 
 ---
+
+### B9. 1130 全站課程審查待修（詳見 `docs/content/content_audit_1130.md`）
+- [ ] B9.1 補回被吃掉的 `<…>`：5.1、5.7、6.5、6.7、6.10、6.14、8.2、8.3、8.9、8.10、8.15 + 全站掃描
+- [ ] B9.2 爬蟲章移除繞過驗證碼 / 反爬 / 違反 ToS 內容（28.x、29.x、30.18）
+- [ ] B9.3 法律錯誤：57.1、57.5、67.1、67.3（OWASP 2017）、67.5、46.25
+- [ ] B9.4 危險/跑不動的 AI 程式碼：46.16、49.3（eval）、49.25、AI SDK v4 寫法、63.3
+- [ ] B9.5 模型 / 價格表改「連官方頁」：0.5、46.6、46.7、48.12、63.1、49.12
+- [ ] B9.6 錯誤測驗：4.6、7.5、7.22、17.5、62.3、75.5、76.22、4.2/4.10
+- [ ] B9.7 版本落後：ch10 Next 16、ch76 Angular 21、ch12 OWASP 2025、ch5 TS/Node
+- [ ] B9.8 停用服務 + Zeabur 說法；殘留收入保證（清單見審查檔）
+- [ ] B9.9 合併約 45 組重複課；加厚 ch59/13/11/12/23–25/33/72–74/79；ch68 練習罐頭；ch7 移到 ch4 前
+- [x] ~~B9.0 測驗答案偏 a/b → 打散 672 題 + UI 標 A–D~~ ✅ 1130（DB 待同步）
 
 ## C. 長線（先擱置）
 - [ ] AI 模型中台升級、Chapter 推薦演算法 + 全站語意搜尋 UI、Marketing OAuth / A/B ad copy、其他島嶼（Learning/Business/Research/Language）、AI 老師 marketplace、紫微斗數、N8N 12 workflow（需 self-host）。

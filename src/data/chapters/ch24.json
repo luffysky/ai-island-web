@@ -325,11 +325,11 @@
         "options": [
           {
             "value": "a",
-            "label": "JSON 格式檔案更小、可以省空間"
+            "label": "JSON 格式易於 query 和 aggregate，方便後續搜尋和分析"
           },
           {
             "value": "b",
-            "label": "JSON 格式易於 query 和 aggregate，方便後續搜尋和分析"
+            "label": "用 JSON 才能用 pino 套件寫 log"
           },
           {
             "value": "c",
@@ -337,10 +337,10 @@
           },
           {
             "value": "d",
-            "label": "用 JSON 才能用 pino 套件寫 log"
+            "label": "JSON 格式檔案更小、可以省空間"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "課程開頭明確對比字串 log『難 query、難 aggregate』，而 JSON log『易 filter、aggregate』。這是結構化 log 的核心目的——讓 log 變得可查詢、可分析，而不是只有人眼看懂的文字。"
       },
       "demos": [
@@ -475,22 +475,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Lighthouse 數據更準確，因為環境控制完善；應該相信 Lighthouse 的 1.8 秒"
-          },
-          {
-            "value": "b",
-            "label": "Speed Insights 反映真實使用者體驗，p75 的 4.2 秒才是你應該優化的目標"
-          },
-          {
-            "value": "c",
             "label": "兩個數據都有問題，應該用 Sentry 的 session replay 重新檢測"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "Lighthouse 和 Speed Insights 測的是不同指標，不能比較"
+          },
+          {
+            "value": "c",
+            "label": "Speed Insights 反映真實使用者體驗，p75 的 4.2 秒才是你應該優化的目標"
+          },
+          {
+            "value": "d",
+            "label": "Lighthouse 數據更準確，因為環境控制完善；應該相信 Lighthouse 的 1.8 秒"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "Lab（Lighthouse）是模擬環境測試，環境固定但不代表真實；Field（RUM）才是真實使用者數據，會包含各種網速、裝置差異。優化應該對標 RUM 的真實數據（特別是 p75 百分位），而不是實驗室的理想數值。"
       }
     },
@@ -607,22 +607,22 @@
         "options": [
           {
             "value": "a",
-            "label": "約 43 分鐘停機時間；優先暫停新功能開發，focus 在穩定性上"
-          },
-          {
-            "value": "b",
             "label": "約 43 分鐘停機時間；繼續開發新功能，等到真的掛才處理"
           },
           {
+            "value": "b",
+            "label": "約 430 分鐘停機時間；只要沒超過就不用擔心"
+          },
+          {
             "value": "c",
-            "label": "約 4.3 分鐘停機時間；立刻裁減監控告警，減少誤報"
+            "label": "約 43 分鐘停機時間；優先暫停新功能開發，focus 在穩定性上"
           },
           {
             "value": "d",
-            "label": "約 430 分鐘停機時間；只要沒超過就不用擔心"
+            "label": "約 4.3 分鐘停機時間；立刻裁減監控告警，減少誤報"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "99.9% SLO = 0.1% error budget = 一個月約 43 分鐘。當 error budget 用完時，應該暫停新功能開發並 focus 在穩定性，這就是 error budget 的概念——量化風險，指導優先順序。"
       }
     },
@@ -706,22 +706,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Logs（日誌）— 看每一行的事件記錄"
-          },
-          {
-            "value": "b",
             "label": "Metrics（指標）— 監控系統整體的數字表現"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "Traces（追蹤）— 追蹤單一 request 跨服務的完整路徑"
+          },
+          {
+            "value": "c",
+            "label": "Logs（日誌）— 看每一行的事件記錄"
           },
           {
             "value": "d",
             "label": "同時用三柱，但 Metrics 最重要"
           }
         ],
-        "answer": "c",
+        "answer": "b",
         "explanation": "Traces 就是設計來看「一個 request 跑了什麼」、找出瓶頸在哪裡服務。Logs 是找錯誤內容、Metrics 是看整體數字，都看不出單筆請求的各環節耗時。"
       },
       "demos": [
@@ -1111,22 +1111,22 @@
         "options": [
           {
             "value": "a",
-            "label": "平均 response time（平均延遲）"
-          },
-          {
-            "value": "b",
             "label": "P95 / P99 延遲，搭配流量和錯誤率"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "CPU 和 Memory 使用率"
+          },
+          {
+            "value": "c",
+            "label": "平均 response time（平均延遲）"
           },
           {
             "value": "d",
             "label": "今天新增用戶數"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "黃金信號包含 Latency、Traffic、Errors、Saturation，診斷慢的問題要同時看延遲（用 P95/P99 而非平均）、流量是否暴增、有沒有錯誤堆積、以及資源飽和度，才能判斷是網路、應用層、還是基礎設施的問題。單看 CPU 只是一個面向，業務指標無關系統效能。"
       }
     },

@@ -93,22 +93,22 @@
         "options": [
           {
             "value": "a",
-            "label": "PM 負責『怎麼做』，PdM 負責『做什麼和為什麼』"
-          },
-          {
-            "value": "b",
             "label": "PM 的薪資比 PdM 高"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "PM 需要會寫 code，PdM 不用"
+          },
+          {
+            "value": "c",
+            "label": "PM 負責『怎麼做』，PdM 負責『做什麼和為什麼』"
           },
           {
             "value": "d",
             "label": "PM 跟使用者開會，PdM 跟工程師開會"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程核心是區分職能：PM 專注 How（時程、資源、執行）、PdM 專注 What & Why（使用者價值、商業價值、決策）。這是兩個完全不同的角色定位，其他選項都偏離了重點。"
       }
     },
@@ -173,7 +173,7 @@
         "options": [
           {
             "value": "a",
-            "label": "寫 PRD 和分析數據"
+            "label": "進行客戶訪談和 1-on-1 會議"
           },
           {
             "value": "b",
@@ -181,14 +181,14 @@
           },
           {
             "value": "c",
-            "label": "進行客戶訪談和 1-on-1 會議"
+            "label": "寫 PRD 和分析數據"
           },
           {
             "value": "d",
             "label": "回覆 Slack 訊息和寫 email"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程明確提到 10:00-11:30 的深度工作時段是「寫 PRD / 分析 data，不開會時段」。這段時間 PdM 需要專注做需要高度集中力的工作，而非開會或溝通。"
       }
     },
@@ -261,7 +261,7 @@
         "options": [
           {
             "value": "a",
-            "label": "真正的競品包括任何能完成同一個 job 的方案，不只是直接競爭對手"
+            "label": "那些什麼都不做的使用者根本不是目標客群，應該放棄他們"
           },
           {
             "value": "b",
@@ -269,14 +269,14 @@
           },
           {
             "value": "c",
-            "label": "那些什麼都不做的使用者根本不是目標客群，應該放棄他們"
+            "label": "真正的競品包括任何能完成同一個 job 的方案，不只是直接競爭對手"
           },
           {
             "value": "d",
             "label": "公司的行銷應該強調自己跟紙本筆記的差異"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "JTBD 認為真正的競品是「任何能完成同個 job 的方案」，包括完全不同的產品類型和「什麼都不做」。這是 Replacement Question 的核心——了解使用者之前用什麼來完成這個工作，才能找到真正的競爭對手和市場機會。"
       }
     },
@@ -401,7 +401,7 @@
         "options": [
           {
             "value": "a",
-            "label": "PRD 是 PdM 寫的，Spec 是工程師寫的，User Story 是設計師寫的"
+            "label": "PRD 最長、Spec 次之、User Story 最短"
           },
           {
             "value": "b",
@@ -409,7 +409,7 @@
           },
           {
             "value": "c",
-            "label": "PRD 最長、Spec 次之、User Story 最短"
+            "label": "PRD 是 PdM 寫的，Spec 是工程師寫的，User Story 是設計師寫的"
           },
           {
             "value": "d",
@@ -484,18 +484,18 @@
           },
           {
             "value": "b",
-            "label": "RICE 看起來客觀其實主觀，數字本身不是最終答案，需要人工 review"
+            "label": "RICE 的 Confidence 計算方式有誤，應該用百分比而不是小數"
           },
           {
             "value": "c",
-            "label": "RICE 只考慮短期影響，無法預測長期商業價值"
+            "label": "RICE 看起來客觀其實主觀，數字本身不是最終答案，需要人工 review"
           },
           {
             "value": "d",
-            "label": "RICE 的 Confidence 計算方式有誤，應該用百分比而不是小數"
+            "label": "RICE 只考慮短期影響，無法預測長期商業價值"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "課程明確說 RICE 是 starting point 不是 final answer—Impact、Reach、Confidence 都是 PdM 的主觀猜測，所以分數高的功能在 top 5-10 後要人工 review，不能盲目依賴數字。"
       },
       "demos": [
@@ -582,22 +582,22 @@
         "options": [
           {
             "value": "a",
-            "label": "已經達到 PMF，可以開始大規模行銷和融資"
-          },
-          {
-            "value": "b",
             "label": "接近 PMF，需要繼續迭代和改進產品"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "還沒達到 PMF，應該重新定位市場策略"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "PMF 測試結果不重要，直接衝使用者數量才是王道"
+          },
+          {
+            "value": "d",
+            "label": "已經達到 PMF，可以開始大規模行銷和融資"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "根據課程內容，Sean Ellis Test 的門檻是 40% 以上選「非常失望」才算有 PMF；20–40% 代表「接近，再迭代」；< 20% 才是「還沒」。35% 剛好落在 20–40% 區間，所以答案是接近 PMF，需要繼續迭代。"
       },
       "demos": [
@@ -1070,11 +1070,11 @@
         "options": [
           {
             "value": "a",
-            "label": "教導使用者產品的所有功能和特色"
+            "label": "設計最華麗的歡迎頁面來留下好印象"
           },
           {
             "value": "b",
-            "label": "讓新用戶盡快達到 Aha Moment（感受到產品價值的瞬間）"
+            "label": "教導使用者產品的所有功能和特色"
           },
           {
             "value": "c",
@@ -1082,10 +1082,10 @@
           },
           {
             "value": "d",
-            "label": "設計最華麗的歡迎頁面來留下好印象"
+            "label": "讓新用戶盡快達到 Aha Moment（感受到產品價值的瞬間）"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "課程明確指出 Onboarding 不是教所有 feature，而是讓 user 越快達到 Aha Moment（第一次感受到價值），activation rate 才會越高。其他選項都是常見的誤解——多訊息、多表單、多裝飾反而會增加摩擦、降低留存。"
       },
       "demos": [
@@ -1446,22 +1446,22 @@
         "options": [
           {
             "value": "a",
-            "label": "寫 PRD 前先跟 Tech Lead 1-on-1 聽他們的想法"
+            "label": "尊重工程師的估時，不硬是縮短開發期程"
           },
           {
             "value": "b",
-            "label": "告訴工程師「為什麼要這麼複雜」來質疑他們的技術選擇"
-          },
-          {
-            "value": "c",
             "label": "在實作中有疑問時立刻提供答覆和協助"
           },
           {
+            "value": "c",
+            "label": "告訴工程師「為什麼要這麼複雜」來質疑他們的技術選擇"
+          },
+          {
             "value": "d",
-            "label": "尊重工程師的估時，不硬是縮短開發期程"
+            "label": "寫 PRD 前先跟 Tech Lead 1-on-1 聽他們的想法"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "課程明確列出工程師討厭的做法，「為什麼要這麼複雜」就是質疑技術決策、不尊重他們專業的表現。PdM 應該信任他們的判斷、給 WHAT + WHY 而不是 dictate HOW。"
       },
       "demos": [
@@ -1547,18 +1547,18 @@
           },
           {
             "value": "b",
-            "label": "Growth Loop 靠產品本身的使用產生新使用者，形成自我強化的循環；Funnel 是線性流程，需要持續從頂層灌入新客"
-          },
-          {
-            "value": "c",
             "label": "Growth Loop 只適合網路平台，Funnel 適合所有業務模式"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "Growth Loop 的轉換率一定比 Funnel 高"
+          },
+          {
+            "value": "d",
+            "label": "Growth Loop 靠產品本身的使用產生新使用者，形成自我強化的循環；Funnel 是線性流程，需要持續從頂層灌入新客"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "Growth Loop 的核心是「使用本身產生新使用者」形成循環，不依賴外部行銷灌頂；Funnel 則是線性漏斗，每階段都有流失，必須持續補充新客。這是兩個思維框架的根本區別。"
       },
       "demos": [
@@ -1995,22 +1995,22 @@
         "options": [
           {
             "value": "a",
-            "label": "他強調 activities（做了什麼）而非 outcomes（結果是什麼），沒有證明產品指標的實際改善"
-          },
-          {
-            "value": "b",
-            "label": "他的 feature 數量不夠多，應該至少 ship 12 個才能升 L3"
-          },
-          {
-            "value": "c",
             "label": "他做的訪談數量太多，表示沒有效率委派工作給 junior"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "他只關注執行品質，缺少對 senior 才需要的跨團隊技術細節掌握"
+          },
+          {
+            "value": "c",
+            "label": "他強調 activities（做了什麼）而非 outcomes（結果是什麼），沒有證明產品指標的實際改善"
+          },
+          {
+            "value": "d",
+            "label": "他的 feature 數量不夠多，應該至少 ship 12 個才能升 L3"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程明確指出升遷的首要關鍵是「Outcomes > Activities」—不是講你做了多少事，而是你的工作帶來什麼商業或產品結果（如 ARR 增長、Retention 提升）。小王的描述都是 activity 層面，沒有說明他的 8 個 feature 對 metrics 的實際影響，這正是升遷卡關的主因。"
       },
       "demos": [
@@ -2112,7 +2112,7 @@
         "options": [
           {
             "value": "a",
-            "label": "PdM 工作機會大幅增加，所有公司都需要更多 PdM"
+            "label": "所有 PdM 都必須學會使用 AI，這樣就能保證飯碗"
           },
           {
             "value": "b",
@@ -2120,7 +2120,7 @@
           },
           {
             "value": "c",
-            "label": "所有 PdM 都必須學會使用 AI，這樣就能保證飯碗"
+            "label": "PdM 工作機會大幅增加，所有公司都需要更多 PdM"
           },
           {
             "value": "d",

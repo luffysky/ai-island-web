@@ -365,7 +365,7 @@
         "options": [
           {
             "value": "a",
-            "label": "折線圖，因為可以顯示所有變數的趨勢"
+            "label": "散點圖，因為最清楚看兩個變數的關聯"
           },
           {
             "value": "b",
@@ -373,11 +373,11 @@
           },
           {
             "value": "c",
-            "label": "熱力圖，因為可以看到每個變數的分布"
+            "label": "折線圖，因為可以顯示所有變數的趨勢"
           },
           {
             "value": "d",
-            "label": "散點圖，因為最清楚看兩個變數的關聯"
+            "label": "熱力圖，因為可以看到每個變數的分布"
           }
         ],
         "answer": "b",
@@ -465,7 +465,7 @@
         "options": [
           {
             "value": "a",
-            "label": "馬上用 groupby 計算各類別的營收，看哪個類別賺最多"
+            "label": "先把所有 NaN 都用 fillna(0) 填滿，確保沒有缺值"
           },
           {
             "value": "b",
@@ -473,11 +473,11 @@
           },
           {
             "value": "c",
-            "label": "立刻繪製 10 張圖表，視覺化所有資料分佈"
+            "label": "馬上用 groupby 計算各類別的營收，看哪個類別賺最多"
           },
           {
             "value": "d",
-            "label": "先把所有 NaN 都用 fillna(0) 填滿，確保沒有缺值"
+            "label": "立刻繪製 10 張圖表，視覺化所有資料分佈"
           }
         ],
         "answer": "b",
@@ -738,18 +738,18 @@
           },
           {
             "value": "b",
-            "label": "用 sns.boxplot() 箱形圖"
+            "label": "用 sns.barplot() 自動算平均值"
           },
           {
             "value": "c",
-            "label": "用 plt.bar() 長條圖，每個國家一根"
+            "label": "用 sns.boxplot() 箱形圖"
           },
           {
             "value": "d",
-            "label": "用 sns.barplot() 自動算平均值"
+            "label": "用 plt.bar() 長條圖，每個國家一根"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "Box plot 是看分布的標準工具，能同時展示中位數、四分位數、離群值；而 bar chart 只顯示單一統計量（平均或總和），看不出分布形狀和離群值。"
       }
     },
@@ -1174,7 +1174,7 @@
         "options": [
           {
             "value": "a",
-            "label": "用 %%time magic 在 cell 最上面，執行一次看結果"
+            "label": "用 @interact decorator 監控時間變化"
           },
           {
             "value": "b",
@@ -1186,10 +1186,10 @@
           },
           {
             "value": "d",
-            "label": "用 @interact decorator 監控時間變化"
+            "label": "用 %%time magic 在 cell 最上面，執行一次看結果"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "%%time 是 cell magic（整個 cell 作用），執行一次並顯示耗時；%timeit 是行 magic，會反覆跑多次取平均（用於精確計時小段程式）。題目要「整個 cell」所以是 %%time。"
       }
     },
@@ -1266,22 +1266,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Prophet 會自動處理季節性和假日效應，不需要事先檢查資料是否平穩"
+            "label": "資料必須是乘法季節性（multiplicative）才能用 Prophet，加法季節性不適合"
           },
           {
             "value": "b",
-            "label": "必須先用 ARIMA 模型預測一次，確認效果好才能用 Prophet"
+            "label": "Prophet 會自動處理季節性和假日效應，不需要事先檢查資料是否平穩"
           },
           {
             "value": "c",
-            "label": "一定要用 seasonal_decompose 分解出 Trend 和 Seasonal，才能餵給 Prophet 訓練"
+            "label": "必須先用 ARIMA 模型預測一次，確認效果好才能用 Prophet"
           },
           {
             "value": "d",
-            "label": "資料必須是乘法季節性（multiplicative）才能用 Prophet，加法季節性不適合"
+            "label": "一定要用 seasonal_decompose 分解出 Trend 和 Seasonal，才能餵給 Prophet 訓練"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "這課強調 Prophet 是 2026 主流選擇的原因，就是它自動處理季節、假日和平穩性問題，新手可以『1 行訓練』就出結果，不用像 ARIMA 一樣手動調參數或先檢查 stationarity。而 seasonal_decompose、ARIMA 都是傳統工具，Prophet 已經內部處理了。"
       }
     },
@@ -1583,22 +1583,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Rust 底層、多核自動並行、Lazy evaluation 可優化 query"
+            "label": "只能處理小資料、但執行速度穩定、最適合教學用"
           },
           {
             "value": "b",
-            "label": "免費開源、支援超過 100 種檔案格式、可連接雲端資料庫"
+            "label": "Rust 底層、多核自動並行、Lazy evaluation 可優化 query"
           },
           {
             "value": "c",
-            "label": "單核效能快 2 倍、API 語法完全相同、內建機器學習模組"
+            "label": "免費開源、支援超過 100 種檔案格式、可連接雲端資料庫"
           },
           {
             "value": "d",
-            "label": "只能處理小資料、但執行速度穩定、最適合教學用"
+            "label": "單核效能快 2 倍、API 語法完全相同、內建機器學習模組"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "課程明確列出「Polars 5 大優勢」的前三項就是 Rust 底層快 5-10 倍、多核 CPU 自動並行、Lazy evaluation 可做 query optimization。其他選項都超出課程內容或與事實相反。"
       }
     },
@@ -1989,22 +1989,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為特徵工程需要最複雜的數學公式，難度最高"
-          },
-          {
-            "value": "b",
-            "label": "因為好的特徵能帶來 80% 的模型提升，比用高級演算法更重要"
-          },
-          {
-            "value": "c",
             "label": "因為特徵工程是唯一能直接改善 model 準確度的方法"
           },
           {
-            "value": "d",
+            "value": "b",
+            "label": "因為特徵工程需要最複雜的數學公式，難度最高"
+          },
+          {
+            "value": "c",
             "label": "因為特徵工程可以完全消除原始資料的噪音"
+          },
+          {
+            "value": "d",
+            "label": "因為好的特徵能帶來 80% 的模型提升，比用高級演算法更重要"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "課程明確提出「經驗法則：好的特徵 > 複雜的 model」和「80% 提升來自特徵工程」，說明特徵工程的價值在於實際效果，而非複雜度。其他選項都是過度誇大或不正確的陳述。"
       }
     },
@@ -2472,11 +2472,11 @@
         "options": [
           {
             "value": "a",
-            "label": "立刻投履歷給 20 家公司，邊面試邊做 portfolio"
+            "label": "先做 3 個完整的 portfolio project（EDA + 預測 + Dashboard），放上 GitHub，再開始投履歷"
           },
           {
             "value": "b",
-            "label": "先做 3 個完整的 portfolio project（EDA + 預測 + Dashboard），放上 GitHub，再開始投履歷"
+            "label": "立刻投履歷給 20 家公司，邊面試邊做 portfolio"
           },
           {
             "value": "c",
@@ -2487,7 +2487,7 @@
             "label": "學完課程就代表能上工了，只需要寫好履歷就沒問題"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "課程強調『學完不等於能上工』，必須做 portfolio + 找對工作 + 持續輸出才能變現。3 個經典 project（EDA、預測、Dashboard）是找工作的必備基礎，放在 GitHub 和個人網站才有說服力，比單純投履歷或只有證書更重要。"
       },
       "demos": [

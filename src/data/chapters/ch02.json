@@ -45,23 +45,23 @@
         "question": "下面哪個是「id 選擇器」？",
         "options": [
           {
-            "label": ".header",
+            "label": "#header",
             "value": "a"
           },
           {
-            "label": "#header",
+            "label": "header",
             "value": "b"
           },
           {
-            "label": "header",
+            "label": "*header",
             "value": "c"
           },
           {
-            "label": "*header",
+            "label": ".header",
             "value": "d"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "# 是 id 選擇器、. 是 class 選擇器。"
       },
       "exercise": {
@@ -145,11 +145,11 @@
         "options": [
           {
             "value": "a",
-            "label": "div > p"
+            "label": "div p"
           },
           {
             "value": "b",
-            "label": "div p"
+            "label": "div > p"
           },
           {
             "value": "c",
@@ -160,7 +160,7 @@
             "label": "div ~ p"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "div p（空格）是後代選擇器，會選到 div 內所有層級的 p，包括孫子；div > p 只選直接子代的 p，孫子不算。這是新手最常踩的坑。"
       }
     },
@@ -213,22 +213,22 @@
         "options": [
           {
             "value": "a",
-            "label": "藍色，因為 h1 標籤是更具體的選擇器"
-          },
-          {
-            "value": "b",
-            "label": "紅色，因為 class 選擇器的權重更高"
-          },
-          {
-            "value": "c",
             "label": "取決於哪條規則在 CSS 檔案裡寫得比較後面"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "無法判斷，需要用 F12 DevTools 才能看出來"
+          },
+          {
+            "value": "c",
+            "label": "藍色，因為 h1 標籤是更具體的選擇器"
+          },
+          {
+            "value": "d",
+            "label": "紅色，因為 class 選擇器的權重更高"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "根據 Specificity（特異性）規則，`h1` 的權重是 0,0,0,1（只有標籤），而 `.title` 的權重是 0,0,1,0（class），因為 class = 10 分 > 標籤 = 1 分，所以 `.title { color: red; }` 會贏，標題顯示紅色。出現順序只在權重相同時才有用。"
       },
       "demos": [
@@ -268,7 +268,7 @@
             "value": "a"
           },
           {
-            "label": "box-sizing: border-box",
+            "label": "padding-box: full",
             "value": "b"
           },
           {
@@ -276,11 +276,11 @@
             "value": "c"
           },
           {
-            "label": "padding-box: full",
+            "label": "box-sizing: border-box",
             "value": "d"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "border-box 讓 width 包含 padding+border、所以你設 width=200 就是視覺 200px。"
       },
       "exercise": {
@@ -342,7 +342,7 @@
           },
           {
             "value": "b",
-            "label": "display: inline"
+            "label": "display: flex"
           },
           {
             "value": "c",
@@ -350,7 +350,7 @@
           },
           {
             "value": "d",
-            "label": "display: flex"
+            "label": "display: inline"
           }
         ],
         "answer": "c",
@@ -389,23 +389,23 @@
         "question": "Flex 容器、想「水平置中 + 垂直置中」？",
         "options": [
           {
-            "label": "justify-content: center; align-items: center",
+            "label": "margin: auto",
             "value": "a"
           },
           {
-            "label": "text-align: center; vertical-align: middle",
+            "label": "justify-content: center; align-items: center",
             "value": "b"
           },
           {
-            "label": "center: true",
+            "label": "text-align: center; vertical-align: middle",
             "value": "c"
           },
           {
-            "label": "margin: auto",
+            "label": "center: true",
             "value": "d"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "justify-content 是主軸（預設水平）、align-items 是交叉軸（預設垂直）。"
       },
       "exercise": {
@@ -639,22 +639,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用 HEX，三個版本分別寫 #3b82f6、#60a5fa、#1e40af"
-          },
-          {
-            "value": "b",
             "label": "用 HSL，只改 L 值：hsl(217, 91%, 60%)、hsl(217, 91%, 75%)、hsl(217, 91%, 45%)"
           },
           {
+            "value": "b",
+            "label": "用 HEX，三個版本分別寫 #3b82f6、#60a5fa、#1e40af"
+          },
+          {
             "value": "c",
-            "label": "用 RGB，三個版本分別寫 rgb(59 130 246)、rgb(96 165 250)、rgb(30 64 175)"
+            "label": "用命名顏色，寫 blue、lightblue、darkblue"
           },
           {
             "value": "d",
-            "label": "用命名顏色，寫 blue、lightblue、darkblue"
+            "label": "用 RGB，三個版本分別寫 rgb(59 130 246)、rgb(96 165 250)、rgb(30 64 175)"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "HSL 的特點就是只改 L（明度）值就能得到同色不同亮度的版本，配色最直覺。HEX / RGB 要做到這點得整個重算數字，命名顏色也無法精確控制。"
       }
     },
@@ -711,7 +711,7 @@
         "options": [
           {
             "value": "a",
-            "label": "因為瀏覽器喜歡有選擇，多個字型會讓網頁載入速度變快"
+            "label": "因為 CSS 規定 font-family 一定要至少寫三個以上的字型才有效"
           },
           {
             "value": "b",
@@ -719,11 +719,11 @@
           },
           {
             "value": "c",
-            "label": "因為一串字型能讓同一個網頁在不同段落用不同字，這樣看起來更高級"
+            "label": "因為瀏覽器喜歡有選擇，多個字型會讓網頁載入速度變快"
           },
           {
             "value": "d",
-            "label": "因為 CSS 規定 font-family 一定要至少寫三個以上的字型才有效"
+            "label": "因為一串字型能讓同一個網頁在不同段落用不同字，這樣看起來更高級"
           }
         ],
         "answer": "b",
@@ -779,11 +779,11 @@
         "options": [
           {
             "value": "a",
-            "label": "在圖片上加半透明黑色漸層，讓背景變暗、文字更清楚"
+            "label": "直接把文字改成黑色、加上 text-shadow 暈影"
           },
           {
             "value": "b",
-            "label": "直接把文字改成黑色、加上 text-shadow 暈影"
+            "label": "在圖片上加半透明黑色漸層，讓背景變暗、文字更清楚"
           },
           {
             "value": "c",
@@ -794,7 +794,7 @@
             "label": "把背景圖片的 opacity 調低、整張圖變透明"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "課程明確提到「多層背景技巧」：在圖片上疊一層半透明漸層（如 linear-gradient(rgba(0,0,0,.5)...)），這是電商 hero 圖的標配做法，可以保持圖片品質又讓文字清楚可讀。其他選項都是繞路或不符合課內教法。"
       }
     },
@@ -1058,22 +1058,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為 translate() 用 GPU 加速、跳過版面重排，能穩定達到 60 fps；而 top / left 會觸發 layout 和 paint，容易卡頓"
-          },
-          {
-            "value": "b",
             "label": "因為 translate() 的寫法比較簡短，code 量更少"
           },
           {
+            "value": "b",
+            "label": "因為 translate() 用 GPU 加速、跳過版面重排，能穩定達到 60 fps；而 top / left 會觸發 layout 和 paint，容易卡頓"
+          },
+          {
             "value": "c",
-            "label": "因為 top / left 在手機上不支援，translate() 才是各平台通用的方法"
+            "label": "因為 translate() 可以用百分比，而 top / left 只能用絕對像素"
           },
           {
             "value": "d",
-            "label": "因為 translate() 可以用百分比，而 top / left 只能用絕對像素"
+            "label": "因為 top / left 在手機上不支援，translate() 才是各平台通用的方法"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "課程核心強調 transform 是『動畫效能之王』——translate() 利用 GPU 加速直接合成圖層，避免瀏覽器重新計算版面，所以動畫順暢；top / left 則會觸發 layout 和 paint，導致效能低落。其他選項都是次要或錯誤的理由。"
       }
     },
@@ -1362,11 +1362,11 @@
         "options": [
           {
             "value": "a",
-            "label": "styled-components，因為它最靈活、社群最大"
+            "label": "Emotion，因為比 styled-components 輕量"
           },
           {
             "value": "b",
-            "label": "Panda CSS 或 Vanilla Extract，因為是編譯時方案、效能最好"
+            "label": "styled-components，因為它最靈活、社群最大"
           },
           {
             "value": "c",
@@ -1374,10 +1374,10 @@
           },
           {
             "value": "d",
-            "label": "Emotion，因為比 styled-components 輕量"
+            "label": "Panda CSS 或 Vanilla Extract，因為是編譯時方案、效能最好"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "課程明確說明 styled-components 在 2024 後逐漸退場、不支援 React Server Components；而 Panda CSS / Vanilla Extract / StyleX 是編譯時方案、零 runtime 開銷、是 2026 新主流。CSS Modules 雖然也不錯，但比較適合傳統需求、不如編譯時方案強大。"
       }
     },
@@ -1434,18 +1434,18 @@
           },
           {
             "value": "b",
-            "label": "只改 Semantic 層，把 --color-primary 指向新的綠色 primitive token"
-          },
-          {
-            "value": "c",
             "label": "同時改 Primitive 和 Component 層，才能確保所有元件更新"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "改所有三層，這樣才能支援暗色模式"
+          },
+          {
+            "value": "d",
+            "label": "只改 Semantic 層，把 --color-primary 指向新的綠色 primitive token"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "Semantic 層是「意義層」，--color-primary 指向 primitive 的顏色值，只要改 semantic 層指向新的綠色 token，所有用 var(--color-primary) 的元件就會自動變綠，暗色模式也只需在 [data-theme=\"dark\"] 改 semantic 層即可，無需動 primitive 和 component 層。"
       }
     },
@@ -1570,22 +1570,22 @@
         "options": [
           {
             "value": "a",
-            "label": "不符合。對比度約 2.8:1，低於 AA 標準的 4.5:1，視障或低視力使用者會看不清楚"
-          },
-          {
-            "value": "b",
             "label": "符合。只要有文字就可以，顏色深淺不重要"
           },
           {
+            "value": "b",
+            "label": "符合。淺灰色看起來很優雅，無障礙就是讓所有人用，不需要特別改"
+          },
+          {
             "value": "c",
-            "label": "不符合。因為使用了灰色，WCAG 規定按鈕一定要用黑色"
+            "label": "不符合。對比度約 2.8:1，低於 AA 標準的 4.5:1，視障或低視力使用者會看不清楚"
           },
           {
             "value": "d",
-            "label": "符合。淺灰色看起來很優雅，無障礙就是讓所有人用，不需要特別改"
+            "label": "不符合。因為使用了灰色，WCAG 規定按鈕一定要用黑色"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "WCAG AA 標準要求一般文字對比度至少 4.5:1，#999 對 #fff 只有約 2.8:1，達不到標準。這是課程中強調的「新手最常犯」的錯誤——輔助文字最深只能到 #666 才能保證可讀性。"
       }
     },
@@ -1706,22 +1706,22 @@
         "options": [
           {
             "value": "a",
-            "label": "這條規則沒有生效，被其他更高優先級的規則覆蓋了"
-          },
-          {
-            "value": "b",
-            "label": "這條規則寫錯了，瀏覽器直接忽略"
-          },
-          {
-            "value": "c",
             "label": "這個元素被設成 display: none，所以這條規則不再適用"
           },
           {
-            "value": "d",
+            "value": "b",
+            "label": "這條規則沒有生效，被其他更高優先級的規則覆蓋了"
+          },
+          {
+            "value": "c",
             "label": "你需要重新整理頁面，規則才會生效"
+          },
+          {
+            "value": "d",
+            "label": "這條規則寫錯了，瀏覽器直接忽略"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "Styles 面板的刪除線表示該條規則被覆蓋（通常是特異性更高或在後面的規則贏了），而不是代碼寫錯。如果規則寫錯，瀏覽器會顯示警告；display: none 是元素層級的問題，不會只讓某條規則失效；重新整理也不相關。"
       }
     },
@@ -1769,7 +1769,7 @@
           },
           {
             "value": "b",
-            "label": "Tailwind 的 Utility-first，因為它是 2026 新主流、業界在 React/Next.js 上的主流選擇"
+            "label": "OOCSS，因為它最像傳統 CSS 寫法"
           },
           {
             "value": "c",
@@ -1777,10 +1777,10 @@
           },
           {
             "value": "d",
-            "label": "OOCSS，因為它最像傳統 CSS 寫法"
+            "label": "Tailwind 的 Utility-first，因為它是 2026 新主流、業界在 React/Next.js 上的主流選擇"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "課程明確指出選擇命名慣例的準則：React/Next.js 專案應該用 Tailwind（業界主流）。BEM 適合純 CSS 專案、SMACSS 適合大型專案、OOCSS 是 Bootstrap 哲學，都不是 React/Next.js 的首選。"
       },
       "demos": [

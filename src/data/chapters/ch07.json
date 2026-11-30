@@ -163,7 +163,7 @@
         "options": [
           {
             "value": "a",
-            "label": "記憶體中一塊空間的名字"
+            "label": "程式裡用來計算的工具"
           },
           {
             "value": "b",
@@ -171,14 +171,14 @@
           },
           {
             "value": "c",
-            "label": "程式裡用來計算的工具"
+            "label": "每個程式語言都必須有的功能"
           },
           {
             "value": "d",
-            "label": "每個程式語言都必須有的功能"
+            "label": "記憶體中一塊空間的名字"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "課程開頭就明確說「變數 = 記憶體中一塊空間的名字」，它是人類友善的別名，電腦只記位址（如 0x1000），我們用變數名字（如 age）來存取。其他選項都是衍生的用途或特性，不是本質定義。"
       }
     },
@@ -706,11 +706,11 @@
           },
           {
             "value": "c",
-            "label": "字典可以同時儲存多種資料型別，陣列只能儲存一種"
+            "label": "字典的速度比陣列快三倍"
           },
           {
             "value": "d",
-            "label": "字典的速度比陣列快三倍"
+            "label": "字典可以同時儲存多種資料型別，陣列只能儲存一種"
           }
         ],
         "answer": "a",
@@ -813,22 +813,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Set（集合）"
-          },
-          {
-            "value": "b",
             "label": "Tuple（元組）"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "Stack（堆疊）"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "Queue（佇列）"
+          },
+          {
+            "value": "d",
+            "label": "Set（集合）"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "Set 的核心特性就是「自動去重」，把重複的訪客名單丟進 Set 後會自動只保留不重複的元素。這正是課程中提到的「去掉重複」用途，比用陣列 + 判斷簡單 100 倍。其他選項都不是為了去重而設計的。"
       },
       "playgrounds": [
@@ -885,22 +885,22 @@
         "options": [
           {
             "value": "a",
-            "label": "不對。OOP 是把資料和功能綁在一起，而不是分開放。"
-          },
-          {
-            "value": "b",
             "label": "對。OOP 就是資料歸資料、功能歸功能，分開管理。"
           },
           {
+            "value": "b",
+            "label": "不對。OOP 是把資料和功能綁在一起，而不是分開放。"
+          },
+          {
             "value": "c",
-            "label": "對。但只有 Python 和 JavaScript 才能這樣做。"
+            "label": "不對。OOP 只能用來管理資料，功能要另外寫。"
           },
           {
             "value": "d",
-            "label": "不對。OOP 只能用來管理資料，功能要另外寫。"
+            "label": "對。但只有 Python 和 JavaScript 才能這樣做。"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "課程的核心是『把東西跟它能做的事綁在一起』，也就是屬性和方法在同一個 class 內。朋友的說法恰好相反，把 OOP 的優點—內聚性—誤解為分離。"
       },
       "playgrounds": [
@@ -1105,22 +1105,22 @@
         "options": [
           {
             "value": "a",
-            "label": "都是強靜態、推導、null safe"
-          },
-          {
-            "value": "b",
             "label": "都是強靜態、推導，但 Rust 更 null safe"
           },
           {
+            "value": "b",
+            "label": "都是強動態、顯式、null safe"
+          },
+          {
             "value": "c",
-            "label": "都是弱動態、推導、null unsafe"
+            "label": "都是強靜態、推導、null safe"
           },
           {
             "value": "d",
-            "label": "都是強動態、顯式、null safe"
+            "label": "都是弱動態、推導、null unsafe"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "TypeScript 是強靜態、推導、半 null safe（strict 模式），Rust 是強靜態、推導、null safe。共同點是強靜態和推導，但 Rust 的 null safe 程度更高、更強制。"
       },
       "demos": [
@@ -1343,22 +1343,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Exception 會丟出錯誤讓外面接住，Result/Option 則是函數直接回傳『成功或失敗』的結果，讓你明確處理"
+            "label": "Result/Option 會自動修復錯誤，Exception 則需要人工介入才能繼續執行"
           },
           {
             "value": "b",
-            "label": "Exception 只能用在 Python/Java，Result/Option 只能用在 Rust/Swift，兩者互不相容"
+            "label": "Exception 會丟出錯誤讓外面接住，Result/Option 則是函數直接回傳『成功或失敗』的結果，讓你明確處理"
           },
           {
             "value": "c",
-            "label": "Exception 比 Result/Option 更安全，因為它一定會強制你用 try/catch 接住"
+            "label": "Exception 只能用在 Python/Java，Result/Option 只能用在 Rust/Swift，兩者互不相容"
           },
           {
             "value": "d",
-            "label": "Result/Option 會自動修復錯誤，Exception 則需要人工介入才能繼續執行"
+            "label": "Exception 比 Result/Option 更安全，因為它一定會強制你用 try/catch 接住"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "Exception 用「丟出 / 接住」的機制，錯誤會打斷流程；Result/Option 則是函數明確回傳成功或失敗的結果，編譯器強制你處理，這是兩種方式的核心差別。"
       },
       "demos": [
@@ -1822,7 +1822,7 @@
           },
           {
             "value": "b",
-            "label": "因為 thread 會互相搶奪記憶體空間，導致衝突"
+            "label": "因為多 thread 的切換成本太高，抵銷了並發的好處"
           },
           {
             "value": "c",
@@ -1830,7 +1830,7 @@
           },
           {
             "value": "d",
-            "label": "因為多 thread 的切換成本太高，抵銷了並發的好處"
+            "label": "因為 thread 會互相搶奪記憶體空間，導致衝突"
           }
         ],
         "answer": "a",
@@ -1920,22 +1920,22 @@
         "options": [
           {
             "value": "a",
-            "label": "100ms（因為三個並行，只要最慢的那個）"
+            "label": "30ms（快 10 倍）"
           },
           {
             "value": "b",
-            "label": "150ms（省一半時間）"
-          },
-          {
-            "value": "c",
             "label": "300ms（async 跟同步一樣快）"
           },
           {
+            "value": "c",
+            "label": "150ms（省一半時間）"
+          },
+          {
             "value": "d",
-            "label": "30ms（快 10 倍）"
+            "label": "100ms（因為三個並行，只要最慢的那個）"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "async 的核心是利用 I/O 等待時間做其他事，所以三個 API 可以同時等，總時間只取決於最慢的那個（100ms），不是 300ms。這就是課程開頭「max(100, 50, 200)」的概念。"
       },
       "playgrounds": [
@@ -2102,11 +2102,11 @@
           },
           {
             "value": "c",
-            "label": "因為二元搜尋不需要看每個元素"
+            "label": "因為二元搜尋省去了常數時間的操作"
           },
           {
             "value": "d",
-            "label": "因為二元搜尋省去了常數時間的操作"
+            "label": "因為二元搜尋不需要看每個元素"
           }
         ],
         "answer": "b",
@@ -2238,22 +2238,22 @@
         "options": [
           {
             "value": "a",
-            "label": "自己寫 Quick Sort 或 Merge Sort 演算法來排序"
+            "label": "先用 Binary Search 確認陣列是否已排序，再決定要不要排"
           },
           {
             "value": "b",
-            "label": "直接用語言內建的排序函式（如 Python 的 sorted、JS 的 sort）"
+            "label": "自己寫 Quick Sort 或 Merge Sort 演算法來排序"
           },
           {
             "value": "c",
-            "label": "用 Bubble Sort，確保邏輯最簡單不會出錯"
+            "label": "直接用語言內建的排序函式（如 Python 的 sorted、JS 的 sort）"
           },
           {
             "value": "d",
-            "label": "先用 Binary Search 確認陣列是否已排序，再決定要不要排"
+            "label": "用 Bubble Sort，確保邏輯最簡單不會出錯"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "課程強調『所有語言都有內建排序——別自己寫』，實務上應該用內建函式，省時又穩定。自己寫排序只在面試要求『實作』時才需要。"
       },
       "playgrounds": [
@@ -2410,22 +2410,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用 open() 以 'r' 模式開檔，再用 json.load() 直接讀取"
-          },
-          {
-            "value": "b",
             "label": "用 open() 以 'rb' 模式開檔，讓 Python 自動識別 JSON 格式"
           },
           {
+            "value": "b",
+            "label": "用 open() 以 'r' 模式開檔，再用 json.load() 直接讀取"
+          },
+          {
             "value": "c",
-            "label": "用 requests.get() 從本機檔案路徑讀取，再用 .json() 轉換"
+            "label": "用 open() 開檔後，再用 str.split() 手動解析 JSON 字串"
           },
           {
             "value": "d",
-            "label": "用 open() 開檔後，再用 str.split() 手動解析 JSON 字串"
+            "label": "用 requests.get() 從本機檔案路徑讀取，再用 .json() 轉換"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "json.load() 搭配 open() 的 'r' 模式，是 Python 讀取 JSON 檔案的標準做法。'rb' 是給二進制檔案用（如圖片），requests 是給網路請求用，手動解析是沒必要且容易出錯。"
       },
       "demos": [
@@ -2525,22 +2525,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為單元測試最重要、E2E 測試根本不需要做"
-          },
-          {
-            "value": "b",
-            "label": "因為單元測試快速便宜、容易維護，E2E 測試慢且複雜，所以比例要反過來"
-          },
-          {
-            "value": "c",
             "label": "因為 E2E 測試已經涵蓋了所有情況、不需要單元測試"
           },
           {
-            "value": "d",
+            "value": "b",
+            "label": "因為單元測試最重要、E2E 測試根本不需要做"
+          },
+          {
+            "value": "c",
             "label": "因為公司規定必須這樣配置"
+          },
+          {
+            "value": "d",
+            "label": "因為單元測試快速便宜、容易維護，E2E 測試慢且複雜，所以比例要反過來"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "單元測試快、多、便宜，適合大量寫；E2E 測試慢、少、貴，只用來驗證關鍵使用者流程。測試金字塔就是在說明最經濟有效的測試配置比例。"
       },
       "demos": [

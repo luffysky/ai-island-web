@@ -142,7 +142,7 @@
         "options": [
           {
             "value": "a",
-            "label": "CSR——因為需要立刻互動反應，只能在瀏覽器跑"
+            "label": "SSG——靜態頁面最快，用戶互動也不會有問題"
           },
           {
             "value": "b",
@@ -154,7 +154,7 @@
           },
           {
             "value": "d",
-            "label": "SSG——靜態頁面最快，用戶互動也不會有問題"
+            "label": "CSR——因為需要立刻互動反應，只能在瀏覽器跑"
           }
         ],
         "answer": "b",
@@ -315,22 +315,22 @@
         "options": [
           {
             "value": "a",
-            "label": "page.tsx（會自動成為 /blog/:slug 路由）"
+            "label": "layout.tsx（用來包裹所有子頁面的共用樣式）"
           },
           {
             "value": "b",
-            "label": "route.ts（用來處理 API 請求）"
+            "label": "page.tsx（會自動成為 /blog/:slug 路由）"
           },
           {
             "value": "c",
-            "label": "layout.tsx（用來包裹所有子頁面的共用樣式）"
+            "label": "route.ts（用來處理 API 請求）"
           },
           {
             "value": "d",
             "label": "loading.tsx（用來顯示頁面載入中的畫面）"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "根據 App Router 慣例，page.tsx 是必須有的檔案才能讓路由可以訪問。[slug] 是動態參數，整個資料夾結構自動對應 URL 路由，所以 src/app/blog/[slug]/page.tsx 就會自動成為 /blog/:slug 頁面。route.ts 是 API endpoint、layout.tsx 是共用樣式、loading.tsx 是載入畫面，都不是用來顯示頁面內容的。"
       }
     },
@@ -653,18 +653,18 @@
           },
           {
             "value": "b",
-            "label": "在 app/api/users/route.ts 開一個 API Route 的 GET endpoint，行動 App 直接呼叫這個 HTTP 介面"
+            "label": "在頁面上用 Server Component 查詢資料庫、行動 App 去爬網頁的 HTML"
           },
           {
             "value": "c",
-            "label": "在頁面上用 Server Component 查詢資料庫、行動 App 去爬網頁的 HTML"
+            "label": "在 app/api/users/route.ts 開一個 API Route 的 GET endpoint，行動 App 直接呼叫這個 HTTP 介面"
           },
           {
             "value": "d",
             "label": "用 useEffect 在客戶端fetch 資料、行動 App 監聽同一個請求"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "API Route 就是設計來給外部應用（行動 App、第三方服務）呼叫的 HTTP endpoint。而 Server Action 只適合網站內部使用，不能被外部直接呼叫，所以行動 App 必須用 API Route。"
       }
     },
@@ -785,14 +785,14 @@
           },
           {
             "value": "c",
-            "label": "立刻看到框架和標題，500ms 和 3s 的部分各自獨立補上，不用互相等待"
+            "label": "先看到圖表（3s），再看到使用者卡片（500ms），因為兩個 Suspense 會依序執行"
           },
           {
             "value": "d",
-            "label": "先看到圖表（3s），再看到使用者卡片（500ms），因為兩個 Suspense 會依序執行"
+            "label": "立刻看到框架和標題，500ms 和 3s 的部分各自獨立補上，不用互相等待"
           }
         ],
-        "answer": "c",
+        "answer": "d",
         "explanation": "Streaming 的核心價值是「邊產邊送、快的先到、慢的慢慢補」，不是等最慢的部分。用手動 Suspense 分別包裝使用者卡片和圖表，兩者可以並行載入，各自完成就各自顯示，使用者體感是漸進填滿、不是白屏等待。"
       }
     },
@@ -841,7 +841,7 @@
         "options": [
           {
             "value": "a",
-            "label": "app/blog/error.tsx（使用 Client Component）"
+            "label": "app/error.ts（使用 Server Component）"
           },
           {
             "value": "b",
@@ -849,14 +849,14 @@
           },
           {
             "value": "c",
-            "label": "app/blog/not-found.tsx（專門處理 404）"
+            "label": "app/blog/error.tsx（使用 Client Component）"
           },
           {
             "value": "d",
-            "label": "app/error.ts（使用 Server Component）"
+            "label": "app/blog/not-found.tsx（專門處理 404）"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "error.tsx 放在特定路由資料夾（/blog）會自動 catch 該路由內所有錯誤、且必須是 Client Component 才能使用 reset 等交互功能。global-error.tsx 是根層級最後防線、not-found.tsx 是針對 404、error.ts 則沒有這種寫法。"
       }
     },
@@ -1037,15 +1037,15 @@
           },
           {
             "value": "b",
-            "label": "Parallel Routes 搭配 Server Components"
-          },
-          {
-            "value": "c",
             "label": "Intercepting Routes 搭配 Client Components"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "Dynamic Routes 搭配 middleware"
+          },
+          {
+            "value": "d",
+            "label": "Parallel Routes 搭配 Server Components"
           }
         ],
         "answer": "a",
@@ -1093,7 +1093,7 @@
           },
           {
             "value": "b",
-            "label": "使用子網域策略（subdomain），例如 https://en.example.com/about 和 https://zh.example.com/about"
+            "label": "使用 query string 策略，例如 https://example.com/about?lang=en，這樣最靈活"
           },
           {
             "value": "c",
@@ -1101,7 +1101,7 @@
           },
           {
             "value": "d",
-            "label": "使用 query string 策略，例如 https://example.com/about?lang=en，這樣最靈活"
+            "label": "使用子網域策略（subdomain），例如 https://en.example.com/about 和 https://zh.example.com/about"
           }
         ],
         "answer": "a",
@@ -1153,11 +1153,11 @@
         "options": [
           {
             "value": "a",
-            "label": "用 Clerk，因為上手最快、UX 一流，而且有免費額度"
+            "label": "自己寫認證系統，這樣對系統有完全控制權"
           },
           {
             "value": "b",
-            "label": "自己寫認證系統，這樣對系統有完全控制權"
+            "label": "用 Clerk，因為上手最快、UX 一流，而且有免費額度"
           },
           {
             "value": "c",
@@ -1168,7 +1168,7 @@
             "label": "用 Lucia Auth，因為它的自由度最高"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "題目強調「快速上線」，Clerk 正是為了「趕時間」設計的方案，上手最快、UX 最優，且 1 萬 MAU 免費。自己寫系統容易出安全漏洞（課程明確警告）、NextAuth 和 Lucia 雖然強大但不是「最快」上手。"
       }
     },
@@ -1221,11 +1221,11 @@
         "options": [
           {
             "value": "a",
-            "label": "public/ 資料夾"
+            "label": "assets/ 資料夾"
           },
           {
             "value": "b",
-            "label": "components/ 和 composables/ 資料夾"
+            "label": "public/ 資料夾"
           },
           {
             "value": "c",
@@ -1233,10 +1233,10 @@
           },
           {
             "value": "d",
-            "label": "assets/ 資料夾"
+            "label": "components/ 和 composables/ 資料夾"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "Nuxt 3 的自動 import 是針對 components/、composables/ 和 utils/ 資料夾裡的檔案，放進去就能直接用而不需要 import。public/ 和 assets/ 是靜態檔案位置，server/api/ 是後端路由，都不具有自動 import 功能。"
       }
     },
@@ -1289,11 +1289,11 @@
         "options": [
           {
             "value": "a",
-            "label": "useFetch，在 template 裡分別呼叫三次"
+            "label": "useAsyncData，在 callback 裡用 $fetch 組合三個 API"
           },
           {
             "value": "b",
-            "label": "useAsyncData，在 callback 裡用 $fetch 組合三個 API"
+            "label": "useFetch，在 template 裡分別呼叫三次"
           },
           {
             "value": "c",
@@ -1304,7 +1304,7 @@
             "label": "三個都可以，效果一樣"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "useAsyncData 的設計就是為了「組合多個資料來源」並自動 SSR cache；useFetch 只適合打單一 URL；$fetch 不會自動 SSR cache、每次都重打。"
       }
     },
@@ -1353,11 +1353,11 @@
           },
           {
             "value": "b",
-            "label": "GET /api/products"
+            "label": "/products（method 不固定）"
           },
           {
             "value": "c",
-            "label": "/products（method 不固定）"
+            "label": "GET /api/products"
           },
           {
             "value": "d",
@@ -1405,22 +1405,22 @@
         "options": [
           {
             "value": "a",
-            "label": "首頁 isr: 86400、部落格 prerender: true、dashboard ssr: false"
+            "label": "首頁 ssr: false、部落格 ssr: false、dashboard isr: true"
           },
           {
             "value": "b",
-            "label": "首頁 ssr: true、部落格 ssr: true、dashboard ssr: true"
-          },
-          {
-            "value": "c",
             "label": "首頁 prerender: true、部落格 isr: 3600、dashboard prerender: true"
           },
           {
+            "value": "c",
+            "label": "首頁 isr: 86400、部落格 prerender: true、dashboard ssr: false"
+          },
+          {
             "value": "d",
-            "label": "首頁 ssr: false、部落格 ssr: false、dashboard isr: true"
+            "label": "首頁 ssr: true、部落格 ssr: true、dashboard ssr: true"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "首頁用 isr（定時自動更新靜態檔）最適合日常更新的內容；部落格用 prerender（build 時就產靜態檔）省錢又快，因為改動少；dashboard 用 ssr: false 變 SPA，因為登入後需要即時互動，不需 server 預渲染。"
       }
     },
@@ -1473,11 +1473,11 @@
         "options": [
           {
             "value": "a",
-            "label": "只需在 nuxt.config.ts 的 modules 陣列加一行，就能自動完成整套設定，省去手動設置各種工具的時間"
+            "label": "Nuxt Modules 的功能比 Vue 外掛多，所以能做更多複雜的事情"
           },
           {
             "value": "b",
-            "label": "Nuxt Modules 的功能比 Vue 外掛多，所以能做更多複雜的事情"
+            "label": "只需在 nuxt.config.ts 的 modules 陣列加一行，就能自動完成整套設定，省去手動設置各種工具的時間"
           },
           {
             "value": "c",
@@ -1488,7 +1488,7 @@
             "label": "Nuxt Modules 只能用在大型專案，小專案不適合使用"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "課程核心價值就是「一行 config 加完整功能」——以 Tailwind 為例，純 Vue 要設 PostCSS、autoprefixer 等多項設定，但 Nuxt 只需加 @nuxtjs/tailwindcss 一行就全自動設好，這正是省時間的關鍵。"
       }
     },
@@ -1716,22 +1716,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Vercel"
+            "label": "Railway"
           },
           {
             "value": "b",
-            "label": "Cloudflare Pages"
-          },
-          {
-            "value": "c",
             "label": "Zeabur"
           },
           {
+            "value": "c",
+            "label": "Vercel"
+          },
+          {
             "value": "d",
-            "label": "Railway"
+            "label": "Cloudflare Pages"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "Vercel 是 Next.js 的開發公司，整合度最高、0 設定、內建支援 ISR / Image Optimization / Edge Functions 等 Next.js 特性。其他平台雖然也能部署，但要額外設定或犧牲某些功能。"
       }
     },
@@ -1763,7 +1763,7 @@
         "options": [
           {
             "value": "a",
-            "label": "LCP（首屏大元素加速）"
+            "label": "TTFB（後端回應時間）"
           },
           {
             "value": "b",
@@ -1771,11 +1771,11 @@
           },
           {
             "value": "c",
-            "label": "CLS（佈局不跳）"
+            "label": "LCP（首屏大元素加速）"
           },
           {
             "value": "d",
-            "label": "TTFB（後端回應時間）"
+            "label": "CLS（佈局不跳）"
           }
         ],
         "answer": "b",
@@ -1889,11 +1889,11 @@
           },
           {
             "value": "c",
-            "label": "把整個頁面分成多個小檔案，分開 build，這樣可以加快編譯速度"
+            "label": "使用 Turbopack 來預先渲染所有頁面，讓訪客一打開就能看到完整的動態內容"
           },
           {
             "value": "d",
-            "label": "使用 Turbopack 來預先渲染所有頁面，讓訪客一打開就能看到完整的動態內容"
+            "label": "把整個頁面分成多個小檔案，分開 build，這樣可以加快編譯速度"
           }
         ],
         "answer": "a",
@@ -1949,22 +1949,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Vercel，因為是 Next.js 官方平台、功能最完整"
-          },
-          {
-            "value": "b",
             "label": "Cloudflare Pages，因為有中國節點、免費額度大、流量無額外費用"
           },
           {
+            "value": "b",
+            "label": "三個都不適合，應該用 AWS Amplify"
+          },
+          {
             "value": "c",
-            "label": "Self-host，因為可以完全自訂、成本最低"
+            "label": "Vercel，因為是 Next.js 官方平台、功能最完整"
           },
           {
             "value": "d",
-            "label": "三個都不適合，應該用 AWS Amplify"
+            "label": "Self-host，因為可以完全自訂、成本最低"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "Cloudflare Pages 有 270+ 全球邊緣節點（包括中國境內速度可接受）、免費額度無流量限制、Pro 才 $5/月，對於這個規模最划算。Vercel 在中國速度慢且月流量 100 萬 PV 會產生可觀的超額費用；Self-host 雖便宜但維運成本高、不符合「預算有限」；AWS 不在這課討論範圍。"
       }
     }

@@ -43,15 +43,15 @@
         "question": "下面哪個是 HTML 的「文件型別宣告」？",
         "options": [
           {
-            "label": "<!DOCTYPE html>",
+            "label": "<doctype>",
             "value": "a"
           },
           {
-            "label": "<doctype>",
+            "label": "<html-version=5>",
             "value": "b"
           },
           {
-            "label": "<html-version=5>",
+            "label": "<!DOCTYPE html>",
             "value": "c"
           },
           {
@@ -59,7 +59,7 @@
             "value": "d"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "`<!DOCTYPE html>` 告訴瀏覽器這份文件用 HTML5 規範解析。"
       },
       "exercise": {
@@ -107,11 +107,11 @@
         "question": "Mobile 響應式網頁必須加哪個 meta？",
         "options": [
           {
-            "label": "<meta name=\"mobile\" content=\"true\">",
+            "label": "<meta name=\"responsive\" content=\"yes\">",
             "value": "a"
           },
           {
-            "label": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+            "label": "<meta name=\"mobile\" content=\"true\">",
             "value": "b"
           },
           {
@@ -119,11 +119,11 @@
             "value": "c"
           },
           {
-            "label": "<meta name=\"responsive\" content=\"yes\">",
+            "label": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
             "value": "d"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "沒這行手機看你的網頁會像縮小的桌機版、不會自適應。"
       },
       "exercise": {
@@ -161,19 +161,19 @@
             "value": "a"
           },
           {
-            "label": "<div class=\"header\">",
+            "label": "<header>",
             "value": "b"
           },
           {
-            "label": "<header>",
+            "label": "<banner>",
             "value": "c"
           },
           {
-            "label": "<banner>",
+            "label": "<div class=\"header\">",
             "value": "d"
           }
         ],
-        "answer": "c",
+        "answer": "b",
         "explanation": "`<header>` 是 HTML5 語意標籤、SEO + 無障礙友善、優於 div。"
       },
       "exercise": {
@@ -295,22 +295,22 @@
         "options": [
           {
             "value": "a",
-            "label": "<ul> 搭配 <li> 和巢狀的 <ul>"
-          },
-          {
-            "value": "b",
-            "label": "<ol> 因為導覽列有順序"
-          },
-          {
-            "value": "c",
             "label": "<dl> 因為導覽有選項對應"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "<div> 再用 CSS 排成列表樣式"
+          },
+          {
+            "value": "c",
+            "label": "<ul> 搭配 <li> 和巢狀的 <ul>"
+          },
+          {
+            "value": "d",
+            "label": "<ol> 因為導覽列有順序"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程明確說明業界慣例是用 <ul> 寫導覽列，原因是螢幕閱讀器認得、Google 認得結構、支援多層 nested menu、Bootstrap/Material UI/Tailwind 都這樣做。<ol> 是有順序才用、<dl> 是詞和定義對照才用、<div> 不具語義。"
       }
     },
@@ -343,11 +343,11 @@
             "value": "a"
           },
           {
-            "label": "target=\"_blank\" rel=\"noopener\"",
+            "label": "target=\"new\"",
             "value": "b"
           },
           {
-            "label": "target=\"new\"",
+            "label": "target=\"_blank\" rel=\"noopener\"",
             "value": "c"
           },
           {
@@ -355,7 +355,7 @@
             "value": "d"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "rel=\"noopener\" 防止新分頁透過 window.opener 控制原網頁。"
       },
       "exercise": {
@@ -536,23 +536,23 @@
         "question": "把網頁分享到 FB / LINE 想要顯示縮圖，og:image 官方建議用什麼尺寸？",
         "options": [
           {
-            "label": "1200 × 630 px（約 1.91:1）",
+            "label": "16 × 16 px",
             "value": "a"
           },
           {
-            "label": "16 × 16 px",
+            "label": "一定要正方形 1:1",
             "value": "b"
           },
           {
-            "label": "越大越好、尺寸不用管",
+            "label": "1200 × 630 px（約 1.91:1）",
             "value": "c"
           },
           {
-            "label": "一定要正方形 1:1",
+            "label": "越大越好、尺寸不用管",
             "value": "d"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "og:image 官方建議 1200×630（約 1.91:1），且要用可公開存取的「絕對網址」（https://…）。沒寫或尺寸不對，分享到 LINE / FB 會沒圖、或自動抓一張被裁醜的圖。"
       },
       "files": [
@@ -641,22 +641,22 @@
         "options": [
           {
             "value": "a",
-            "label": "JSON-LD 跟 HTML 解耦、不汙染標籤，而且是 Google 官方推薦的方式"
+            "label": "JSON-LD 支援更多的 @type 類型，Microdata 和 RDFa 類型有限制"
           },
           {
             "value": "b",
-            "label": "JSON-LD 能夠直接在搜尋結果顯示，Microdata 和 RDFa 則無法做到"
+            "label": "JSON-LD 跟 HTML 解耦、不汙染標籤，而且是 Google 官方推薦的方式"
           },
           {
             "value": "c",
-            "label": "JSON-LD 只需要寫在 <head> 內，Microdata 和 RDFa 必須寫在 HTML 標籤上"
+            "label": "JSON-LD 能夠直接在搜尋結果顯示，Microdata 和 RDFa 則無法做到"
           },
           {
             "value": "d",
-            "label": "JSON-LD 支援更多的 @type 類型，Microdata 和 RDFa 類型有限制"
+            "label": "JSON-LD 只需要寫在 <head> 內，Microdata 和 RDFa 必須寫在 HTML 標籤上"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "課程明確提到『JSON-LD 最大優點：跟 HTML 解耦、不汙染標籤』，並且『Google 官方推薦 JSON-LD（其他兩個是歷史包袱）』。其他選項都超出了課程內容或是似是而非的說法。"
       }
     },
@@ -781,7 +781,7 @@
         "options": [
           {
             "value": "a",
-            "label": "用 React 寫元件，在 Vue 中引入使用"
+            "label": "把所有邏輯寫在純 JavaScript，兩個框架都 import"
           },
           {
             "value": "b",
@@ -789,11 +789,11 @@
           },
           {
             "value": "c",
-            "label": "分別用 React 和 Vue 各寫一套元件庫"
+            "label": "用 React 寫元件，在 Vue 中引入使用"
           },
           {
             "value": "d",
-            "label": "把所有邏輯寫在純 JavaScript，兩個框架都 import"
+            "label": "分別用 React 和 Vue 各寫一套元件庫"
           }
         ],
         "answer": "b",
@@ -845,15 +845,15 @@
           },
           {
             "value": "b",
-            "label": "manifest.json、Service Worker、Node.js"
+            "label": "manifest.json、CSS、icon 圖檔"
           },
           {
             "value": "c",
-            "label": "package.json、Service Worker、HTTPS"
+            "label": "manifest.json、Service Worker、Node.js"
           },
           {
             "value": "d",
-            "label": "manifest.json、CSS、icon 圖檔"
+            "label": "package.json、Service Worker、HTTPS"
           }
         ],
         "answer": "a",
@@ -1682,7 +1682,7 @@
         "options": [
           {
             "value": "a",
-            "label": "用 sandbox=\"\" 空字串，確保 iframe 內容完全不能執行任何程式碼"
+            "label": "直接用 <iframe src=\"https://www.youtube.com/watch?v=...\"> 最簡單，不用加其他屬性"
           },
           {
             "value": "b",
@@ -1690,7 +1690,7 @@
           },
           {
             "value": "c",
-            "label": "直接用 <iframe src=\"https://www.youtube.com/watch?v=...\"> 最簡單，不用加其他屬性"
+            "label": "用 sandbox=\"\" 空字串，確保 iframe 內容完全不能執行任何程式碼"
           },
           {
             "value": "d",
@@ -1838,11 +1838,11 @@
         "options": [
           {
             "value": "a",
-            "label": "把前 24 課學到的知識整合在一起，寫出一個可運作的完整範本，改 5 個地方就能成為自己的作品集"
+            "label": "建立一個能夠自動更新作品的 CMS 系統，讓使用者不用手動修改程式碼"
           },
           {
             "value": "b",
-            "label": "學會如何從零開始設計一個美觀的網頁，並用最新的框架來開發"
+            "label": "把前 24 課學到的知識整合在一起，寫出一個可運作的完整範本，改 5 個地方就能成為自己的作品集"
           },
           {
             "value": "c",
@@ -1850,10 +1850,10 @@
           },
           {
             "value": "d",
-            "label": "建立一個能夠自動更新作品的 CMS 系統，讓使用者不用手動修改程式碼"
+            "label": "學會如何從零開始設計一個美觀的網頁，並用最新的框架來開發"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "這課的核心價值就是把 24 課知識整合成「完整可運作的 portfolio html」，讓你直接抄走當起手範本，改名字、介紹、作品、聯絡、OG 圖這 5 個地方就是自己的作品集。其他選項都超出了這課的實際目的。"
       }
     }

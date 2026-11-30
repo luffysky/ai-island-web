@@ -70,7 +70,7 @@
         "options": [
           {
             "value": "a",
-            "label": "SQL 一定比 NoSQL 快、NoSQL 一定比 SQL 慢"
+            "label": "SQL 用 JOIN、NoSQL 完全不能做多表查詢"
           },
           {
             "value": "b",
@@ -82,7 +82,7 @@
           },
           {
             "value": "d",
-            "label": "SQL 用 JOIN、NoSQL 完全不能做多表查詢"
+            "label": "SQL 一定比 NoSQL 快、NoSQL 一定比 SQL 慢"
           }
         ],
         "answer": "b",
@@ -482,22 +482,22 @@
         "options": [
           {
             "value": "a",
-            "label": "選 MongoDB，因為它能擴展到更大規模"
-          },
-          {
-            "value": "b",
-            "label": "選 Firebase，因為它是新服務最快上線"
-          },
-          {
-            "value": "c",
             "label": "選 PostgreSQL 或 MySQL，因為需要強一致性（ACID）和複雜 JOIN"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "選 Redis，因為它速度最快"
+          },
+          {
+            "value": "c",
+            "label": "選 MongoDB，因為它能擴展到更大規模"
+          },
+          {
+            "value": "d",
+            "label": "選 Firebase，因為它是新服務最快上線"
           }
         ],
-        "answer": "c",
+        "answer": "a",
         "explanation": "課程明確列出用 SQL 的訊號包括：資料結構固定、需要 JOIN、需要強一致性（金流）、需要 Transaction。你的狀況全中，而且團隊熟悉 SQL。不知道用什麼時直接選 SQL 也不會錯。"
       },
       "demos": [
@@ -1020,11 +1020,11 @@
         "options": [
           {
             "value": "a",
-            "label": "免費額度大（50k reads/day），可以省錢"
+            "label": "內建 onSnapshot 訂閱，多裝置自動同步新訊息"
           },
           {
             "value": "b",
-            "label": "內建 onSnapshot 訂閱，多裝置自動同步新訊息"
+            "label": "單文件可以存 1 MB 以上，可以放很多訊息"
           },
           {
             "value": "c",
@@ -1032,10 +1032,10 @@
           },
           {
             "value": "d",
-            "label": "單文件可以存 1 MB 以上，可以放很多訊息"
+            "label": "免費額度大（50k reads/day），可以省錢"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "這課的殺手特色就是 Firestore 的即時同步，onSnapshot 訂閱可以監聽資料變化自動推送給所有連線用戶。複雜 JOIN、大檔案、免費額度都不是為了解決『實時同步』這個需求。"
       }
     },
@@ -1156,22 +1156,22 @@
         "options": [
           {
             "value": "a",
-            "label": "String，把整個物件 JSON.stringify 後存進去"
-          },
-          {
-            "value": "b",
             "label": "Hash，用 hset 存欄位，需要改時只用 hincrby 或 hset 更新該欄位"
           },
           {
+            "value": "b",
+            "label": "Set，用 sadd 把所有欄位加進去"
+          },
+          {
             "value": "c",
-            "label": "List，用 lpush 把每個欄位都推進去"
+            "label": "String，把整個物件 JSON.stringify 後存進去"
           },
           {
             "value": "d",
-            "label": "Set，用 sadd 把所有欄位加進去"
+            "label": "List，用 lpush 把每個欄位都推進去"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "Hash 的優勢就是結構化存儲，可以單獨讀寫某一個欄位，不用每次都整包 JSON 編解碼；String 方案每次改一個欄位都要讀整個物件再寫回去，效率差。"
       }
     },
@@ -1264,7 +1264,7 @@
         "options": [
           {
             "value": "a",
-            "label": "pgvector with Supabase，因為不用另裝服務、成本低"
+            "label": "Qdrant 自架版本，因為速度最快"
           },
           {
             "value": "b",
@@ -1272,14 +1272,14 @@
           },
           {
             "value": "c",
-            "label": "Qdrant 自架版本，因為速度最快"
+            "label": "傳統 LIKE 搜尋配合 keyword filter，因為最簡單"
           },
           {
             "value": "d",
-            "label": "傳統 LIKE 搜尋配合 keyword filter，因為最簡單"
+            "label": "pgvector with Supabase，因為不用另裝服務、成本低"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "pgvector 是 PostgreSQL extension，可用 Supabase 直接用現有 DB，不用多付服務費也不用管基礎設施，最適合 Indie。Pinecone 免費方案限制大且要月費；Qdrant 自架要管 infra；傳統搜尋找不到語意相近的內容，不符合這課主軸。"
       }
     },
@@ -1587,22 +1587,22 @@
         "options": [
           {
             "value": "a",
-            "label": "MongoDB，因為是新服務、schema 可能會變"
+            "label": "Cassandra，因為可以水平擴展"
           },
           {
             "value": "b",
-            "label": "PostgreSQL，因為結構固定、需要 JOIN 查詢、ACID 保障"
-          },
-          {
-            "value": "c",
             "label": "Redis，因為要快速查詢"
           },
           {
+            "value": "c",
+            "label": "MongoDB，因為是新服務、schema 可能會變"
+          },
+          {
             "value": "d",
-            "label": "Cassandra，因為可以水平擴展"
+            "label": "PostgreSQL，因為結構固定、需要 JOIN 查詢、ACID 保障"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "這個場景符合選 SQL 的訊號：結構固定（user/order/payment）、需要複雜查詢 JOIN、需要 ACID transaction（金流敏感）。MongoDB 和 Cassandra 是在資料量超大或 schema 變動快時才用，Redis 是快取而不是主資料庫。"
       },
       "demos": [
@@ -1959,11 +1959,11 @@
         "options": [
           {
             "value": "a",
-            "label": "SQL LIKE 在百萬筆資料下需要全表掃描，速度太慢"
+            "label": "SQL LIKE 只能用在特定的資料庫引擎，換引擎就不能用"
           },
           {
             "value": "b",
-            "label": "SQL LIKE 無法自動處理打字錯誤和同義詞"
+            "label": "SQL LIKE 在百萬筆資料下需要全表掃描，速度太慢"
           },
           {
             "value": "c",
@@ -1971,10 +1971,10 @@
           },
           {
             "value": "d",
-            "label": "SQL LIKE 只能用在特定的資料庫引擎，換引擎就不能用"
+            "label": "SQL LIKE 無法自動處理打字錯誤和同義詞"
           }
         ],
-        "answer": "d",
+        "answer": "a",
         "explanation": "課程重點是 SQL LIKE 的五大痛點：(1)全表掃速度慢 (2)無法處理 typo (3)不能排序相關度 (4)不能加權 (5)不支援中文斷詞。SQL LIKE 本身在任何資料庫都能用，只是慢，不是「換引擎就不能用」。"
       }
     },
@@ -2031,22 +2031,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為很多公司備份了但從未真正測試還原，結果到了真正需要時才發現備份已經損壞或無法使用"
-          },
-          {
-            "value": "b",
             "label": "因為測試備份會消耗太多時間和成本，所以乾脆不備份"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "因為備份檔案的大小太大，測試時容易失敗"
+          },
+          {
+            "value": "c",
+            "label": "因為很多公司備份了但從未真正測試還原，結果到了真正需要時才發現備份已經損壞或無法使用"
           },
           {
             "value": "d",
             "label": "因為備份工具有很多種，測試時很難選擇正確的工具"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程強調業界鐵則：只有定期測試還原的備份才有用，很多公司3年沒測restore導致真正災難時備份無法用。測試備份是確保它真的能救命的唯一方法。"
       }
     },
@@ -2341,22 +2341,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Year 1 重點是學會寫 SQL 和基本概念，Year 2 重點是學會找出問題和優化效能"
-          },
-          {
-            "value": "b",
             "label": "Year 1 只需學 SQL，Year 2 才開始接觸資料庫架構"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "Year 1 和 Year 2 學的內容幾乎一樣，只是公司給的薪水不同"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "Year 1 要學會分散式系統，Year 2 才學基礎 SQL"
+          },
+          {
+            "value": "d",
+            "label": "Year 1 重點是學會寫 SQL 和基本概念，Year 2 重點是學會找出問題和優化效能"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "Year 1 的目標是『能寫業務 query』（掌握基礎），Year 2 的目標是『能調效能、不出問題』（從寫能跑進化到寫得好）。這是從能力上「從無到有」到「從有到優」的轉變。"
       },
       "demos": [

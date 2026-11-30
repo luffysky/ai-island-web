@@ -135,11 +135,11 @@
         "options": [
           {
             "value": "a",
-            "label": "直接告訴 AI 你想要的做法，讓它立刻開始寫程式"
+            "label": "自己想好一個方案，寫到一半卡住才問 AI 怎麼解決"
           },
           {
             "value": "b",
-            "label": "自己想好一個方案，寫到一半卡住才問 AI 怎麼解決"
+            "label": "直接告訴 AI 你想要的做法，讓它立刻開始寫程式"
           },
           {
             "value": "c",
@@ -211,11 +211,11 @@
         "options": [
           {
             "value": "a",
-            "label": "可以補全多行程式碼，並且會看整個檔案的 context 和編輯歷史來預測你下一步要做什麼"
+            "label": "補全速度比 VS Code 快 10 倍以上"
           },
           {
             "value": "b",
-            "label": "補全速度比 VS Code 快 10 倍以上"
+            "label": "不需要任何設定檔就能自動學習你的編碼風格"
           },
           {
             "value": "c",
@@ -223,10 +223,10 @@
           },
           {
             "value": "d",
-            "label": "不需要任何設定檔就能自動學習你的編碼風格"
+            "label": "可以補全多行程式碼，並且會看整個檔案的 context 和編輯歷史來預測你下一步要做什麼"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "課程明確指出 Tab Autocomplete 的特別之處是：不只補當前行、補多行，看整個檔案 context、看編輯歷史、預測多行編輯。其他選項課程沒有提及或是錯誤的。"
       }
     },
@@ -387,7 +387,7 @@
         "options": [
           {
             "value": "a",
-            "label": "直接用 Full Auto 模式，讓它自動改檔和跑指令，效率最高"
+            "label": "跳過 approval 設定，直接開始對話就好"
           },
           {
             "value": "b",
@@ -395,11 +395,11 @@
           },
           {
             "value": "c",
-            "label": "先用 Auto Edit 模式，改檔不問但跑指令會問"
+            "label": "直接用 Full Auto 模式，讓它自動改檔和跑指令，效率最高"
           },
           {
             "value": "d",
-            "label": "跳過 approval 設定，直接開始對話就好"
+            "label": "先用 Auto Edit 模式，改檔不問但跑指令會問"
           }
         ],
         "answer": "b",
@@ -459,22 +459,22 @@
         "options": [
           {
             "value": "a",
-            "label": "掌握 ReAct 迴圈的核心邏輯，這樣換任何終端 agent 都能快速上手"
-          },
-          {
-            "value": "b",
-            "label": "把所有 CLI 指令背起來，這樣才不會在實務中出錯"
-          },
-          {
-            "value": "c",
             "label": "優先學 Gemini CLI，因為它是 Google 官方最穩定的版本"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "記住 Gemini CLI 和 Antigravity 的所有差異，才能選對工具"
+          },
+          {
+            "value": "c",
+            "label": "把所有 CLI 指令背起來，這樣才不會在實務中出錯"
+          },
+          {
+            "value": "d",
+            "label": "掌握 ReAct 迴圈的核心邏輯，這樣換任何終端 agent 都能快速上手"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "課的最後明說：別花力氣背某個 CLI 的指令，因為工具每幾個月就洗牌。重點是理解「終端 agent = 給目標、它用 ReAct 自己動手」這個不變的核心邏輯，這樣無論 Gemini CLI、Antigravity 或其他工具怎麼改，你都能快速適應。"
       }
     },
@@ -539,18 +539,18 @@
           },
           {
             "value": "b",
-            "label": "把修改需求（例如「按鈕顏色改成綠色」）講給 AI，讓 AI 幫你改"
+            "label": "部署到 Netlify 後，在線上編輯器直接改顏色"
           },
           {
             "value": "c",
-            "label": "刪除原本的按鈕，重新寫一遍 HTML 和 CSS"
+            "label": "把修改需求（例如「按鈕顏色改成綠色」）講給 AI，讓 AI 幫你改"
           },
           {
             "value": "d",
-            "label": "部署到 Netlify 後，在線上編輯器直接改顏色"
+            "label": "刪除原本的按鈕，重新寫一遍 HTML 和 CSS"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "這堂課的核心是『Vibe Coding』——用講需求的方式讓 AI 寫 code 和迭代，而不是自己手改語法。課文明確示範『繼續用嘴改』、把修改需求告訴 AI 就行。"
       }
     },
@@ -627,22 +627,22 @@
         "options": [
           {
             "value": "a",
-            "label": "v0"
-          },
-          {
-            "value": "b",
-            "label": "Bolt"
-          },
-          {
-            "value": "c",
             "label": "Lovable"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "Windsurf"
+          },
+          {
+            "value": "c",
+            "label": "v0"
+          },
+          {
+            "value": "d",
+            "label": "Bolt"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "v0 的定位就是『設計師 / 工程師的 React UI 生成器』，輸出 Next.js + Tailwind + shadcn/ui 程式碼可直接下載融入現有專案。Bolt 適合快速 prototype、Lovable 適合非技術 founder 做 MVP、Windsurf 是 IDE agent，都不是產 UI 元件的最佳選擇。"
       }
     },
@@ -784,22 +784,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為 AI 的能力不足，無法理解任何指令"
-          },
-          {
-            "value": "b",
             "label": "因為 prompt 沒有清楚說明 What、Where、How 等架構規格，AI 就只能亂猜你要什麼"
           },
           {
+            "value": "b",
+            "label": "因為 AI 故意不配合，所以需要用魔咒才能召喚出對的程式"
+          },
+          {
             "value": "c",
-            "label": "因為好的 prompt 一定要超過 500 字才能讓 AI 理解"
+            "label": "因為 AI 的能力不足，無法理解任何指令"
           },
           {
             "value": "d",
-            "label": "因為 AI 故意不配合，所以需要用魔咒才能召喚出對的程式"
+            "label": "因為好的 prompt 一定要超過 500 字才能讓 AI 理解"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "課程核心是：prompt 不是「請求」而是「架構規格」。糟糕 prompt 會讓 AI 不知道用什麼框架、風格、認證方式，所以隨便寫一個；好 prompt 要包含六大元素（What、Where、How、Style、Don't、Verify），這樣 AI 才能精準交付。其他選項都是誤解。"
       },
       "demos": [
@@ -867,22 +867,22 @@
         "options": [
           {
             "value": "a",
-            "label": "只寫一個 CLAUDE.md，裡面包含所有規則，三個工具都會自動讀"
-          },
-          {
-            "value": "b",
-            "label": "分別寫 CLAUDE.md、.cursorrules 和 Skills 資料夾，內容互相對齊"
-          },
-          {
-            "value": "c",
             "label": "只寫 .cursorrules，因為它最通用，其他工具都認得"
           },
           {
-            "value": "d",
+            "value": "b",
+            "label": "只寫一個 CLAUDE.md，裡面包含所有規則，三個工具都會自動讀"
+          },
+          {
+            "value": "c",
             "label": "寫在專案的 README.md，然後每次啟動 AI 時手動複製貼上規則"
+          },
+          {
+            "value": "d",
+            "label": "分別寫 CLAUDE.md、.cursorrules 和 Skills 資料夾，內容互相對齊"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "課程明確說明三種檔案各自給不同工具用（Claude CLI 用 CLAUDE.md、Cursor IDE 用 .cursorrules、Claude Agent 用 Skills），2026 業界趨勢是三個都寫且內容互相對齊，這樣才能確保 AI 每次啟動都自動讀到一致的規範。"
       }
     },
@@ -951,15 +951,15 @@
           },
           {
             "value": "b",
-            "label": "因為 AI 看 code 會出錯，文檔可以避免 AI 理解錯誤"
+            "label": "因為寫文檔能加快開發速度，省去 code review 的時間"
           },
           {
             "value": "c",
-            "label": "因為公司規定要寫文檔，這樣事後能查驗"
+            "label": "因為 AI 看 code 會出錯，文檔可以避免 AI 理解錯誤"
           },
           {
             "value": "d",
-            "label": "因為寫文檔能加快開發速度，省去 code review 的時間"
+            "label": "因為公司規定要寫文檔，這樣事後能查驗"
           }
         ],
         "answer": "a",
@@ -1123,11 +1123,11 @@
         "options": [
           {
             "value": "a",
-            "label": "Claude 專門寫代碼、Codex 專門規劃設計，各司其職"
+            "label": "Claude 用來規劃和審查（思考力強），Codex 用來執行實作（執行力強），分工提高效率"
           },
           {
             "value": "b",
-            "label": "Claude 用來規劃和審查（思考力強），Codex 用來執行實作（執行力強），分工提高效率"
+            "label": "Claude 專門寫代碼、Codex 專門規劃設計，各司其職"
           },
           {
             "value": "c",
@@ -1138,7 +1138,7 @@
             "label": "Claude 負責前端、Codex 負責後端的技術分工"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "課程展示 Claude 在 Phase 1 做規劃產出 spec 和 design、Phase 3 做審查檢查品質，Codex 在 Phase 2 逐步執行 TODO 清單，體現了分工模式：高層思考用 Claude、細節實作用 Codex，最後再用 Claude 審查。這不是工具限制，而是發揮各自優勢的策略。"
       },
       "demos": [
@@ -1196,22 +1196,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為 schema、API、UI 三個部分太複雜，AI 寫不動"
+            "label": "因為先做 feature 再拆技術細節，AI 能更好地理解業務邏輯"
           },
           {
             "value": "b",
-            "label": "因為縱切能讓每個階段都有可驗收的完整 feature，不用等到最後才看到成果"
-          },
-          {
-            "value": "c",
             "label": "因為 feature 級別的拆解能減少 commit 次數，讓歷史更清晰"
           },
           {
+            "value": "c",
+            "label": "因為縱切能讓每個階段都有可驗收的完整 feature，不用等到最後才看到成果"
+          },
+          {
             "value": "d",
-            "label": "因為先做 feature 再拆技術細節，AI 能更好地理解業務邏輯"
+            "label": "因為 schema、API、UI 三個部分太複雜，AI 寫不動"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "課程強調「縱切而非橫切」的原則：橫切（所有 schema、再所有 API、再所有 UI）要等很久才能看到完整功能，縱切（一個 feature 從 schema 到 API 到 UI）每個階段都能 demo 和驗收。"
       },
       "demos": [
@@ -1582,22 +1582,22 @@
         "options": [
           {
             "value": "a",
-            "label": "直接相信 AI 給的修法、沒驗證就套上去，結果只是隱藏症狀而不是修根因"
-          },
-          {
-            "value": "b",
-            "label": "貼完錯誤訊息就等 AI 回應、沒有提供重現步驟和已試過的方案"
-          },
-          {
-            "value": "c",
             "label": "要求 AI 先直接改 code、跳過分析根因的步驟"
           },
           {
-            "value": "d",
+            "value": "b",
+            "label": "直接相信 AI 給的修法、沒驗證就套上去，結果只是隱藏症狀而不是修根因"
+          },
+          {
+            "value": "c",
             "label": "貼 console.log 太多、AI 讀不完會放棄分析"
+          },
+          {
+            "value": "d",
+            "label": "貼完錯誤訊息就等 AI 回應、沒有提供重現步驟和已試過的方案"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "課程強調「驗證很重要」—AI 的 fix 不一定對，必須理解『為什麼會是 null』而不是盲目加 null check。其他選項雖然也是常見錯誤，但課程把「相信 AI 修法、沒驗證」列為最危險的誤區，因為它會讓你陷入『修症狀、隱藏根因』的死循環。"
       },
       "demos": [
@@ -1688,7 +1688,7 @@
         "options": [
           {
             "value": "a",
-            "label": "因為另一個 AI 的模型版本更新、能力更強"
+            "label": "因為另一個 AI 會用更嚴格的 review 工具和 checklist"
           },
           {
             "value": "b",
@@ -1696,11 +1696,11 @@
           },
           {
             "value": "c",
-            "label": "因為另一個 AI 會用更嚴格的 review 工具和 checklist"
+            "label": "因為多個 AI 一起 review 能用集體智慧找出所有 bug"
           },
           {
             "value": "d",
-            "label": "因為多個 AI 一起 review 能用集體智慧找出所有 bug"
+            "label": "因為另一個 AI 的模型版本更新、能力更強"
           }
         ],
         "answer": "b",
@@ -1772,22 +1772,22 @@
         "options": [
           {
             "value": "a",
-            "label": "漸進式風險低、AI 讓漸進式變快，不是讓你能一次全改"
-          },
-          {
-            "value": "b",
             "label": "Big Bang 太危險，所以 AI 不支援 Big Bang 方式"
           },
           {
+            "value": "b",
+            "label": "AI 能完全取代人工判斷，所以用 AI 就可以直接 Big Bang"
+          },
+          {
             "value": "c",
-            "label": "漸進式花時間長，AI 能幫你縮短漸進式的時間，最終變成 Big Bang"
+            "label": "漸進式風險低、AI 讓漸進式變快，不是讓你能一次全改"
           },
           {
             "value": "d",
-            "label": "AI 能完全取代人工判斷，所以用 AI 就可以直接 Big Bang"
+            "label": "漸進式花時間長，AI 能幫你縮短漸進式的時間，最終變成 Big Bang"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程明確指出「業界 99% 建議漸進式。AI 讓漸進式變快—不是讓你能 Big Bang」。漸進式之所以比 Big Bang 更安全，是因為風險低、能逐步驗證，而 AI 的作用是加速這個過程，但不改變漸進式的本質。"
       }
     },
@@ -1948,22 +1948,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為前端工作比較簡單，DevOps 需要更高階的技能"
+            "label": "因為 AI 廠商優先投資前端工具，暫時沒有專注 DevOps"
           },
           {
             "value": "b",
-            "label": "因為前端有大量公開訓練資料、模式固定、可即時視覺驗證；DevOps 環境特定、錯誤影響大、訓練資料少"
+            "label": "因為前端工作比較簡單，DevOps 需要更高階的技能"
           },
           {
             "value": "c",
-            "label": "因為前端開發者比 DevOps 工程師多，所以前端工具發展更快"
+            "label": "因為前端有大量公開訓練資料、模式固定、可即時視覺驗證；DevOps 環境特定、錯誤影響大、訓練資料少"
           },
           {
             "value": "d",
-            "label": "因為 AI 廠商優先投資前端工具，暫時沒有專注 DevOps"
+            "label": "因為前端開發者比 DevOps 工程師多，所以前端工具發展更快"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "課程明確指出 AI 強的領域特徵是「訓練資料量大、模式固定、可即時驗證」（前端具備），而 DevOps 是「環境特定、錯誤影響面大、訓練資料相對少」，這是技術特性差異而非工作難度差異。"
       },
       "demos": [
@@ -2548,7 +2548,7 @@
         "options": [
           {
             "value": "a",
-            "label": "把 Express 改造成 Next.js 跟加新認證功能混在一個大 PR 裡，一次完成效率最高"
+            "label": "同時改造 Express 跟加功能沒關係，只要測試夠完整就能一起做"
           },
           {
             "value": "b",
@@ -2556,7 +2556,7 @@
           },
           {
             "value": "c",
-            "label": "同時改造 Express 跟加功能沒關係，只要測試夠完整就能一起做"
+            "label": "把 Express 改造成 Next.js 跟加新認證功能混在一個大 PR 裡，一次完成效率最高"
           },
           {
             "value": "d",
@@ -2681,7 +2681,7 @@
         "options": [
           {
             "value": "a",
-            "label": "因為 AI 寫的 code 你需要能看懂、review，而且當 AI 出錯時你得會 debug"
+            "label": "因為 AI 還不夠聰明，等 AI 更強大就可以完全依賴"
           },
           {
             "value": "b",
@@ -2689,14 +2689,14 @@
           },
           {
             "value": "c",
-            "label": "因為 AI 還不夠聰明，等 AI 更強大就可以完全依賴"
+            "label": "因為公司會要求員工會寫 code，不然會被開除"
           },
           {
             "value": "d",
-            "label": "因為公司會要求員工會寫 code，不然會被開除"
+            "label": "因為 AI 寫的 code 你需要能看懂、review，而且當 AI 出錯時你得會 debug"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "課程重點強調 AI review、debug、引導 AI 都需要你懂 code，不是說學 code 有道德高地，而是實務上根本做不了事。其他選項都偏離了課程核心的『能力』和『context』需求。"
       },
       "demos": [

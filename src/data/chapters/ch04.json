@@ -45,23 +45,23 @@
         "question": "想宣告「不會改變的常數」用哪個？",
         "options": [
           {
-            "label": "var",
+            "label": "static",
             "value": "a"
           },
           {
-            "label": "let",
+            "label": "const",
             "value": "b"
           },
           {
-            "label": "const",
+            "label": "var",
             "value": "c"
           },
           {
-            "label": "static",
+            "label": "let",
             "value": "d"
           }
         ],
-        "answer": "c",
+        "answer": "b",
         "explanation": "const = 常數（指向不變）、let = 可變區塊變數、var 舊式不推薦。"
       },
       "exercise": {
@@ -276,22 +276,22 @@
         "options": [
           {
             "value": "a",
-            "label": "== 是嚴格相等、會比較型別和值，=== 是寬鬆相等、會先做型別轉換"
+            "label": "== 和 === 在比較時完全相同，只是寫法不同而已"
           },
           {
             "value": "b",
-            "label": "=== 是嚴格相等、型別跟值都要一樣，== 會偷偷做型別轉換所以容易出 bug"
+            "label": "== 是嚴格相等、會比較型別和值，=== 是寬鬆相等、會先做型別轉換"
           },
           {
             "value": "c",
-            "label": "== 和 === 在比較時完全相同，只是寫法不同而已"
+            "label": "=== 是嚴格相等、型別跟值都要一樣，== 會偷偷做型別轉換所以容易出 bug"
           },
           {
             "value": "d",
             "label": "== 比較安全、應該永遠優先使用，=== 只在特殊情況才用"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "=== 是嚴格相等，不做型別轉換，最安全。== 會偷偷轉型別（例如 0 == \"\" 會是 true），所以容易造成 bug，這課特別強調要永遠用 ===。"
       },
       "demos": [
@@ -366,11 +366,11 @@
         "question": "想從 [1,2,3,4,5] 拿到 [2,4,6,8,10]、用哪個？",
         "options": [
           {
-            "label": "filter",
+            "label": "forEach",
             "value": "a"
           },
           {
-            "label": "reduce",
+            "label": "filter",
             "value": "b"
           },
           {
@@ -378,7 +378,7 @@
             "value": "c"
           },
           {
-            "label": "forEach",
+            "label": "reduce",
             "value": "d"
           }
         ],
@@ -525,22 +525,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用 Object，因為 Object 是最基本的資料結構"
+            "label": "用 Object，然後用 JSON.stringify 轉換成字符串存檔"
           },
           {
             "value": "b",
-            "label": "用 Map，因為 key 是數字、且需要頻繁新增刪除商品"
-          },
-          {
-            "value": "c",
             "label": "用 Set，因為 Set 比 Map 效能更好"
           },
           {
+            "value": "c",
+            "label": "用 Map，因為 key 是數字、且需要頻繁新增刪除商品"
+          },
+          {
             "value": "d",
-            "label": "用 Object，然後用 JSON.stringify 轉換成字符串存檔"
+            "label": "用 Object，因為 Object 是最基本的資料結構"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "Map 的 key 可以是任何型別（包括數字），Object 的 key 只能是字串或 Symbol；而且 Map 在頻繁新增刪除時效能更好。Object 適合結構固定的資料（如 user 物件），而「ID → 資料」的字典對應典型就用 Map。"
       }
     },
@@ -717,22 +717,22 @@
         "options": [
           {
             "value": "a",
-            "label": "1, 2, 3, 4"
-          },
-          {
-            "value": "b",
             "label": "1, 4, 3, 2"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "1, 4, 2, 3"
+          },
+          {
+            "value": "c",
+            "label": "1, 2, 3, 4"
           },
           {
             "value": "d",
             "label": "1, 3, 2, 4"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "同步程式碼（console.log(\"1\")、\"4\"）先跑完，再清 microtask queue（Promise.then = \"3\"），最後才跑 task queue（setTimeout = \"2\"）。Microtask 優先級永遠高過 macrotask，這是 event loop 的核心規則。"
       }
     },
@@ -785,22 +785,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Promise.all"
-          },
-          {
-            "value": "b",
             "label": "Promise.any"
           },
           {
+            "value": "b",
+            "label": "Promise.allSettled"
+          },
+          {
             "value": "c",
-            "label": "Promise.race"
+            "label": "Promise.all"
           },
           {
             "value": "d",
-            "label": "Promise.allSettled"
+            "label": "Promise.race"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "Promise.any 是「任一成功就回」，適合多重備援情況。Promise.all 要全部成功才行（缺一不可）、Promise.race 是誰最快就誰（包括失敗）、Promise.allSettled 是全部完成才回。"
       }
     },
@@ -942,7 +942,7 @@
         "options": [
           {
             "value": "a",
-            "label": "5 個，因為 querySelectorAll 回傳靜態快照，不會自動更新"
+            "label": "5 個，但如果改成用 getElementsByClassName 就會自動變成 6 個"
           },
           {
             "value": "b",
@@ -950,14 +950,14 @@
           },
           {
             "value": "c",
-            "label": "5 個，但如果改成用 getElementsByClassName 就會自動變成 6 個"
+            "label": "無法確定，要看新增的元素在哪個位置"
           },
           {
             "value": "d",
-            "label": "無法確定，要看新增的元素在哪個位置"
+            "label": "5 個，因為 querySelectorAll 回傳靜態快照，不會自動更新"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "querySelectorAll 回傳的 NodeList 是「靜態快照」，拍下呼叫時的狀況就不再改變；相對的 getElementsByClassName 才是「動態 live」會隨 DOM 同步。這是兩者最重要的差異。"
       }
     },
@@ -1107,22 +1107,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用 localStorage 存 token，這樣 JS 隨時都能讀到"
+            "label": "直接寫在 HTML 的 data 屬性，這樣最簡單"
           },
           {
             "value": "b",
-            "label": "用 httpOnly cookie 存 token，讓 server 自動帶上、JS 讀不到"
-          },
-          {
-            "value": "c",
             "label": "用 sessionStorage 存 token，分頁關閉就自動刪除"
           },
           {
+            "value": "c",
+            "label": "用 localStorage 存 token，這樣 JS 隨時都能讀到"
+          },
+          {
             "value": "d",
-            "label": "直接寫在 HTML 的 data 屬性，這樣最簡單"
+            "label": "用 httpOnly cookie 存 token，讓 server 自動帶上、JS 讀不到"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "httpOnly cookie 是存 token 的正確方法，因為 JS 讀不到（防 XSS 攻擊），且會自動跟著 HTTP 請求發送給 server。localStorage 存 token 會被任何 XSS 漏洞盜走，sessionStorage 雖然會自動刪除但仍可被 XSS 讀取。"
       }
     },
@@ -1175,7 +1175,7 @@
           },
           {
             "value": "b",
-            "label": "用 Service Worker 攔截計算請求，在背景完成計算"
+            "label": "改用 SharedWorker 這樣多個分頁可以共用計算結果"
           },
           {
             "value": "c",
@@ -1183,7 +1183,7 @@
           },
           {
             "value": "d",
-            "label": "改用 SharedWorker 這樣多個分頁可以共用計算結果"
+            "label": "用 Service Worker 攔截計算請求，在背景完成計算"
           }
         ],
         "answer": "a",
@@ -1367,11 +1367,11 @@
         "options": [
           {
             "value": "a",
-            "label": "把常見問題的最佳解法套路整理成可重複使用的方案，讓寫 code 時自然套用、別人也看得懂"
+            "label": "強制所有 code 都要用設計模式，這樣才算是好的程式設計"
           },
           {
             "value": "b",
-            "label": "強制所有 code 都要用設計模式，這樣才算是好的程式設計"
+            "label": "只有大公司和資深工程師才需要知道設計模式"
           },
           {
             "value": "c",
@@ -1379,10 +1379,10 @@
           },
           {
             "value": "d",
-            "label": "只有大公司和資深工程師才需要知道設計模式"
+            "label": "把常見問題的最佳解法套路整理成可重複使用的方案，讓寫 code 時自然套用、別人也看得懂"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "課程開頭明確說明『設計模式 = 老一輩工程師整理出的常見問題解法套路』，價值在於『不是為設計而設計、而是看懂後在寫 code 時自然會用』。強調的是實戰應用和理解他人代碼，而非盲目套用或只有菁英才用。"
       }
     },
@@ -1435,22 +1435,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用 debounce，因為只需要在使用者「停止打字」後才打 API"
-          },
-          {
-            "value": "b",
             "label": "用 throttle，因為要保證每 100ms 執行一次 API 呼叫"
           },
           {
+            "value": "b",
+            "label": "用 debounce，因為只需要在使用者「停止打字」後才打 API"
+          },
+          {
             "value": "c",
-            "label": "用 memoize，因為搜尋結果會重複，可以直接用快取"
+            "label": "用 Performance API，因為要測量 API 回應時間"
           },
           {
             "value": "d",
-            "label": "用 Performance API，因為要測量 API 回應時間"
+            "label": "用 memoize，因為搜尋結果會重複，可以直接用快取"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "debounce 適合「最後一次才有效」的場景，搜尋框正是——使用者連續輸入時，等他停手（300ms 沒新輸入）才一次發 API。throttle 則用在 scroll/mousemove 這種「固定間隔持續跑」的場景。"
       }
     },
@@ -1575,22 +1575,22 @@
         "options": [
           {
             "value": "a",
-            "label": "70% 寫單元測試、20% 整合測試、10% E2E，因為下層測試快又便宜"
+            "label": "只寫整合測試就夠了，單元和 E2E 都容易浪費時間"
           },
           {
             "value": "b",
-            "label": "50% 寫 E2E、30% 整合測試、20% 單元測試，才能涵蓋完整使用者流程"
-          },
-          {
-            "value": "c",
             "label": "100% 寫 E2E 測試最保險，可以一次測完整個系統"
           },
           {
+            "value": "c",
+            "label": "50% 寫 E2E、30% 整合測試、20% 單元測試，才能涵蓋完整使用者流程"
+          },
+          {
             "value": "d",
-            "label": "只寫整合測試就夠了，單元和 E2E 都容易浪費時間"
+            "label": "70% 寫單元測試、20% 整合測試、10% E2E，因為下層測試快又便宜"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "測試金字塔的核心是「底層測得越多越好（快、便宜），頂層精選關鍵流程（慢、貴）」。單元測試占 70% 可以快速檢查邊角案例，不要 100% E2E 因為既慢又不穩定。"
       }
     },

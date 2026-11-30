@@ -160,22 +160,22 @@
         "options": [
           {
             "value": "a",
-            "label": "你沒先給 AI 一張含『動機/弱點/想要 vs 需要』的角色卡，它每次只能即興、前後不一致"
-          },
-          {
-            "value": "b",
             "label": "AI 模型太舊、換一個更貴的就會好"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "字數太少，寫到 3000 字以上就會一致"
+          },
+          {
+            "value": "c",
+            "label": "你沒先給 AI 一張含『動機/弱點/想要 vs 需要』的角色卡，它每次只能即興、前後不一致"
           },
           {
             "value": "d",
             "label": "因為你用了繁體中文，AI 對中文角色掌握較差"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "一致性來自你事先定義的角色卡（尤其動機與弱點）。沒有共同參照，AI 每次生成都在重新即興，角色個性自然飄。把角色卡貼進每個 prompt，是解決「角色走鐘」最有效的方法——這是你的工作，不是換模型能解決的。"
       },
       "demos": [
@@ -343,15 +343,15 @@
           },
           {
             "value": "b",
-            "label": "Phase 2 把 prompt 寫得越長越好"
+            "label": "Phase 4 用 AI 自動檢查錯字"
           },
           {
             "value": "c",
-            "label": "換更貴的 AI 模型來生初稿"
+            "label": "Phase 2 把 prompt 寫得越長越好"
           },
           {
             "value": "d",
-            "label": "Phase 4 用 AI 自動檢查錯字"
+            "label": "換更貴的 AI 模型來生初稿"
           }
         ],
         "answer": "a",
@@ -428,7 +428,7 @@
         "options": [
           {
             "value": "a",
-            "label": "AI 是加速器不是提款機：它讓你一稿多用、產得更快更穩，但變現仍要靠觀點與長期累積"
+            "label": "只要內容用 AI 產得夠多，流量和收入自然就會來"
           },
           {
             "value": "b",
@@ -436,14 +436,14 @@
           },
           {
             "value": "c",
-            "label": "只要內容用 AI 產得夠多，流量和收入自然就會來"
+            "label": "AI 是加速器不是提款機：它讓你一稿多用、產得更快更穩，但變現仍要靠觀點與長期累積"
           },
           {
             "value": "d",
             "label": "AI 能自動幫你把內容變現，你只要按生成就好"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "AI 的真正價值是「加速產出、放大分發（一稿多用）」，但收入來自你的獨特觀點、讀者信任與持續累積——這些 AI 給不了。任何『學 AI 就能快速致富』的說法都是行銷話術，不是這課要教你的。"
       },
       "demos": [
@@ -525,22 +525,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Context——沒告訴 AI 你是誰、讀者是誰、他們在乎什麼，AI 只能給安全的泛泛答案"
-          },
-          {
-            "value": "b",
             "label": "Polish——沒要求用 Markdown 格式"
           },
           {
+            "value": "b",
+            "label": "Context——沒告訴 AI 你是誰、讀者是誰、他們在乎什麼，AI 只能給安全的泛泛答案"
+          },
+          {
             "value": "c",
-            "label": "沒有做滿 5 輪 iterative 修改"
+            "label": "沒有指定字型和顏色"
           },
           {
             "value": "d",
-            "label": "沒有指定字型和顏色"
+            "label": "沒有做滿 5 輪 iterative 修改"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "產出泛泛，最常見主因是缺 Context：沒給對象與痛點，AI 無法針對特定讀者調整深度和方向，只能寫「對誰都成立＝對誰都無感」的安全內容。先補好 Context 和 Specifics，品質立刻不同。"
       },
       "demos": [

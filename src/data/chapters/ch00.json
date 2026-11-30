@@ -218,22 +218,22 @@
         "options": [
           {
             "value": "a",
-            "label": "git add . → git commit -m \"說明\" → git push"
-          },
-          {
-            "value": "b",
             "label": "git push → git add . → git commit -m \"說明\""
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "git commit -m \"說明\" → git add . → git push"
+          },
+          {
+            "value": "c",
+            "label": "git add . → git commit -m \"說明\" → git push"
           },
           {
             "value": "d",
             "label": "git push → git commit -m \"說明\" → git add ."
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "正確流程是：先用 git add . 把改動加進待 commit 區、再用 git commit -m 確認改動並寫說明、最後 git push 推到 GitHub。其他順序會因為還沒 commit 或還沒 add 而失敗。"
       },
       "demos": [
@@ -395,22 +395,22 @@
         "options": [
           {
             "value": "a",
-            "label": "AI 模型本身不夠聰明，一定要付費升級到付費版才能得到好答案"
-          },
-          {
-            "value": "b",
             "label": "問題太模糊，需要用「角色+場景+目標」、貼具體 code、要求 step-by-step 解釋來改善"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "因為免費版有使用次數限制，所以答得不好，應該馬上辦理 Plus 方案"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "AI 助手不適合初學者用，應該等程度進階了再開始用 AI 學程式"
+          },
+          {
+            "value": "d",
+            "label": "AI 模型本身不夠聰明，一定要付費升級到付費版才能得到好答案"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "課程明確指出「AI 答得很爛 → 多半是問題太模糊」，並教了「問好問題 3 招」來解決，而不是換工具或付費。這是本課的核心重點——學會問問題比選哪個 AI 工具更重要。"
       },
       "demos": [

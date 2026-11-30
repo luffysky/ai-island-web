@@ -97,22 +97,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Kotlin + KMP，因為 Kotlin 是 Google 官方推薦"
-          },
-          {
-            "value": "b",
             "label": "Dart + Flutter，因為 Flutter 已是成熟的跨平台方案，能覆蓋全平台"
           },
           {
+            "value": "b",
+            "label": "Kotlin + KMP，因為 Kotlin 是 Google 官方推薦"
+          },
+          {
             "value": "c",
-            "label": "React Native，因為它的競爭力最強"
+            "label": "同時學 Kotlin 和 Dart，這樣最靈活"
           },
           {
             "value": "d",
-            "label": "同時學 Kotlin 和 Dart，這樣最靈活"
+            "label": "React Native，因為它的競爭力最強"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "課程明確指出想「全平台（Web + Mobile + Desktop）」應選 Flutter，而 Dart + Flutter 是成熟的跨平台方案；同時學兩個語言是浪費時間（心法提到）；React Native 則是給已會 React 的人的替代方案。"
       },
       "demos": [
@@ -427,18 +427,18 @@
           },
           {
             "value": "b",
-            "label": "StatefulWidget，因為它能夠保存和更新狀態"
+            "label": "Scaffold，因為它提供了按鈕功能"
           },
           {
             "value": "c",
-            "label": "MaterialApp，因為它是所有 App 的基礎"
+            "label": "StatefulWidget，因為它能夠保存和更新狀態"
           },
           {
             "value": "d",
-            "label": "Scaffold，因為它提供了按鈕功能"
+            "label": "MaterialApp，因為它是所有 App 的基礎"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "StatefulWidget 能夠保存可變的狀態（state），並透過 setState() 更新 UI。StatelessWidget 則無法保存狀態，只能顯示固定內容；MaterialApp 和 Scaffold 是容器元件，不負責狀態管理。"
       }
     },
@@ -523,7 +523,7 @@
           },
           {
             "value": "b",
-            "label": "在 ViewModel 裡用 viewModelScope.launch 執行任務，存資料到 StateFlow 供 UI 訂閱"
+            "label": "直接在 main thread 呼叫 fetchUser()，使用 delay() 等待結果就不會卡畫面"
           },
           {
             "value": "c",
@@ -531,10 +531,10 @@
           },
           {
             "value": "d",
-            "label": "直接在 main thread 呼叫 fetchUser()，使用 delay() 等待結果就不會卡畫面"
+            "label": "在 ViewModel 裡用 viewModelScope.launch 執行任務，存資料到 StateFlow 供 UI 訂閱"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "viewModelScope 會自動在 ViewModel 銷毀時取消任務，避免記憶體洩漏；StateFlow 適合存 UI 狀態並讓 Compose 訂閱。GlobalScope 不建議（無自動清理）、Thread 已過時、直接呼叫會卡 UI（除非有 suspend 才是非阻塞）。"
       }
     },
@@ -619,18 +619,18 @@
           },
           {
             "value": "b",
-            "label": "使用 ViewModel 搭配 StateFlow，在 Composable 中用 collectAsState() 訂閱狀態變化"
-          },
-          {
-            "value": "c",
             "label": "直接在 Composable 的參數中傳遞 MutableState 物件"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "把所有狀態都存在全域變數，讓所有 Composable 共享存取"
+          },
+          {
+            "value": "d",
+            "label": "使用 ViewModel 搭配 StateFlow，在 Composable 中用 collectAsState() 訂閱狀態變化"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "課程強調 ViewModel + StateFlow + collectAsState 是黃金組合，用來管理和共享複雜的應用狀態。而 remember 只適合單一 Composable 的本地狀態，全域變數和直接傳遞 MutableState 都不是最佳實踐。"
       },
       "demos": [
@@ -760,7 +760,7 @@
         "options": [
           {
             "value": "a",
-            "label": "使用 Riverpod 的 StateProvider，在 ConsumerWidget 中用 ref.watch() 監聽狀態變化"
+            "label": "使用 late 修飾符宣告計數器變數，確保初始化後才能使用"
           },
           {
             "value": "b",
@@ -768,14 +768,14 @@
           },
           {
             "value": "c",
-            "label": "使用 late 修飾符宣告計數器變數，確保初始化後才能使用"
+            "label": "使用 Riverpod 的 StateProvider，在 ConsumerWidget 中用 ref.watch() 監聽狀態變化"
           },
           {
             "value": "d",
             "label": "使用 Null safety 的可空型別 int? count，在需要時檢查是否為 null"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "這堂課推薦 Riverpod 作為現代的狀態管理方案，StateProvider 用來管理簡單的狀態，ConsumerWidget 搭配 ref.watch() 可以自動監聽狀態變化並重新構建。其他選項要嘛是各自為政（無法共享），要嘛把 Null safety 和 late 當成狀態管理工具（完全是不同的概念）。"
       }
     }

@@ -78,22 +78,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Node.js 可以讀寫檔案、開 server，瀏覽器 JS 因為 sandbox 限制不能；但兩者都是相同的 JavaScript 語言"
-          },
-          {
-            "value": "b",
             "label": "Node.js 用的是完全不同的編程語言，瀏覽器 JS 才是真正的 JavaScript"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "Node.js 能存取 DOM、window、document，瀏覽器 JS 則沒有這些"
+          },
+          {
+            "value": "c",
+            "label": "Node.js 可以讀寫檔案、開 server，瀏覽器 JS 因為 sandbox 限制不能；但兩者都是相同的 JavaScript 語言"
           },
           {
             "value": "d",
             "label": "Node.js 比瀏覽器 JS 快 10 倍，所以後端務必要用 Node"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "Node.js 把 V8 引擎搬到伺服器上，語法仍是 JavaScript，但 API 不同。Node 有檔案系統（fs）、HTTP 模組等系統資源，瀏覽器 JS 則有 DOM / window 但被 sandbox 限制，這正是兩者設計差異的核心。"
       }
     },
@@ -162,11 +162,11 @@
         "options": [
           {
             "value": "a",
-            "label": "因為直接安裝會很慢，版本管理工具可以加快下載速度"
+            "label": "因為直接安裝會佔用太多硬碟空間"
           },
           {
             "value": "b",
-            "label": "因為不同專案可能需要不同 Node 版本，版本管理工具可以快速切換，避免重複安裝的麻煩"
+            "label": "因為直接安裝會很慢，版本管理工具可以加快下載速度"
           },
           {
             "value": "c",
@@ -174,10 +174,10 @@
           },
           {
             "value": "d",
-            "label": "因為直接安裝會佔用太多硬碟空間"
+            "label": "因為不同專案可能需要不同 Node 版本，版本管理工具可以快速切換，避免重複安裝的麻煩"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "課程開頭就說『Node 版本更新快、不同專案要不同版本』，這正是版本管理工具的核心價值—讓你輕鬆在多個版本間切換。直接安裝的話，換版本就很痛苦。"
       }
     },
@@ -330,7 +330,7 @@
         "options": [
           {
             "value": "a",
-            "label": "`dependencies` 是正式上線用的套件，`devDependencies` 只在開發時需要"
+            "label": "`dependencies` 是免費的，`devDependencies` 需要付費使用"
           },
           {
             "value": "b",
@@ -338,14 +338,14 @@
           },
           {
             "value": "c",
-            "label": "`dependencies` 一定要用 npm 裝，`devDependencies` 可以手動複製"
+            "label": "`dependencies` 是正式上線用的套件，`devDependencies` 只在開發時需要"
           },
           {
             "value": "d",
-            "label": "`dependencies` 是免費的，`devDependencies` 需要付費使用"
+            "label": "`dependencies` 一定要用 npm 裝，`devDependencies` 可以手動複製"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程明確說 `dependencies` 用於 production，`devDependencies` 用於開發（如測試工具、型別定義），上線時只打包 `dependencies`。其他選項都是似是而非的錯誤觀念。"
       }
     },
@@ -461,11 +461,11 @@
         "options": [
           {
             "value": "a",
-            "label": "pnpm，因為速度快、省硬碟、命令跟 npm 幾乎一樣"
+            "label": "npm，因為它內建在 Node 裡，不用額外安裝"
           },
           {
             "value": "b",
-            "label": "npm，因為它內建在 Node 裡，不用額外安裝"
+            "label": "yarn，因為它是 Facebook 做的，最穩定可靠"
           },
           {
             "value": "c",
@@ -473,10 +473,10 @@
           },
           {
             "value": "d",
-            "label": "yarn，因為它是 Facebook 做的，最穩定可靠"
+            "label": "pnpm，因為速度快、省硬碟、命令跟 npm 幾乎一樣"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "課程明確推薦 2026 新專案用 pnpm：速度快（比 npm 快 2-3x）、硬碟省 70%、命令相同容易上手。雖然 bun 很快，但生態還在追趕、生產案例少；npm 雖然內建但較慢；yarn 已被 pnpm 超車。"
       },
       "demos": [
@@ -616,11 +616,11 @@
           },
           {
             "value": "c",
-            "label": "不需要寫任何設定檔，開箱即用"
+            "label": "可以完全取代 JavaScript，不用再學 JS"
           },
           {
             "value": "d",
-            "label": "可以完全取代 JavaScript，不用再學 JS"
+            "label": "不需要寫任何設定檔，開箱即用"
           }
         ],
         "answer": "a",
@@ -714,22 +714,22 @@
         "options": [
           {
             "value": "a",
-            "label": "把三個 await 改成 callback，用 Callback Hell 的方式並行"
+            "label": "把 async function 改回 Promise.then 鏈"
           },
           {
             "value": "b",
-            "label": "用 Promise.all 把三個 Promise 一起 await，讓它們並行執行"
+            "label": "把三個 await 改成 callback，用 Callback Hell 的方式並行"
           },
           {
             "value": "c",
-            "label": "把 async function 改回 Promise.then 鏈"
+            "label": "用 Promise.all 把三個 Promise 一起 await，讓它們並行執行"
           },
           {
             "value": "d",
             "label": "在 try-catch 外面加更多 await，確保每個都完全執行完"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "單純依序 await 會讓每個 API 等上一個完成才開始（串行），改用 Promise.all([...]) 能讓三個同時發出去（並行），大幅縮短總時間。這是 async/await 優化並發的核心技巧。"
       },
       "playgrounds": [
@@ -888,7 +888,7 @@
         "options": [
           {
             "value": "a",
-            "label": "Express，因為它是最成熟的框架"
+            "label": "NestJS，因為它有最完整的企業級架構"
           },
           {
             "value": "b",
@@ -896,11 +896,11 @@
           },
           {
             "value": "c",
-            "label": "Fastify，因為它內建 schema 驗證"
+            "label": "Express，因為它是最成熟的框架"
           },
           {
             "value": "d",
-            "label": "NestJS，因為它有最完整的企業級架構"
+            "label": "Fastify，因為它內建 schema 驗證"
           }
         ],
         "answer": "b",
@@ -1123,7 +1123,7 @@
         "options": [
           {
             "value": "a",
-            "label": "可以同時做資料驗證和自動型別推導，不用寫兩份型別定義"
+            "label": "完全取代 TypeScript，使程式碼更簡潔"
           },
           {
             "value": "b",
@@ -1135,10 +1135,10 @@
           },
           {
             "value": "d",
-            "label": "完全取代 TypeScript，使程式碼更簡潔"
+            "label": "可以同時做資料驗證和自動型別推導，不用寫兩份型別定義"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "Zod 的核心價值是一份 schema 既能驗證執行時資料，又能透過 z.infer 自動推導型別，避免重複定義。其他選項都誤解或誇大了 Zod 的角色—它是驗證 library，不是型別系統的替代品。"
       },
       "playgrounds": [
@@ -1316,22 +1316,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Node 內建 WebSocket"
-          },
-          {
-            "value": "b",
-            "label": "ws 套件"
-          },
-          {
-            "value": "c",
             "label": "Socket.io"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "Hono WebSocket"
+          },
+          {
+            "value": "c",
+            "label": "ws 套件"
+          },
+          {
+            "value": "d",
+            "label": "Node 內建 WebSocket"
           }
         ],
-        "answer": "c",
+        "answer": "a",
         "explanation": "Socket.io 具備房間(聊天室)、自動重連、跨瀏覽器支援等完整生態，最適合聊天應用。ws 太輕量、Node 內建只適合簡單需求、Hono 是 Edge 環境用的。"
       },
       "demos": [
@@ -1418,11 +1418,11 @@
         "options": [
           {
             "value": "a",
-            "label": "可以讓使用者立刻收到 API 回應，不用等待耗時任務完成；同時 Worker 可以在背景自動重試失敗的工作"
+            "label": "Queue 系統比直接執行程式碼執行速度快 10 倍以上"
           },
           {
             "value": "b",
-            "label": "Queue 系統比直接執行程式碼執行速度快 10 倍以上"
+            "label": "可以讓使用者立刻收到 API 回應，不用等待耗時任務完成；同時 Worker 可以在背景自動重試失敗的工作"
           },
           {
             "value": "c",
@@ -1433,7 +1433,7 @@
             "label": "只有使用 Queue 才能在 Node.js 裡使用非同步的 async/await 語法"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "課程的核心目的是解決「慢 task 擋住使用者回應」的問題。用 Queue 把任務丟到背景，API 立刻回應；Worker 慢慢處理並自動重試，這正是 BullMQ 的價值。其他選項都是課程沒提到或錯誤的說法。"
       },
       "demos": [
@@ -1524,22 +1524,22 @@
         "options": [
           {
             "value": "a",
-            "label": "直接向資料庫查詢，然後把結果存到 Redis 裡"
-          },
-          {
-            "value": "b",
             "label": "向資料庫查詢，但不需要存到 Redis（因為已經查過了）"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "放棄這次查詢，告訴使用者資料不存在"
+          },
+          {
+            "value": "c",
+            "label": "直接向資料庫查詢，然後把結果存到 Redis 裡"
           },
           {
             "value": "d",
             "label": "重新檢查 Redis，直到找到資料為止"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "Cache-Aside Pattern 的核心邏輯就是：查不到 cache 時，從 DB 撈資料，然後寫回 cache 供下次使用。這樣下次同樣查詢就能直接從 Redis 取得，達到加速效果。"
       },
       "demos": [
@@ -1630,22 +1630,22 @@
         "options": [
           {
             "value": "a",
-            "label": "速度快 10 倍、Vite 生態整合、TypeScript 友善"
-          },
-          {
-            "value": "b",
-            "label": "可以用於生產環境、支援更多瀏覽器測試"
-          },
-          {
-            "value": "c",
             "label": "不需要設定檔案、自動偵測所有測試"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "內建 Mock 功能比 Jest 更強大、覆蓋率分析更快"
+          },
+          {
+            "value": "c",
+            "label": "速度快 10 倍、Vite 生態整合、TypeScript 友善"
+          },
+          {
+            "value": "d",
+            "label": "可以用於生產環境、支援更多瀏覽器測試"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程開頭明確提到 Vitest 是 2026 年的測試主流，優勢就是「比 Jest 快 10x、Vite 生態、TS 友善」三大特點。其他選項都超出課程內容或不符合主要亮點。"
       },
       "playgrounds": [
@@ -1714,7 +1714,7 @@
         "options": [
           {
             "value": "a",
-            "label": "Pino 會自動修復 bug，不用手動 debug"
+            "label": "Pino 比 console.log 快 100 倍，應用會跑得更快"
           },
           {
             "value": "b",
@@ -1722,7 +1722,7 @@
           },
           {
             "value": "c",
-            "label": "Pino 比 console.log 快 100 倍，應用會跑得更快"
+            "label": "Pino 會自動修復 bug，不用手動 debug"
           },
           {
             "value": "d",
@@ -1798,22 +1798,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Vercel Serverless Functions，因為它最便宜"
-          },
-          {
-            "value": "b",
             "label": "Railway，用 docker-compose 定義完整 stack，一鍵啟動所有 service"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "自己寫 Dockerfile，部署到 AWS EC2"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "Vercel + 外部 PostgreSQL，因為 Vercel 支援長連線"
+          },
+          {
+            "value": "d",
+            "label": "Vercel Serverless Functions，因為它最便宜"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "Railway 最適合這類需求：一鍵整合 PostgreSQL、Redis、多個 worker 的完整 stack。Vercel 是 Serverless 架構，有 10-60 秒 timeout 限制，不適合背景任務和長連線；自己管 EC2 則失去 Indie maker 的簡便性。"
       },
       "demos": [

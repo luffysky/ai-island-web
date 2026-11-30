@@ -562,7 +562,7 @@
         "options": [
           {
             "value": "a",
-            "label": "RESTful，因為它最常見、大多數後端都支持"
+            "label": "三個都可以，沒有明顯差別"
           },
           {
             "value": "b",
@@ -570,11 +570,11 @@
           },
           {
             "value": "c",
-            "label": "JSON-RPC，因為它適合所有內部通訊需求"
+            "label": "RESTful，因為它最常見、大多數後端都支持"
           },
           {
             "value": "d",
-            "label": "三個都可以，沒有明顯差別"
+            "label": "JSON-RPC，因為它適合所有內部通訊需求"
           }
         ],
         "answer": "b",
@@ -758,7 +758,7 @@
           },
           {
             "value": "b",
-            "label": "數字精度遺失，變成 9007199254740992"
+            "label": "數字自動轉成科學記號保存"
           },
           {
             "value": "c",
@@ -766,10 +766,10 @@
           },
           {
             "value": "d",
-            "label": "數字自動轉成科學記號保存"
+            "label": "數字精度遺失，變成 9007199254740992"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "JSON 的 number 用 IEEE 754 雙精度浮點表示，安全整數上限是 2^53 - 1 = 9007199254740991，超過這個範圍就會精度遺失。9007199254740993 超過上限，所以會被四捨五入成 9007199254740992。解法是把大數字存成字串。"
       }
     },
@@ -805,22 +805,22 @@
         "options": [
           {
             "value": "a",
-            "label": "系統每秒處理 5,000 個請求，API 回應資料量中等"
+            "label": "IoT 裝置網路流量有限，每 byte 都要省"
           },
           {
             "value": "b",
-            "label": "系統每秒處理 50,000 個請求，需要極致效能"
-          },
-          {
-            "value": "c",
             "label": "需要在不同服務間演進資料格式，容忍度低"
           },
           {
+            "value": "c",
+            "label": "系統每秒處理 50,000 個請求，需要極致效能"
+          },
+          {
             "value": "d",
-            "label": "IoT 裝置網路流量有限，每 byte 都要省"
+            "label": "系統每秒處理 5,000 個請求，API 回應資料量中等"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "課程明確說「JSON 撐到 100k QPS 不是問題」、「99% 場景用 JSON 就好」。5,000 QPS 的中等流量場景完全在 JSON 的舒適區，不需要為了效能過早優化。其他三個選項都是課程提到的「應該換」的場景（高 QPS、需要 schema 演進、流量寶貴）。"
       },
       "demos": [
@@ -1284,18 +1284,18 @@
           },
           {
             "value": "b",
-            "label": "JSON5 或 YAML，因為都支援註解和尾逗號"
+            "label": "TOML，因為 Node.js 最推薦用這個"
           },
           {
             "value": "c",
-            "label": "JSONC，因為 VS Code 預設支援"
+            "label": "JSON5 或 YAML，因為都支援註解和尾逗號"
           },
           {
             "value": "d",
-            "label": "TOML，因為 Node.js 最推薦用這個"
+            "label": "JSONC，因為 VS Code 預設支援"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "JSON5 和 YAML 都支援註解和尾逗號，是給人手寫設定檔用的。純 JSON 不支援這兩個，JSONC 只支援註解和尾逗號但不支援 key 無引號，TOML 雖然好用但不是 Node.js 的預設選擇。"
       }
     },
@@ -1460,18 +1460,18 @@
           },
           {
             "value": "b",
-            "label": "REST 會傳整個使用者物件，GraphQL 讓前端指定只要名字和信箱"
+            "label": "兩者都會傳整個使用者物件，不管前端要不要"
           },
           {
             "value": "c",
-            "label": "兩者都會傳整個使用者物件，不管前端要不要"
+            "label": "REST 會傳整個使用者物件，GraphQL 讓前端指定只要名字和信箱"
           },
           {
             "value": "d",
             "label": "GraphQL 需要發兩個請求才能拿到名字和信箱"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "REST 的特性是伺服器定義固定的回傳結構，前端沒辦法選擇，所以會收到整包資料。GraphQL 的核心優勢就是前端可以自己決定需要哪些欄位，伺服器只回傳你要的部分。"
       }
     },
@@ -1644,18 +1644,18 @@
           },
           {
             "value": "b",
-            "label": "刪除 localStorage 的 token，但因為 JWT 無法撤銷，所以要用 refresh token 機制或 blacklist 來真正撤銷"
+            "label": "要求使用者重新設定密碼，才能讓舊 token 失效"
           },
           {
             "value": "c",
-            "label": "要求使用者重新設定密碼，才能讓舊 token 失效"
+            "label": "刪除 localStorage 的 token，但因為 JWT 無法撤銷，所以要用 refresh token 機制或 blacklist 來真正撤銷"
           },
           {
             "value": "d",
             "label": "改變 SECRET，所有 token 就自動失效了"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "JWT 的重大陷阱是「簽出去就無法收回」，只刪前端 token 是假登出，後端仍會接受舊 token 直到過期。真正做法要配合 refresh token 短期化或維護 blacklist。改 SECRET 會影響所有合法使用者，不是好方案。"
       }
     },

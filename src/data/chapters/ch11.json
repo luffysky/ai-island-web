@@ -266,11 +266,11 @@
           },
           {
             "value": "c",
-            "label": "Expo 支援的元件比 React Native 多很多，功能更全面"
+            "label": "Expo 是免費的，React Native 需要付費購買"
           },
           {
             "value": "d",
-            "label": "Expo 是免費的，React Native 需要付費購買"
+            "label": "Expo 支援的元件比 React Native 多很多，功能更全面"
           }
         ],
         "answer": "a",
@@ -326,22 +326,22 @@
         "options": [
           {
             "value": "a",
-            "label": "在 app/ 資料夾下建立 [id].tsx 檔案，用 useLocalSearchParams() 取得 id 參數"
-          },
-          {
-            "value": "b",
             "label": "在 app/user/ 資料夾下建立 [id].tsx 檔案，用 useLocalSearchParams() 取得 id 參數"
           },
           {
+            "value": "b",
+            "label": "在 app/user/ 資料夾下建立 index.tsx，在 Stack 設定裡手動新增路由規則"
+          },
+          {
             "value": "c",
-            "label": "在 app/ 資料夾下建立 user/123.tsx 檔案，直接寫死使用者 ID"
+            "label": "在 app/ 資料夾下建立 [id].tsx 檔案，用 useLocalSearchParams() 取得 id 參數"
           },
           {
             "value": "d",
-            "label": "在 app/user/ 資料夾下建立 index.tsx，在 Stack 設定裡手動新增路由規則"
+            "label": "在 app/ 資料夾下建立 user/123.tsx 檔案，直接寫死使用者 ID"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "Expo Router 的檔案系統路由中，檔案路徑直接對應網址，[id].tsx 是動態參數。要建立 /user/[id] 路由，就要在 app/user/ 資料夾下放 [id].tsx，然後用 useLocalSearchParams() 讀取動態參數。"
       }
     },
@@ -462,7 +462,7 @@
         "options": [
           {
             "value": "a",
-            "label": "主題顏色用 Zustand、商品列表用 TanStack Query"
+            "label": "兩個都用 Zustand"
           },
           {
             "value": "b",
@@ -470,14 +470,14 @@
           },
           {
             "value": "c",
-            "label": "主題顏色用 TanStack Query、商品列表用 Zustand"
+            "label": "主題顏色用 Zustand、商品列表用 TanStack Query"
           },
           {
             "value": "d",
-            "label": "兩個都用 Zustand"
+            "label": "主題顏色用 TanStack Query、商品列表用 Zustand"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "主題顏色是 App 自己的 UI 狀態（client state）用 Zustand 管，商品列表是從 API 拿來的資料（server state）用 TanStack Query 管。這堂課的核心就是分工：Zustand 管自家東西、Query 管 API 的資料。"
       }
     },
@@ -858,7 +858,7 @@
         "options": [
           {
             "value": "a",
-            "label": "向使用者請求通知權限，並取得 token 後存到後端"
+            "label": "在 Notifications.setNotificationHandler 中設定 shouldPlaySound 為 true"
           },
           {
             "value": "b",
@@ -866,14 +866,14 @@
           },
           {
             "value": "c",
-            "label": "在 Notifications.setNotificationHandler 中設定 shouldPlaySound 為 true"
+            "label": "在 addNotificationResponseReceivedListener 中自動跳轉到特定頁面"
           },
           {
             "value": "d",
-            "label": "在 addNotificationResponseReceivedListener 中自動跳轉到特定頁面"
+            "label": "向使用者請求通知權限，並取得 token 後存到後端"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "取得權限和 token 是發送推播的前置條件——沒有 token 後端就無法針對該使用者發送推播。其他選項都是接收後的處理或本地通知，不是推播流程的必要步驟。"
       }
     },
@@ -1066,22 +1066,22 @@
         "options": [
           {
             "value": "a",
-            "label": "讓使用者不用每次都從 App 首頁開始，可以直接跳到特定的頁面"
-          },
-          {
-            "value": "b",
             "label": "讓 App 可以開啟任何外部網址，包括瀏覽器功能"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "讓 App 能夠自動登入並保存使用者的個人資料"
+          },
+          {
+            "value": "c",
+            "label": "讓使用者不用每次都從 App 首頁開始，可以直接跳到特定的頁面"
           },
           {
             "value": "d",
             "label": "提高 App 的下載速度和安裝效率"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "Deep Linking 的核心功能就是讓連結能夠直接帶使用者進到 App 的特定頁面（如商品頁、文章頁），而不是只能打開 App 首頁。其他選項都超出了 Deep Linking 的範圍。"
       }
     },
@@ -1142,15 +1142,15 @@
           },
           {
             "value": "b",
-            "label": "只需要 persistQueryClient 就夠了，React Query 會自動同步所有離線操作"
-          },
-          {
-            "value": "c",
             "label": "使用 WatermelonDB 替換 React Query，才能做到自動同步"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "設定更長的 gcTime 時間，讓快取永遠不會被清除"
+          },
+          {
+            "value": "d",
+            "label": "只需要 persistQueryClient 就夠了，React Query 會自動同步所有離線操作"
           }
         ],
         "answer": "a",
@@ -1210,11 +1210,11 @@
         "options": [
           {
             "value": "a",
-            "label": "使用 expo-splash-screen 延遲隱藏啟動畫面，讓 App 有時間完成初始化後再顯示"
+            "label": "把所有圖片改成 expo-image 優化載入"
           },
           {
             "value": "b",
-            "label": "把所有圖片改成 expo-image 優化載入"
+            "label": "所有 CSS 都改用 StyleSheet 寫在元件外面"
           },
           {
             "value": "c",
@@ -1222,10 +1222,10 @@
           },
           {
             "value": "d",
-            "label": "所有 CSS 都改用 StyleSheet 寫在元件外面"
+            "label": "使用 expo-splash-screen 延遲隱藏啟動畫面，讓 App 有時間完成初始化後再顯示"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "Cold Start < 3s 是優化指標，expo-splash-screen 的 preventAutoHideAsync + hideAsync 就是為了在 App 準備好後才隱藏啟動畫面，給使用者視覺上順暢的體驗。其他選項是通用優化但不針對首次啟動問題。"
       }
     },
@@ -1286,11 +1286,11 @@
         "options": [
           {
             "value": "a",
-            "label": "盡量多寫 E2E 測試，確保所有使用者操作路徑都被覆蓋"
+            "label": "優先寫金流、登入等重要邏輯的單元測試，配合上線前手動測試 happy path"
           },
           {
             "value": "b",
-            "label": "優先寫金流、登入等重要邏輯的單元測試，配合上線前手動測試 happy path"
+            "label": "先寫 Maestro E2E 測試，再補 Jest 單元測試"
           },
           {
             "value": "c",
@@ -1298,10 +1298,10 @@
           },
           {
             "value": "d",
-            "label": "先寫 Maestro E2E 測試，再補 Jest 單元測試"
+            "label": "盡量多寫 E2E 測試，確保所有使用者操作路徑都被覆蓋"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "課程明確指出 indie 簡易版的做法：沒時間寫測試沒關係、至少裝 Sentry，但重要邏輯（金流/auth）一定要寫單元測試，上線前手動測 happy path。這樣能用最少時間達到最高 CP 值。"
       }
     },
@@ -1486,7 +1486,7 @@
         "options": [
           {
             "value": "a",
-            "label": "付費下載，一次性收費"
+            "label": "IAP + 廣告混合，玩家可買虛寶或看廣告獲得獎勵"
           },
           {
             "value": "b",
@@ -1494,14 +1494,14 @@
           },
           {
             "value": "c",
-            "label": "IAP + 廣告混合，玩家可買虛寶或看廣告獲得獎勵"
+            "label": "只靠廣告，完全免費遊玩"
           },
           {
             "value": "d",
-            "label": "只靠廣告，完全免費遊玩"
+            "label": "付費下載，一次性收費"
           }
         ],
-        "answer": "c",
+        "answer": "a",
         "explanation": "遊戲最常用 IAP（虛寶購買）+ 廣告混合模式，因為玩家習慣氪金買角色/道具（IAP），又能透過看廣告獲得獎勵（廣告）來提升體驗。訂閱對遊戲不太適合，付費下載已過時，只靠廣告eCPM太低不夠賺。"
       }
     },
@@ -1566,22 +1566,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為使用者通常不會主動回報問題，你必須自己監控才能看到錯誤和使用者行為"
-          },
-          {
-            "value": "b",
             "label": "因為 Sentry 和 Analytics 是法律規定所有 App 都要安裝的工具"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "因為這兩個工具可以保證 App 不會出現任何 bug"
+          },
+          {
+            "value": "c",
+            "label": "因為使用者通常不會主動回報問題，你必須自己監控才能看到錯誤和使用者行為"
           },
           {
             "value": "d",
             "label": "因為只有安裝監控工具才能通過 App Store 審核"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程的核心心法是『上線 ≠ 完成，是開始監控 + 迭代』，並強調『使用者通常不會主動回報問題，你得自己「看得到」』。監控的目的是讓你能看到實際發生什麼，而不是被動地等使用者告訴你。"
       }
     },

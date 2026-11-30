@@ -281,22 +281,22 @@
         "options": [
           {
             "value": "a",
-            "label": "s1 和 s2 都能正常印出「hello」，因為 Rust 會自動複製 String"
-          },
-          {
-            "value": "b",
             "label": "編譯會失敗，因為 s1 的所有權已經移動給 s2，s1 不能再使用"
           },
           {
-            "value": "c",
+            "value": "b",
             "label": "s2 能印出「hello」，但 s1 會印出空字串，因為值被移空了"
           },
           {
-            "value": "d",
+            "value": "c",
             "label": "程式正常執行，但會洩漏記憶體，因為有兩個擁有者"
+          },
+          {
+            "value": "d",
+            "label": "s1 和 s2 都能正常印出「hello」，因為 Rust 會自動複製 String"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "所有權的第二和第三條規則：同一時間只能有一個擁有者、賦值會 move（移動）所有權。`let s2 = s1` 不是複製，而是把所有權搬給 s2，s1 直接失效；後面再用 s1 會編譯失敗。"
       },
       "demos": [
@@ -734,22 +734,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用 anyhow 的 Result，這樣各種錯誤都能用 ? 往上拋，不用自己定義錯誤型別"
+            "label": "使用標準庫的 ParseIntError，因為它已經涵蓋大多數應用程式的錯誤"
           },
           {
             "value": "b",
-            "label": "用 thiserror 為每種錯誤都定義清楚的型別，這樣最安全也最專業"
-          },
-          {
-            "value": "c",
             "label": "每個可能出錯的地方都用 match 語句逐一處理，這樣最明確"
           },
           {
+            "value": "c",
+            "label": "用 thiserror 為每種錯誤都定義清楚的型別，這樣最安全也最專業"
+          },
+          {
             "value": "d",
-            "label": "使用標準庫的 ParseIntError，因為它已經涵蓋大多數應用程式的錯誤"
+            "label": "用 anyhow 的 Result，這樣各種錯誤都能用 ? 往上拋，不用自己定義錯誤型別"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "應用程式（app）用 anyhow，因為它提供萬用錯誤型別，只想知道「出錯了」而不在乎細節。thiserror 是為了寫函式庫給別人用，才需要定義清楚的錯誤型別；match 逐一處理太囉嗦，正是 ? 運算子要解決的問題。"
       }
     },
@@ -802,22 +802,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Vec<i32>，因為能用 push 快速加入分數"
-          },
-          {
-            "value": "b",
-            "label": "HashMap<String, i32>，因為能用名字當鍵直接查詢對應分數"
-          },
-          {
-            "value": "c",
             "label": "String，因為能儲存所有學生資訊"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "&str，因為是最輕量的集合"
+          },
+          {
+            "value": "c",
+            "label": "HashMap<String, i32>，因為能用名字當鍵直接查詢對應分數"
+          },
+          {
+            "value": "d",
+            "label": "Vec<i32>，因為能用 push 快速加入分數"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "HashMap 適合需要用鍵快速查詢值的場景。Vec 只能按索引存取、String 是字串集合、&str 是借用不能修改，都不適合「用名字查分數」這種需求。"
       }
     },
@@ -1146,11 +1146,11 @@
         "options": [
           {
             "value": "a",
-            "label": "Rc<RefCell<T>>"
+            "label": "Box<T>"
           },
           {
             "value": "b",
-            "label": "Box<T>"
+            "label": "RefCell<Box<T>>"
           },
           {
             "value": "c",
@@ -1158,10 +1158,10 @@
           },
           {
             "value": "d",
-            "label": "RefCell<Box<T>>"
+            "label": "Rc<RefCell<T>>"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "Rc<T> 用來多擁有者共享、RefCell<T> 用來執行期借用檢查以支持內部可變。兩者搭配 Rc<RefCell<T>> 就能實現「多個變數共享且能改值」。Box<T> 只是單一擁有者放堆積、Rc<T> 單獨用則無法改值。"
       }
     },
@@ -1654,7 +1654,7 @@
           },
           {
             "value": "b",
-            "label": "只在必要時（如操作硬體、呼叫 C 函式）開放特定的 5 項操作，並把不安全的部分明確圈起來好追蹤"
+            "label": "讓初學者可以更輕鬆地學習 Rust，避免被編譯器限制"
           },
           {
             "value": "c",
@@ -1662,10 +1662,10 @@
           },
           {
             "value": "d",
-            "label": "讓初學者可以更輕鬆地學習 Rust，避免被編譯器限制"
+            "label": "只在必要時（如操作硬體、呼叫 C 函式）開放特定的 5 項操作，並把不安全的部分明確圈起來好追蹤"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "unsafe 不是「關掉所有檢查」，而是在必要情況下開放那 5 件編譯器無法證明安全的事（裸指標、FFI 等），同時其他 Rust 規則照舊。它的核心價值是把不安全部分明確圈起來，出問題時知道只可能在 unsafe 區塊裡，便於偵錯和維護。"
       }
     },

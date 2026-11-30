@@ -70,7 +70,7 @@
         "options": [
           {
             "value": "a",
-            "label": "因為 SQL 的語法簡單，比 Python 更容易學"
+            "label": "因為 MySQL 從 1995 年開源，全世界 80% 網站都在用"
           },
           {
             "value": "b",
@@ -78,11 +78,11 @@
           },
           {
             "value": "c",
-            "label": "因為 MySQL 從 1995 年開源，全世界 80% 網站都在用"
+            "label": "因為 NoSQL 失敗了，所以 SQL 被迫繼續用"
           },
           {
             "value": "d",
-            "label": "因為 NoSQL 失敗了，所以 SQL 被迫繼續用"
+            "label": "因為 SQL 的語法簡單，比 Python 更容易學"
           }
         ],
         "answer": "b",
@@ -328,11 +328,11 @@
           },
           {
             "value": "b",
-            "label": "因為 table 設計決定了能不能用 Excel 匯出資料"
+            "label": "因為 table 的欄位名稱一定要用英文，否則 SQL 會報錯"
           },
           {
             "value": "c",
-            "label": "因為 table 的欄位名稱一定要用英文，否則 SQL 會報錯"
+            "label": "因為 table 設計決定了能不能用 Excel 匯出資料"
           },
           {
             "value": "d",
@@ -392,11 +392,11 @@
         "options": [
           {
             "value": "a",
-            "label": "在應用程式的 JavaScript 驗證使用者輸入，確保年齡不為負數"
+            "label": "使用 UNIQUE 約束就夠了，CHECK 約束不必要"
           },
           {
             "value": "b",
-            "label": "在資料庫表上加 CHECK (age >= 0)，不管應用層有沒有驗證"
+            "label": "在應用程式的 JavaScript 驗證使用者輸入，確保年齡不為負數"
           },
           {
             "value": "c",
@@ -404,10 +404,10 @@
           },
           {
             "value": "d",
-            "label": "使用 UNIQUE 約束就夠了，CHECK 約束不必要"
+            "label": "在資料庫表上加 CHECK (age >= 0)，不管應用層有沒有驗證"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "課程的核心價值是『應用層程式可以有 bug、DB 約束不會放水』——在資料庫層加 CHECK 約束是最後防線，能確保無論應用層怎麼寫，髒資料都永遠進不來。其他選項都只依賴應用層或遺漏了約束的重要性。"
       }
     },
@@ -1278,11 +1278,11 @@
         "options": [
           {
             "value": "a",
-            "label": "用 INNER JOIN orders，然後用 COALESCE 把 NULL 變成 0"
+            "label": "用 CROSS JOIN 產生「城市 × 月份」的完整矩陣，再 LEFT JOIN 訂單資料"
           },
           {
             "value": "b",
-            "label": "用 CROSS JOIN 產生「城市 × 月份」的完整矩陣，再 LEFT JOIN 訂單資料"
+            "label": "用 INNER JOIN orders，然後用 COALESCE 把 NULL 變成 0"
           },
           {
             "value": "c",
@@ -1293,7 +1293,7 @@
             "label": "用 GROUP BY HAVING 篩選出營收 = 0 的那些行"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "CROSS JOIN 就是用來產生「所有可能組合」的矩陣（12 個月 × 城市數），確保沒訂單的組合也會出現。再用 LEFT JOIN 訂單、COALESCE 填 0。其他選項都無法保證「沒訂單的月份」也會顯示在結果裡。"
       }
     },
@@ -1634,22 +1634,22 @@
         "options": [
           {
             "value": "a",
-            "label": "資料庫會自動偵測到錯誤，把已執行的步驟全部退回"
-          },
-          {
-            "value": "b",
-            "label": "訂單可能被建立、但庫存沒扣、積分也沒加，導致資料不一致"
-          },
-          {
-            "value": "c",
             "label": "系統會停止所有操作，等到所有步驟都能成功才執行"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "只有第 2 步失敗，第 1、3 步會自動跳過不執行"
+          },
+          {
+            "value": "c",
+            "label": "訂單可能被建立、但庫存沒扣、積分也沒加，導致資料不一致"
+          },
+          {
+            "value": "d",
+            "label": "資料庫會自動偵測到錯誤，把已執行的步驟全部退回"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "Transaction 的核心價值就是保證「全成或全退」。沒有 Transaction 時，多個 SQL 各自獨立執行，一旦中間失敗，已執行的部分不會自動回滾，導致資料不一致——這正是課程一開始轉帳範例要說明的問題。只有用 BEGIN...COMMIT/ROLLBACK 才能保證原子性。"
       }
     },
@@ -1702,11 +1702,11 @@
         "options": [
           {
             "value": "a",
-            "label": "結果被永久存在資料庫裡，查詢會非常快"
+            "label": "PG 每次都會重新執行一遍底下的 SELECT，查詢內容是即時的"
           },
           {
             "value": "b",
-            "label": "PG 每次都會重新執行一遍底下的 SELECT，查詢內容是即時的"
+            "label": "結果被永久存在資料庫裡，查詢會非常快"
           },
           {
             "value": "c",
@@ -1717,7 +1717,7 @@
             "label": "必須改用 Materialized View，否則查詢會失敗"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "普通 View 不存資料，只是 SQL 的別名——每次查都會執行底下的 SELECT 一次。如果要預存結果加速查詢，才需要用 Materialized View；但題目只說用普通 View，所以是即時重算。"
       }
     },
@@ -1842,22 +1842,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用 JSONB，因為查詢快、可以建索引、能自動去重複 key"
-          },
-          {
-            "value": "b",
-            "label": "用 JSON，因為寫入快、保留原始空白和 key 順序"
-          },
-          {
-            "value": "c",
             "label": "用 JSON，因為 JSON 是標準格式、在所有資料庫都能用"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "用 JSONB，因為它是更新的格式、自動把所有資料轉成文字"
+          },
+          {
+            "value": "c",
+            "label": "用 JSON，因為寫入快、保留原始空白和 key 順序"
+          },
+          {
+            "value": "d",
+            "label": "用 JSONB，因為查詢快、可以建索引、能自動去重複 key"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "JSONB 是 PostgreSQL 處理半結構化資料的標準選擇：已解析的二進位格式讓查詢快速、支援 GIN 索引加速檢索、還能自動去除重複 key。業界共識 99% 用 JSONB。JSON 只在需要保留原始格式時才用（極少）。"
       }
     },
@@ -1986,22 +1986,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為 1=1 是一個永遠為真的條件，會導致查詢回傳所有使用者資料，而不是只查詢特定的 email"
+            "label": "因為駭客輸入的字串太長，會超過資料庫欄位的最大長度限制"
           },
           {
             "value": "b",
-            "label": "因為這個輸入包含特殊符號，會導致資料庫連線中斷"
+            "label": "因為 1=1 是一個永遠為真的條件，會導致查詢回傳所有使用者資料，而不是只查詢特定的 email"
           },
           {
             "value": "c",
-            "label": "因為 `--` 符號會讓資料庫自動刪除後面的所有表格"
+            "label": "因為這個輸入包含特殊符號，會導致資料庫連線中斷"
           },
           {
             "value": "d",
-            "label": "因為駭客輸入的字串太長，會超過資料庫欄位的最大長度限制"
+            "label": "因為 `--` 符號會讓資料庫自動刪除後面的所有表格"
           }
         ],
-        "answer": "a",
+        "answer": "b",
         "explanation": "字串拼接會把駭客輸入當成 SQL 語法的一部分，`OR 1=1` 會變成額外的查詢條件，導致 WHERE 子句永遠為真，查詢回傳所有資料。只有 prepared statement 才能確保輸入被當成「值」而非「SQL 語法」。"
       }
     },
@@ -2134,11 +2134,11 @@
           },
           {
             "value": "c",
-            "label": "自動備份使用者的 Todo 資料，避免意外刪除"
+            "label": "限制每個使用者最多只能建立 200 個 Todo"
           },
           {
             "value": "d",
-            "label": "限制每個使用者最多只能建立 200 個 Todo"
+            "label": "自動備份使用者的 Todo 資料，避免意外刪除"
           }
         ],
         "answer": "a",

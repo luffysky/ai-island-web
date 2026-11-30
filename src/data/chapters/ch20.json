@@ -73,22 +73,22 @@
         "options": [
           {
             "value": "a",
-            "label": "REST，因為是最主流的選擇，大多數公司都在用"
-          },
-          {
-            "value": "b",
-            "label": "tRPC，因為它提供端到端型別安全，且不需要 code generation"
-          },
-          {
-            "value": "c",
             "label": "GraphQL，因為它有內建型別系統和自動文件"
           },
           {
-            "value": "d",
+            "value": "b",
+            "label": "REST，因為是最主流的選擇，大多數公司都在用"
+          },
+          {
+            "value": "c",
             "label": "gRPC，因為它用 Protobuf 可以精確定義所有型別"
+          },
+          {
+            "value": "d",
+            "label": "tRPC，因為它提供端到端型別安全，且不需要 code generation"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "tRPC 就是為 TypeScript 全棧設計的，能直接把 server function 當 client function 呼叫、自動型別推斷、0 code generation。GraphQL 雖然有型別系統但設定複雜許多、REST 和 gRPC 都不是為 TS 全棧優化。"
       }
     },
@@ -283,22 +283,22 @@
         "options": [
           {
             "value": "a",
-            "label": "REST 打 3 次，GraphQL 打 1 次"
-          },
-          {
-            "value": "b",
             "label": "REST 打 1 次，GraphQL 打 3 次"
           },
           {
+            "value": "b",
+            "label": "REST 和 GraphQL 都打 3 次"
+          },
+          {
             "value": "c",
-            "label": "REST 和 GraphQL 都打 1 次"
+            "label": "REST 打 3 次，GraphQL 打 1 次"
           },
           {
             "value": "d",
-            "label": "REST 和 GraphQL 都打 3 次"
+            "label": "REST 和 GraphQL 都打 1 次"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "REST 需要分別呼叫「取得文章」、「取得作者」、「取得留言」三個 endpoint，而 GraphQL 在一個 query 裡同時指定所有欄位需求，只需一次 request。這正是 GraphQL 解決 REST 痛點的核心價值。"
       }
     },
@@ -1101,22 +1101,22 @@
         "options": [
           {
             "value": "a",
-            "label": "因為自動產生的文件一定比手寫更詳細"
-          },
-          {
-            "value": "b",
             "label": "因為可以從 Code 自動產生，文件和程式碼不會分散，易於維護和同步"
           },
           {
+            "value": "b",
+            "label": "因為自動產生的文件一定比手寫更詳細"
+          },
+          {
             "value": "c",
-            "label": "因為自動產生的文件看起來比較專業"
+            "label": "因為 YAML 格式太難寫，自動產生可以避免學習 YAML 語法"
           },
           {
             "value": "d",
-            "label": "因為 YAML 格式太難寫，自動產生可以避免學習 YAML 語法"
+            "label": "因為自動產生的文件看起來比較專業"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "課程強調 'Docs 跟 code 一起寫' 和 'Auto-generate > 手寫'，重點是透過自動產生確保文件和程式碼同步，而不會出現文件過時的問題。其他選項是偏離核心的理由。"
       }
     }

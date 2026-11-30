@@ -77,18 +77,18 @@
           },
           {
             "value": "b",
-            "label": "後端解析登入資訊、連 DB 驗證密碼、產生 token，這些才是後端核心工作—其他步驟（DNS、TCP 等）是前置作業"
+            "label": "後端只負責存資料到資料庫，前端負責驗證密碼、產生 token，兩邊配合才能完成登入"
           },
           {
             "value": "c",
-            "label": "後端只負責存資料到資料庫，前端負責驗證密碼、產生 token，兩邊配合才能完成登入"
+            "label": "後端解析登入資訊、連 DB 驗證密碼、產生 token，這些才是後端核心工作—其他步驟（DNS、TCP 等）是前置作業"
           },
           {
             "value": "d",
             "label": "後端要單獨處理 DNS 查詢、Load Balancer 分配、Web Server 接收等所有 10 個步驟"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "課程明確指出「Step 5-9 才是後端真正在做的事」，核心就是處理請求、驗證資料、與 DB 互動、回應結果。DNS、TCP、TLS 是網路基礎層（發生在 Step 1-3），不是後端工程師設計的應用邏輯。"
       },
       "demos": [
@@ -209,22 +209,22 @@
         "options": [
           {
             "value": "a",
-            "label": "PUT /users/123，因為 PUT 是更新資料的標準做法"
+            "label": "GET /users/123，因為要先確認使用者存在才能修改"
           },
           {
             "value": "b",
-            "label": "PATCH /users/123，因為只改部分欄位、而且同請求跑多次結果相同"
-          },
-          {
-            "value": "c",
             "label": "POST /users/123，因為有異動資料就該用 POST"
           },
           {
+            "value": "c",
+            "label": "PATCH /users/123，因為只改部分欄位、而且同請求跑多次結果相同"
+          },
+          {
             "value": "d",
-            "label": "GET /users/123，因為要先確認使用者存在才能修改"
+            "label": "PUT /users/123，因為 PUT 是更新資料的標準做法"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "PATCH 就是用來部分修改（只改某欄）、且具有 idempotent 特性（跑多次結果相同、不會重複建立）。PUT 會完整替換整個物件（沒提的欄位會被清空），風險較高，實戰應避免。"
       }
     },
@@ -293,7 +293,7 @@
           },
           {
             "value": "b",
-            "label": "用 GraphQL，因為可以只拿想要的欄位、不會過度抓取"
+            "label": "用 REST，因為大家都會、最簡單、夠用就好"
           },
           {
             "value": "c",
@@ -301,7 +301,7 @@
           },
           {
             "value": "d",
-            "label": "用 REST，因為大家都會、最簡單、夠用就好"
+            "label": "用 GraphQL，因為可以只拿想要的欄位、不會過度抓取"
           }
         ],
         "answer": "a",
@@ -601,22 +601,22 @@
         "options": [
           {
             "value": "a",
-            "label": "選 Rust，因為性能最高，能處理 400k+ req/s，這樣產品最穩定"
+            "label": "選 Go，因為學習曲線最簡單，只有 25 個關鍵字，快速上手"
           },
           {
             "value": "b",
-            "label": "選 Python（FastAPI），因為寫得快、生態強、AI 生態無敵，性能對 indie 也夠用"
-          },
-          {
-            "value": "c",
             "label": "選 Java，因為生態最完整、有 25 年累積，企業級穩定"
           },
           {
+            "value": "c",
+            "label": "選 Python（FastAPI），因為寫得快、生態強、AI 生態無敵，性能對 indie 也夠用"
+          },
+          {
             "value": "d",
-            "label": "選 Go，因為學習曲線最簡單，只有 25 個關鍵字，快速上手"
+            "label": "選 Rust，因為性能最高，能處理 400k+ req/s，這樣產品最穩定"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "課程明確指出『Indie SaaS、想快速 ship』應選 Python（FastAPI），原因是寫得快、生態強、debug 容易；同時 Python 在『AI/ML 後端』維度是『沒之一』，完美符合未來需求。性能 50k req/s 對 indie 已經超夠用，不是瓶頸。"
       },
       "demos": [
@@ -746,22 +746,22 @@
         "options": [
           {
             "value": "a",
-            "label": "直接用 Raw SQL，因為它性能最佳、控制最完全"
-          },
-          {
-            "value": "b",
             "label": "用 ORM，因為這是簡單 CRUD 需求、程式碼最簡潔"
           },
           {
+            "value": "b",
+            "label": "直接用 Raw SQL，因為它性能最佳、控制最完全"
+          },
+          {
             "value": "c",
-            "label": "一定要用 Query Builder，因為它最安全、最跨資料庫"
+            "label": "三種方式都學會，但只用其中一種就夠了"
           },
           {
             "value": "d",
-            "label": "三種方式都學會，但只用其中一種就夠了"
+            "label": "一定要用 Query Builder，因為它最安全、最跨資料庫"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "課程明確說「簡單 CRUD → ORM」，撈訂單並排序就是典型簡單 CRUD，ORM 寫法最簡潔。Raw SQL 雖快但這裡沒必要，Query Builder 則是複雜需求的中間選項。"
       },
       "demos": [
@@ -840,22 +840,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Session-based，因為最簡單"
-          },
-          {
-            "value": "b",
             "label": "JWT，因為無狀態且適合多端"
           },
           {
+            "value": "b",
+            "label": "直接存明文密碼，因為 mobile app 只有自己用"
+          },
+          {
             "value": "c",
-            "label": "OAuth 2.0，因為最安全"
+            "label": "Session-based，因為最簡單"
           },
           {
             "value": "d",
-            "label": "直接存明文密碼，因為 mobile app 只有自己用"
+            "label": "OAuth 2.0，因為最安全"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "JWT 是無狀態的（server 驗簽就行、不查 DB），跨服務、多端適用，最適合 mobile app。Session 需要 server 維護狀態，不適合 mobile；OAuth 是第三方登入框架，不是 mobile app 自己的認證方案；明文密碼絕對禁止。"
       },
       "demos": [
@@ -1080,11 +1080,11 @@
         "options": [
           {
             "value": "a",
-            "label": "1/500（降低到原來的 0.2%）"
+            "label": "1/100（降低到原來的 1%）"
           },
           {
             "value": "b",
-            "label": "1/100（降低到原來的 1%）"
+            "label": "1/2（降低到原來的 50%）"
           },
           {
             "value": "c",
@@ -1092,10 +1092,10 @@
           },
           {
             "value": "d",
-            "label": "1/2（降低到原來的 50%）"
+            "label": "1/500（降低到原來的 0.2%）"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "加 cache 前 DB 每秒接 500 次查詢，加 cache 後同樣 1 秒內只有第 1 次查詢打 DB、其餘 499 次打 cache，所以 DB 負載從 500 次降到 1 次、約等於原來的 1/500。這就是課堂強調的『同樣硬體 cost 差 100 倍』的核心原理。"
       },
       "demos": [
@@ -1182,7 +1182,7 @@
         "options": [
           {
             "value": "a",
-            "label": "攻擊者可以在短時間內嘗試大量密碼組合進行暴力破解"
+            "label": "伺服器的硬碟空間會快速耗盡"
           },
           {
             "value": "b",
@@ -1190,14 +1190,14 @@
           },
           {
             "value": "c",
-            "label": "伺服器的硬碟空間會快速耗盡"
+            "label": "真正的使用者會被要求設定更複雜的密碼"
           },
           {
             "value": "d",
-            "label": "真正的使用者會被要求設定更複雜的密碼"
+            "label": "攻擊者可以在短時間內嘗試大量密碼組合進行暴力破解"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "課程明確提到沒有 rate limit 的首個後果就是『暴力破解——攻擊者一秒嘗試 1 萬個密碼』。其他選項與 rate limit 的核心防護目的無關。"
       },
       "playgrounds": [
@@ -1262,11 +1262,11 @@
         "options": [
           {
             "value": "a",
-            "label": "長輪詢（Long Polling），因為最簡單可靠"
+            "label": "SSE，因為單向 push、簡單、HTTP 相容性好"
           },
           {
             "value": "b",
-            "label": "SSE，因為單向 push、簡單、HTTP 相容性好"
+            "label": "長輪詢（Long Polling），因為最簡單可靠"
           },
           {
             "value": "c",
@@ -1277,7 +1277,7 @@
             "label": "三種都可以，選哪個都沒差"
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "explanation": "SSE 完美適合這個場景：server 單向推資料、不需要 client 回傳、比 WebSocket 簡單、HTTP 上跑易維護。WebSocket 也行但過度設計；長輪詢浪費頻寬。"
       },
       "demos": [
@@ -1486,22 +1486,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Logging（日誌）- 記錄每個重要操作的事件"
+            "label": "Structured Logging - 把 log 轉成 JSON 格式方便搜尋"
           },
           {
             "value": "b",
-            "label": "Metrics（指標）- 看系統整體健康狀態的數字"
+            "label": "Logging（日誌）- 記錄每個重要操作的事件"
           },
           {
             "value": "c",
-            "label": "Tracing（追蹤）- 追蹤單一 request 的完整時間軸"
+            "label": "Metrics（指標）- 看系統整體健康狀態的數字"
           },
           {
             "value": "d",
-            "label": "Structured Logging - 把 log 轉成 JSON 格式方便搜尋"
+            "label": "Tracing（追蹤）- 追蹤單一 request 的完整時間軸"
           }
         ],
-        "answer": "c",
+        "answer": "d",
         "explanation": "Tracing 專門處理「1 個 request 走過哪些服務」的問題，能看到完整時間軸（例如：API gateway 5ms → DB 30ms → cache 1ms）。Logging 和 Metrics 都是全域觀察，看不到單一 request 的跨服務路徑。"
       },
       "demos": [
@@ -1783,22 +1783,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Monolith（單體架構），因為開發快、部署簡單、初創最適合"
+            "label": "API Gateway，因為一定要有統一入口才叫專業"
           },
           {
             "value": "b",
-            "label": "Microservices（微服務），因為這是業界最新的標準做法"
-          },
-          {
-            "value": "c",
             "label": "Serverless，因為不用管伺服器、最省成本"
           },
           {
+            "value": "c",
+            "label": "Microservices（微服務），因為這是業界最新的標準做法"
+          },
+          {
             "value": "d",
-            "label": "API Gateway，因為一定要有統一入口才叫專業"
+            "label": "Monolith（單體架構），因為開發快、部署簡單、初創最適合"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "課程明確說初創 99% 該用 Monolith，因為開發超快、部署簡單、debug 容易。微服務適合大公司多團隊，太早用會增加複雜度反而拖慢進度。Serverless 和 API Gateway 都是配套工具，不是初創的首選架構。"
       },
       "demos": [
@@ -2040,7 +2040,7 @@
         "options": [
           {
             "value": "a",
-            "label": "成功建立了一筆新使用者資料"
+            "label": "伺服器暫時無法處理這個請求"
           },
           {
             "value": "b",
@@ -2048,14 +2048,14 @@
           },
           {
             "value": "c",
-            "label": "伺服器暫時無法處理這個請求"
+            "label": "成功建立了一筆新使用者資料"
           },
           {
             "value": "d",
             "label": "瀏覽器在詢問是否可以跨域請求"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "POST 方法是用來建立新資料，201 Created 狀態碼就是代表「新資源已被建立」。若是更新用 PUT/PATCH 搭配 200；503 才是伺服器暫時無法服務；OPTIONS 才是 CORS preflight。"
       }
     },
@@ -2224,18 +2224,18 @@
           },
           {
             "value": "b",
-            "label": "OAuth 2.0 with PKCE——使用者不交出密碼，只授權特定權限給 App"
+            "label": "JWT——把使用者資訊編在 token 裡，無法過期"
           },
           {
             "value": "c",
-            "label": "Basic Auth——用 Base64 編碼 username 和 password，夠安全"
+            "label": "OAuth 2.0 with PKCE——使用者不交出密碼，只授權特定權限給 App"
           },
           {
             "value": "d",
-            "label": "JWT——把使用者資訊編在 token 裡，無法過期"
+            "label": "Basic Auth——用 Base64 編碼 username 和 password，夠安全"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "手機 App 第三方登入必須用 OAuth 2.0（搭配 PKCE），因為無法安全保管 client_secret。API Key 不能放 client side 會洩漏，Basic Auth 是古老方式不適合，JWT 本身不是認證方式而是 token 格式。"
       }
     },
@@ -2440,7 +2440,7 @@
           },
           {
             "value": "b",
-            "label": "在快取過期前，使用者看到的還是舊資料"
+            "label": "無法設定 TTL，必須改用主動刪除才能更新"
           },
           {
             "value": "c",
@@ -2448,10 +2448,10 @@
           },
           {
             "value": "d",
-            "label": "無法設定 TTL，必須改用主動刪除才能更新"
+            "label": "在快取過期前，使用者看到的還是舊資料"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "時間過期 TTL 會等到時間到了才自動清除快取，但使用者更新資料後、在快取還沒過期前，其他人查詢會拿到舊資料。所以課程說「簡單但資料更新後仍延遲」——這就是延遲的原因。解決辦法是「主動刪除」或「Write-Through」。"
       }
     },
@@ -2524,22 +2524,22 @@
         "options": [
           {
             "value": "a",
-            "label": "Polling 每 3 秒抓一次資料庫"
-          },
-          {
-            "value": "b",
             "label": "SSE 從 server 單向推送通知"
           },
           {
+            "value": "b",
+            "label": "Supabase Realtime 訂閱資料庫變化"
+          },
+          {
             "value": "c",
-            "label": "WebSocket 建立雙向連線"
+            "label": "Polling 每 3 秒抓一次資料庫"
           },
           {
             "value": "d",
-            "label": "Supabase Realtime 訂閱資料庫變化"
+            "label": "WebSocket 建立雙向連線"
           }
         ],
-        "answer": "d",
+        "answer": "b",
         "explanation": "這個需求的核心是「資料庫變化即時同步」，Supabase Realtime 專門設計來做這件事（透過 PG NOTIFY），可以直接監聽 DB 異動。WebSocket 可以做但需要自己寫邏輯，SSE 單向不適合互動，Polling 則是最浪費資源的方案。"
       }
     },
@@ -2632,18 +2632,18 @@
           },
           {
             "value": "b",
-            "label": "Bruno"
+            "label": "Thunder Client"
           },
           {
             "value": "c",
-            "label": "Thunder Client"
+            "label": "Bruno"
           },
           {
             "value": "d",
             "label": "HTTPie"
           }
         ],
-        "answer": "b",
+        "answer": "c",
         "explanation": "Bruno 是開源工具、純本地檔案、Git 友善、免費無需註冊，最適合跟程式碼一起版控。Postman 是雲端優先、需註冊；Thunder Client 是 VS Code 外掛、不是專門版控工具；HTTPie 是 CLI、主要用於臨時測試。"
       }
     }

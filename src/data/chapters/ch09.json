@@ -275,15 +275,15 @@
           },
           {
             "value": "b",
-            "label": "這樣解構是錯的，JavaScript 語法不允許"
+            "label": "解構沒有問題，count 和 name 會保持完整的響應性"
           },
           {
             "value": "c",
-            "label": "state 物件本身會被破壞，之後無法再使用"
+            "label": "這樣解構是錯的，JavaScript 語法不允許"
           },
           {
             "value": "d",
-            "label": "解構沒有問題，count 和 name 會保持完整的響應性"
+            "label": "state 物件本身會被破壞，之後無法再使用"
           }
         ],
         "answer": "a",
@@ -650,7 +650,7 @@
         "options": [
           {
             "value": "a",
-            "label": "React，因為台灣市場機會多 3-5 倍、工作數量絕對較多"
+            "label": "兩個都學，課程提到 TypeScript 滿分所以兩個都一樣好"
           },
           {
             "value": "b",
@@ -658,14 +658,14 @@
           },
           {
             "value": "c",
-            "label": "兩個都學，課程提到 TypeScript 滿分所以兩個都一樣好"
+            "label": "React Native，因為課程說它是跨平台的唯一選項"
           },
           {
             "value": "d",
-            "label": "React Native，因為課程說它是跨平台的唯一選項"
+            "label": "React，因為台灣市場機會多 3-5 倍、工作數量絕對較多"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "課程開頭的『一句話結論』明確說明『台灣 / 美國找工作 → React（機會多 3-5 倍）』，且對比表中台灣招募 React 是 5 顆星、Vue 只有 2 顆星。Vue 雖然寫法簡潔，但在台灣就業市場上不是首選。"
       },
       "demos": [
@@ -1072,7 +1072,7 @@
         "options": [
           {
             "value": "a",
-            "label": "Props 傳商品資料、Slot 讓父元件決定內部內容"
+            "label": "Slot 傳商品資料、v-model 讓父元件決定內部內容"
           },
           {
             "value": "b",
@@ -1080,14 +1080,14 @@
           },
           {
             "value": "c",
-            "label": "Props 傳商品資料、Emit 讓父元件決定內部內容"
+            "label": "Props 傳商品資料、Slot 讓父元件決定內部內容"
           },
           {
             "value": "d",
-            "label": "Slot 傳商品資料、v-model 讓父元件決定內部內容"
+            "label": "Props 傳商品資料、Emit 讓父元件決定內部內容"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "Props 是『父傳子』的單向資料流，適合傳商品名稱和價格這類資料。Slot 是『插槽』，讓父元件自由決定元件內部要放什麼內容，正好滿足讓父元件決定卡片額外內容的需求。"
       }
     },
@@ -1156,7 +1156,7 @@
         "options": [
           {
             "value": "a",
-            "label": "const { name, xp } = storeToRefs(user); // 保持響應性"
+            "label": "const name = user.name; const xp = user.xp; // 逐個賦值"
           },
           {
             "value": "b",
@@ -1164,14 +1164,14 @@
           },
           {
             "value": "c",
-            "label": "const name = user.name; const xp = user.xp; // 逐個賦值"
+            "label": "const { name, xp } = storeToRefs(user); // 保持響應性"
           },
           {
             "value": "d",
             "label": "import { name, xp } from '@/stores/user'; // 從檔案匯入"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "使用 storeToRefs() 解構 state 才能保持響應性，直接解構會失去反應。Action 才能直接解構，因為它們不需要響應性追蹤。"
       }
     },
@@ -1484,22 +1484,22 @@
         "options": [
           {
             "value": "a",
-            "label": "用 Teleport 把彈窗傳送到 body，讓它不再被父元素的層級關係影響"
+            "label": "用 Suspense 等待彈窗完全載入後再顯示"
           },
           {
             "value": "b",
-            "label": "用 Transition 加上動畫效果，這樣彈窗就不會被遮住"
-          },
-          {
-            "value": "c",
             "label": "用 KeepAlive 快取彈窗的狀態，避免重複渲染"
           },
           {
+            "value": "c",
+            "label": "用 Teleport 把彈窗傳送到 body，讓它不再被父元素的層級關係影響"
+          },
+          {
             "value": "d",
-            "label": "用 Suspense 等待彈窗完全載入後再顯示"
+            "label": "用 Transition 加上動畫效果，這樣彈窗就不會被遮住"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "Teleport 的核心功能就是把元件渲染到 DOM 的其他位置（如 body），避免被父層的 overflow、z-index 等層級問題影響。Transition 是做動畫、KeepAlive 是快取狀態、Suspense 是等非同步元件——都不是解決『被父層遮住』這個問題的工具。"
       }
     },
@@ -1788,11 +1788,11 @@
         "options": [
           {
             "value": "a",
-            "label": "用 Scoped CSS，因為內建、簡單、class 名看得懂，足應付 99% 場景"
+            "label": "用 CSS Modules，因為 class 名會自動 hash、完全零衝突風險"
           },
           {
             "value": "b",
-            "label": "用 CSS Modules，因為 class 名會自動 hash、完全零衝突風險"
+            "label": "混搭 Scoped + Modules + Tailwind，這樣最靈活"
           },
           {
             "value": "c",
@@ -1800,10 +1800,10 @@
           },
           {
             "value": "d",
-            "label": "混搭 Scoped + Modules + Tailwind，這樣最靈活"
+            "label": "用 Scoped CSS，因為內建、簡單、class 名看得懂，足應付 99% 場景"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "Scoped CSS 是 Vue 內建、編譯後靠 data-v 屬性自動限制作用域，夠安全且簡單。CSS Modules 雖然零衝突，但 class 名 hash 化在 DevTools 難讀。混搭多種寫法會造成團隊維護混亂。Tailwind 雖熱門但是另一種策略，不是首選。"
       }
     },
@@ -2092,22 +2092,22 @@
         "options": [
           {
             "value": "a",
-            "label": "讓不同裝置上的使用者能即時看到彼此的 Todo 更新，不用手動重整"
-          },
-          {
-            "value": "b",
-            "label": "加密使用者的密碼，確保 Supabase 資料庫的安全性"
-          },
-          {
-            "value": "c",
             "label": "驗證使用者的登入身份，防止未授權的人存取資料"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "加速 Todo 的新增、編輯、刪除速度"
+          },
+          {
+            "value": "c",
+            "label": "加密使用者的密碼，確保 Supabase 資料庫的安全性"
+          },
+          {
+            "value": "d",
+            "label": "讓不同裝置上的使用者能即時看到彼此的 Todo 更新，不用手動重整"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "這個課程的重點需求就是「即時同步多裝置」，Supabase Realtime 的 `subscribe()` 會監聽資料庫變化，當任何裝置修改了 Todo，其他裝置就能立即收到通知並重新載入資料。其他選項都不是 Realtime 的作用。"
       }
     },

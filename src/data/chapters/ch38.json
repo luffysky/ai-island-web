@@ -114,22 +114,22 @@
         "options": [
           {
             "value": "a",
-            "label": "選 Shopify，因為它是全球最大電商平台，功能最多"
-          },
-          {
-            "value": "b",
-            "label": "選 91App 或 Shopline，因為規模和預算符合，且原生支援台灣在地功能"
-          },
-          {
-            "value": "c",
             "label": "選 WooCommerce 自架，成本最低且彈性大"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "選自架 Next.js + Stripe，這樣才能完全客製所有功能"
+          },
+          {
+            "value": "c",
+            "label": "選 Shopify，因為它是全球最大電商平台，功能最多"
+          },
+          {
+            "value": "d",
+            "label": "選 91App 或 Shopline，因為規模和預算符合，且原生支援台灣在地功能"
           }
         ],
-        "answer": "b",
+        "answer": "d",
         "explanation": "本課的選擇邏輯表：月營業 50-500 萬推薦 91App / Shopify Plus。91App 和 Shopline 都是台灣本土平台，原生支援 LINE、超商取貨、ATM 虛擬帳號等在地需求，不需額外開發。自架或 Shopify 雖然可行，但對這個規模來說成本與複雜度不必要。"
       }
     },
@@ -278,11 +278,11 @@
           },
           {
             "value": "b",
-            "label": "選擇 PayPal，因為國際知名度高、用戶信任度最好"
+            "label": "選擇 LINE Pay 直接串接，因為手續費較低"
           },
           {
             "value": "c",
-            "label": "選擇 LINE Pay 直接串接，因為手續費較低"
+            "label": "選擇 PayPal，因為國際知名度高、用戶信任度最好"
           },
           {
             "value": "d",
@@ -418,7 +418,7 @@
         "options": [
           {
             "value": "a",
-            "label": "優先提供 7-11 或全家超商取貨，搭配黑貓宅配作補充"
+            "label": "只提供自取，省運費最划算"
           },
           {
             "value": "b",
@@ -426,14 +426,14 @@
           },
           {
             "value": "c",
-            "label": "只提供 SF Express，跨境能力強"
+            "label": "優先提供 7-11 或全家超商取貨，搭配黑貓宅配作補充"
           },
           {
             "value": "d",
-            "label": "只提供自取，省運費最划算"
+            "label": "只提供 SF Express，跨境能力強"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "課程明確指出「客戶最愛超商取貨（不用在家）」且物流費便宜，這是台灣電商主流選擇。黑貓宅配作為補充滿足特殊需求。其他選項都是單一物流方式，無法提供最好的客戶體驗。"
       }
     },
@@ -562,18 +562,18 @@
           },
           {
             "value": "b",
-            "label": "立即自架一個完整的 Next.js + Stripe 系統"
+            "label": "改用 91APP 或 Shopify，搭配 IG 賣"
           },
           {
             "value": "c",
-            "label": "改用 91APP 或 Shopify，搭配 IG 賣"
+            "label": "立即自架一個完整的 Next.js + Stripe 系統"
           },
           {
             "value": "d",
             "label": "選擇 WooCommerce 並投入 50-200k 客製開發"
           }
         ],
-        "answer": "c",
+        "answer": "b",
         "explanation": "200 訂單落在「成長期（100-1000 訂單）」，課程明確建議用 SaaS 方案如 91APP/Shopify，成本合理（月 3-5k）且能建立品牌形象。蝦皮只適合驗證，自架和 WooCommerce 客製都會超支。"
       },
       "demos": [
@@ -825,15 +825,15 @@
           },
           {
             "value": "b",
-            "label": "一次只接一個金流、依序測試、最後再整合"
+            "label": "把所有金流邏輯寫在一個大 function 裡、用 if-else 判斷"
           },
           {
             "value": "c",
-            "label": "直接在前端判斷選了哪個金流、各自呼叫對應 API"
+            "label": "一次只接一個金流、依序測試、最後再整合"
           },
           {
             "value": "d",
-            "label": "把所有金流邏輯寫在一個大 function 裡、用 if-else 判斷"
+            "label": "直接在前端判斷選了哪個金流、各自呼叫對應 API"
           }
         ],
         "answer": "a",

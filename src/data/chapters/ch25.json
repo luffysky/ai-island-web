@@ -269,15 +269,15 @@
         "options": [
           {
             "value": "a",
-            "label": "Off"
+            "label": "Full"
           },
           {
             "value": "b",
-            "label": "Flexible"
+            "label": "Off"
           },
           {
             "value": "c",
-            "label": "Full"
+            "label": "Flexible"
           },
           {
             "value": "d",
@@ -842,7 +842,7 @@
         "options": [
           {
             "value": "a",
-            "label": "因為低 TTL 讓改完後的新 IP 更快被全球使用者看到，避免長時間有人還連到舊 IP"
+            "label": "因為 Cloudflare 規定改 DNS 前一定要先降低 TTL"
           },
           {
             "value": "b",
@@ -850,14 +850,14 @@
           },
           {
             "value": "c",
-            "label": "因為 Cloudflare 規定改 DNS 前一定要先降低 TTL"
+            "label": "因為低 TTL 讓改完後的新 IP 更快被全球使用者看到，避免長時間有人還連到舊 IP"
           },
           {
             "value": "d",
             "label": "因為高 TTL 會讓新 IP 無法正確傳播到所有 nameserver"
           }
         ],
-        "answer": "a",
+        "answer": "c",
         "explanation": "低 TTL（300秒）代表 cache 只活 5 分鐘，這樣改 record 後各地 DNS cache 很快就過期重新查詢，5-10 分鐘內全球使用者都會看到新 IP；如果跳過這步，舊 TTL 3600 的 cache 會讓某些人 24 小時內還連到舊 IP。"
       },
       "demos": [
@@ -1030,7 +1030,7 @@
         "options": [
           {
             "value": "a",
-            "label": "因為這些服務可以自動化憑證申請、續期和部署，省去手動管理的麻煩，而 Let's Encrypt 的 90 天有效期強制輪換需要自動化才安全"
+            "label": "因為自己管理憑證會被 Chrome 標記為不安全，影響 SEO 排名"
           },
           {
             "value": "b",
@@ -1038,14 +1038,14 @@
           },
           {
             "value": "c",
-            "label": "因為自己管理憑證會被 Chrome 標記為不安全，影響 SEO 排名"
+            "label": "因為這些服務提供的憑證有效期更長，不像 Let's Encrypt 只有 90 天"
           },
           {
             "value": "d",
-            "label": "因為這些服務提供的憑證有效期更長，不像 Let's Encrypt 只有 90 天"
+            "label": "因為這些服務可以自動化憑證申請、續期和部署，省去手動管理的麻煩，而 Let's Encrypt 的 90 天有效期強制輪換需要自動化才安全"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "課程強調 Let's Encrypt 憑證 90 天就要自動 renewal，託管平台（Cloudflare、Vercel、Netlify、Caddy）的優勢就在於全自動化，使用者只需設定一次就完成。手動管理容易遺漏導致憑證過期，這是安全風險。"
       }
     },
@@ -1189,7 +1189,7 @@
         "options": [
           {
             "value": "a",
-            "label": "開啟 Auto-renewal，避免忘記續約被搶"
+            "label": "選擇 .com 而不是 .io，因為信任度更高"
           },
           {
             "value": "b",
@@ -1201,10 +1201,10 @@
           },
           {
             "value": "d",
-            "label": "選擇 .com 而不是 .io，因為信任度更高"
+            "label": "開啟 Auto-renewal，避免忘記續約被搶"
           }
         ],
-        "answer": "d",
+        "answer": "a",
         "explanation": "課程強調 Day 1 必須開啟 auto-renewal、lock 和 2FA 是保護 domain 安全的重點；而選 .com 或 .io 是個人品牌策略選擇，不是安全面的必做事項。"
       },
       "demos": [
@@ -1364,22 +1364,22 @@
         "options": [
           {
             "value": "a",
-            "label": "SPF、DKIM、DMARC"
-          },
-          {
-            "value": "b",
-            "label": "SPF、MX、A record"
-          },
-          {
-            "value": "c",
             "label": "DKIM、DMARC、BIMI"
           },
           {
-            "value": "d",
+            "value": "b",
             "label": "SPF、CNAME、TXT"
+          },
+          {
+            "value": "c",
+            "label": "SPF、MX、A record"
+          },
+          {
+            "value": "d",
+            "label": "SPF、DKIM、DMARC"
           }
         ],
-        "answer": "a",
+        "answer": "d",
         "explanation": "SPF + DKIM + DMARC 是寄信的「三劍客」——SPF 告訴收件方誰能用你的 domain 寄信、DKIM 簽名驗證信沒被改、DMARC 統合檢查並決定怎麼處理。其他選項混了不相關或進階的紀錄。"
       },
       "demos": [
