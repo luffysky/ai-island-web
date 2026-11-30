@@ -10,7 +10,7 @@ import { localizeList } from "@/lib/content-i18n";
 
 // 非中文語系用已快取的譯文覆蓋主題標題（有譯文才動、無則中文）；zh 直接 no-op。
 // 內容隨語言 cookie 變 → 回 private cache、不進共用 CDN（避免跨語言汙染）。
-const LOCALE_HEADERS = { "Cache-Control": "private, max-age=15" } as const;
+const LOCALE_HEADERS = { "Cache-Control": "private, max-age=15", Vary: "Cookie" } as const;
 async function localizeThreads(threads: any[], locale: string) {
   return locale === "zh" ? threads : await localizeList("forum", threads, locale, ["title"]);
 }

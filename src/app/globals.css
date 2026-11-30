@@ -887,7 +887,7 @@ select {
 
 /* Animation utilities */
 @keyframes fade-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 20px rgba(80,250,123,0.3); } 50% { box-shadow: 0 0 40px rgba(80,250,123,0.6); } }
+@keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 20px color-mix(in srgb, var(--color-accent) 30%, transparent); } 50% { box-shadow: 0 0 40px color-mix(in srgb, var(--color-accent) 60%, transparent); } }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 
 .animate-fade-in { animation: fade-in 0.4s ease-out; }
@@ -916,7 +916,7 @@ select {
   background-image:
     radial-gradient(1.6px 1.6px at 25% 15%, rgba(139,233,253,.85), transparent),
     radial-gradient(2px 2px at 75% 45%, rgba(189,147,249,.7), transparent),
-    radial-gradient(1.6px 1.6px at 55% 80%, rgba(80,250,123,.6), transparent);
+    radial-gradient(1.6px 1.6px at 55% 80%, color-mix(in srgb, var(--color-accent) 60%, transparent), transparent);
   background-size: 480px 480px;
   background-repeat: repeat;
   animation: starDrift2 62s linear infinite;

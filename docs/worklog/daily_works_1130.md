@@ -60,3 +60,25 @@
 - ⚠️ JSON 已改、**DB 尚未同步**：`node scripts/import_chapters_to_db.mjs`（本次被權限擋下，待林董跑或授權）。同步前兩邊各自一致、不會判錯。
 
 ## 📣 SEO / 宣傳 → `docs/business/seo_growth_plan_1130.md`
+
+---
+
+# 同日續（晚）：課程批次 A + B 修正、i18n、主題光暈
+
+## 📚 課程修正（51 章、約 370 處欄位；JSON 已改，DB 同步見下）
+分 11 組平行修，每組只碰自己的章節檔；每個版本 / 指令 / 網址都要查官方來源，關鍵說法（AI SDK v7 `isStepCount`、OpenAI/Gemini 型號、Assistants API 關閉日、PostgreSQL 19、Node 26 LTS、actions v7…）另外抽查官方頁確認。
+- **批次 A（高風險）**
+  - 被吃掉 `<…>` 的程式碼重建：5.1、5.7、6.5、6.7、6.10、6.13、6.14、8.1–8.11、8.14–8.16、8.18、3.13、3.18、10.15、29.6、31.21、31.22（含 playground）。
+  - 爬蟲章（28–30）移除繞過驗證碼 / 偽造指紋 / 反偵測 / 蝦皮目標，改成「認得訊號 → 停 → 走官方 API / 開放資料 / 練習站」；刪除查無實據的「2020 蝦皮爬蟲案（爬公開資料無罪）」；28.7 改用 books.toscrape.com；hiQ v. LinkedIn 描述更正。
+  - 法律：57.1（Allen 案、prompt 不足以成為作者）、57.5 / 67.1（個資法現行罰則）、67.3（OWASP Top 10:2025）、67.5（通報對象）、46.25（美國 AI 行政命令）。
+  - AI 程式碼：46.16 / 49.3 的 `eval` 換安全計算、49.25 agent 迴圈與人工確認 / prompt injection、49.12 Assistants API（已關閉）→ Responses API、AI SDK v4→v7、63.3 各家 SDK 參數。
+  - 錯誤測驗：4.2、4.6、4.10、4.18、4.23、7.5、7.6、7.22、17.5、17.6、17.15、17.18、62.3、75.5、76.7、76.21、76.22 等。
+- **批次 B（過時 / 安裝教學 / 外部資料）**：ch00 安裝教學逐步對照官網（Git、GitHub 登入、VS Code、Node LTS）；Next 16 / Nuxt 4 / React 19 / Vue 3.5 / Vite 8 / Angular 21 / TS 7 / Node 26 / Python 3.14 / pandas 3 / Java 25 / .NET 10 / Laravel 13 / PostgreSQL 19；停用服務（LINE Notify、Google Domains、Glitch、Google Podcasts、Papers with Code、next-pwa、csurf、Codeium…）；ch69 資源庫逐條查證、刪除約 20 個查無實據或已關閉的資源；全站 Zeabur 推薦 / 「AI 島在 Zeabur」改正。
+- 驗證：51 檔 json 正常、課 id / 課數不變、所有測驗 answer 對得到選項、格式與 `json.dumps(indent=2)` 逐字一致。
+- ⚠️ **DB 尚未同步**：需跑 `node scripts/import_chapters_to_db.mjs`。
+
+## 🌏 i18n：選繁體、章節側欄顯示簡體
+`/api/nav` 依 LOCALE cookie 回不同語言，但網址相同、`Cache-Control: private, max-age=30` 沒有 `Vary: Cookie` → 切 简→繁 後瀏覽器拿到快取的簡體。修：SideNav 網址帶 `?hl=語言`、`/api/nav` 與 `/api/forum/threads` 加 `Vary: Cookie`。（伺服器端實測：zh 回繁體、zh-CN 回簡體，正確。）
+
+## 🎨 換主題還有綠色光暈
+首頁 CTA 陰影寫死 `rgba(80,250,123)`（舊的預設綠）。改成跟 `--color-accent`：Hero CTA、`pulse-glow` keyframe、星點、BackgroundBeams、AI 用量長條圖。關卡顏色、彩帶、色盤「森」的色票是刻意固定，不動。

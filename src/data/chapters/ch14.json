@@ -24,7 +24,7 @@
       "title": "PWA 是什麼：Web 變 App",
       "oneLineSummary": "Progressive Web App—瀏覽器跑的「App」",
       "analogy": "不上 Store、但能裝、能離線、能 push。",
-      "content": "## 為什麼用 PWA\n- ✅ 一份 code 跨所有平台\n- ✅ 不過 App Store 審核\n- ✅ 不分潤（沒 Apple 30%）\n- ✅ 更新即時\n- ✅ SEO 友善\n- ✅ 安裝門檻低\n\n## 缺點\n- ❌ iOS 限制多\n- ❌ 不能用某些原生功能\n- ❌ App Store 找不到\n\n## 主要功能\n- 可安裝（Add to Home Screen）\n- 離線可用（Service Worker + Cache）\n- Push Notification（iOS 16.4+）\n- 背景同步\n- 像 App 介面\n\n## 真實案例\n- Twitter Lite（PWA、印度大紅）\n- Spotify Web\n- Pinterest\n- Starbucks\n- Uber\n\n## 何時 PWA vs Native\n\n| 需求 | 推薦 |\n|---|---|\n| MVP 試水 | PWA |\n| 在 Store 曝光 | Native |\n| 重原生功能 | Native |\n| 不想 Apple 抽 | PWA |\n| 內容主導 | PWA |\n| 遊戲 / AR | Native |\n\n## Indie 推薦\n- 第一版 PWA\n- 用戶多 + 需原生功能 → 加 RN / Flutter\n- 兩個並存\n\n## 入門技術\n- Service Worker\n- Web Manifest\n- HTTPS（必）\n- Push API\n\n## 框架\n- Next.js + next-pwa\n- Vite + vite-plugin-pwa\n- Workbox\n\n**☕ 用人話講**\n\nPWA（漸進式網頁應用）就是**讓你的網頁擁有「App 的能力」**——可以加到手機主畫面、離線也能開、能發推播通知，但你**不用上架 App Store、只維護一個網站**。**一句話記住**：像把網站「升級成 App」——使用者加到主畫面後用起來像真 App，但你只要維護一份網站、不用做 iOS 跟 Android 兩套，省超多。\n",
+      "content": "## 為什麼用 PWA\n- ✅ 一份 code 跨所有平台\n- ✅ 不過 App Store 審核\n- ✅ 不分潤（沒 Apple 30%）\n- ✅ 更新即時\n- ✅ SEO 友善\n- ✅ 安裝門檻低\n\n## 缺點\n- ❌ iOS 限制多\n- ❌ 不能用某些原生功能\n- ❌ App Store 找不到\n\n## 主要功能\n- 可安裝（Add to Home Screen）\n- 離線可用（Service Worker + Cache）\n- Push Notification（iOS 16.4+）\n- 背景同步\n- 像 App 介面\n\n## 真實案例\n- Twitter Lite（PWA、印度大紅）\n- Spotify Web\n- Pinterest\n- Starbucks\n- Uber\n\n## 何時 PWA vs Native\n\n| 需求 | 推薦 |\n|---|---|\n| MVP 試水 | PWA |\n| 在 Store 曝光 | Native |\n| 重原生功能 | Native |\n| 不想 Apple 抽 | PWA |\n| 內容主導 | PWA |\n| 遊戲 / AR | Native |\n\n## Indie 推薦\n- 第一版 PWA\n- 用戶多 + 需原生功能 → 加 RN / Flutter\n- 兩個並存\n\n## 入門技術\n- Service Worker\n- Web Manifest\n- HTTPS（必）\n- Push API\n\n## 框架\n- Next.js：內建 `app/manifest.ts`（讓網站可安裝）＋ Serwist（離線快取，官方 PWA 指南列出的選項）\n  - ⚠️ 舊教學常見的 `next-pwa` 已多年沒維護、不支援 App Router，別再用\n- Vite + vite-plugin-pwa\n- Workbox（Google 的 Service Worker 工具庫，Serwist 就是從它延伸出來的）\n\n**☕ 用人話講**\n\nPWA（漸進式網頁應用）就是**讓你的網頁擁有「App 的能力」**——可以加到手機主畫面、離線也能開、能發推播通知，但你**不用上架 App Store、只維護一個網站**。**一句話記住**：像把網站「升級成 App」——使用者加到主畫面後用起來像真 App，但你只要維護一份網站、不用做 iOS 跟 Android 兩套，省超多。\n",
       "tip": {
         "type": "milestone",
         "text": "2026 PWA 仍是 Indie 跨平台首選。"
@@ -492,10 +492,10 @@
       "title": "PWA 安裝 + iOS 處理",
       "oneLineSummary": "不同平台安裝體驗不同",
       "analogy": "iOS 限制多、要特別處理。",
-      "content": "## Android / Desktop\n自動跳「Add to Home Screen」（符合條件）。\n\n```javascript\nlet deferredPrompt;\nwindow.addEventListener(\"beforeinstallprompt\", (e) => {\n  e.preventDefault();\n  deferredPrompt = e;\n  showCustomInstallButton();\n});\n\nasync function installPWA() {\n  if (deferredPrompt) {\n    deferredPrompt.prompt();\n    await deferredPrompt.userChoice;\n    deferredPrompt = null;\n  }\n}\n```\n\n## iOS\n要 user 手動：\n1. Safari 開\n2. 點 Share\n3. Add to Home Screen\n\n```jsx\nfunction IOSInstallGuide() {\n  return (\n    <div>\n      <h3>安裝到主畫面：</h3>\n      <ol>\n        <li>點下方 <ShareIcon /> 分享</li>\n        <li>選「加入主畫面」</li>\n        <li>點「加入」</li>\n      </ol>\n    </div>\n  );\n}\n```\n\n## 偵測平台\n```javascript\nconst isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);\nconst isStandalone = window.matchMedia(\"(display-mode: standalone)\").matches\n  || navigator.standalone;\n\nif (isIOS && !isStandalone) showIOSInstallGuide();\n```\n\n## iOS 額外設定\n```html\n<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n<meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\">\n<meta name=\"apple-mobile-web-app-title\" content=\"AI 島\">\n<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">\n```\n\n## next-pwa\n```bash\nnpm install next-pwa\n```\n\n```javascript\n// next.config.js\nconst withPWA = require(\"next-pwa\")({\n  dest: \"public\",\n  register: true,\n  skipWaiting: true\n});\n\nmodule.exports = withPWA({ /* config */ });\n```\n\n## vite-plugin-pwa\n```javascript\nimport { VitePWA } from \"vite-plugin-pwa\";\n\nexport default {\n  plugins: [\n    VitePWA({\n      registerType: \"autoUpdate\",\n      manifest: { /* ... */ }\n    })\n  ]\n};\n```\n\n## Capacitor（變原生 App）\n```bash\nnpm install @capacitor/core\nnpx cap init\nnpx cap add ios\nnpx cap add android\n```\n\nPWA + 原生 wrapper = 可上 App Store。\n\n## 心法\n- 80% Android 自動安裝 prompt\n- 20% iOS 寫教學\n- 不要強迫安裝\n\n**☕ 用人話講**\n\n不同平台的安裝體驗不一樣——Android 會自動跳安裝提示、**iOS 要手動「加到主畫面」**，要分別設計引導。**一句話記住**：像各國插座規格不同——同一台電器（你的 PWA），去不同國家（平台）要配不同的轉接頭（安裝引導），尤其 iOS 要多花心思教使用者怎麼裝。\n",
+      "content": "## Android / Desktop\n自動跳「Add to Home Screen」（符合條件）。\n\n```javascript\nlet deferredPrompt;\nwindow.addEventListener(\"beforeinstallprompt\", (e) => {\n  e.preventDefault();\n  deferredPrompt = e;\n  showCustomInstallButton();\n});\n\nasync function installPWA() {\n  if (deferredPrompt) {\n    deferredPrompt.prompt();\n    await deferredPrompt.userChoice;\n    deferredPrompt = null;\n  }\n}\n```\n\n## iOS\n要 user 手動：\n1. 用 Safari 開（iOS 16.4 起 Chrome、Edge 等瀏覽器也能從分享選單加入）\n2. 點 Share\n3. Add to Home Screen\n\n```jsx\nfunction IOSInstallGuide() {\n  return (\n    <div>\n      <h3>安裝到主畫面：</h3>\n      <ol>\n        <li>點下方 <ShareIcon /> 分享</li>\n        <li>選「加入主畫面」</li>\n        <li>點「加入」</li>\n      </ol>\n    </div>\n  );\n}\n```\n\n## 偵測平台\n```javascript\nconst isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);\nconst isStandalone = window.matchMedia(\"(display-mode: standalone)\").matches\n  || navigator.standalone;\n\nif (isIOS && !isStandalone) showIOSInstallGuide();\n```\n\n## iOS 額外設定\n```html\n<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n<meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\">\n<meta name=\"apple-mobile-web-app-title\" content=\"AI 島\">\n<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">\n```\n\n## Next.js（官方做法）\n不用裝套件，App Router 內建 manifest：\n\n```typescript\n// app/manifest.ts\nimport type { MetadataRoute } from \"next\";\n\nexport default function manifest(): MetadataRoute.Manifest {\n  return {\n    name: \"AI 島\",\n    short_name: \"AI 島\",\n    start_url: \"/\",\n    display: \"standalone\",\n    background_color: \"#ffffff\",\n    theme_color: \"#000000\",\n    icons: [\n      { src: \"/icon-192x192.png\", sizes: \"192x192\", type: \"image/png\" },\n      { src: \"/icon-512x512.png\", sizes: \"512x512\", type: \"image/png\" }\n    ]\n  };\n}\n```\n\n有 manifest + HTTPS，瀏覽器就能安裝。要「離線也能開」再加 Service Worker：官方指南建議的選項是 **Serwist**（照它的 Next.js 範例設定）。舊的 `next-pwa` 已多年沒維護、不支援 App Router，別再用。\n\n> 📄 Next.js 官方 PWA 指南：https://nextjs.org/docs/app/guides/progressive-web-apps\n\n## vite-plugin-pwa\n```javascript\nimport { VitePWA } from \"vite-plugin-pwa\";\n\nexport default {\n  plugins: [\n    VitePWA({\n      registerType: \"autoUpdate\",\n      manifest: { /* ... */ }\n    })\n  ]\n};\n```\n\n## Capacitor（變原生 App）\n```bash\nnpm install @capacitor/core\nnpx cap init\nnpx cap add ios\nnpx cap add android\n```\n\nPWA + 原生 wrapper = 可上 App Store。\n\n## 心法\n- Android / 桌機的 Chrome、Edge：符合條件會自動出現安裝提示\n- iOS：沒有自動提示、要寫教學\n- 不要強迫安裝\n\n**☕ 用人話講**\n\n不同平台的安裝體驗不一樣——Android 會自動跳安裝提示、**iOS 要手動「加到主畫面」**，要分別設計引導。**一句話記住**：像各國插座規格不同——同一台電器（你的 PWA），去不同國家（平台）要配不同的轉接頭（安裝引導），尤其 iOS 要多花心思教使用者怎麼裝。\n",
       "tip": {
         "type": "practical",
-        "text": "next-pwa 一鍵搞定 90%。iOS 教學自己畫。"
+        "text": "Next.js 用內建 manifest.ts（+ Serwist 做離線）、Vite 用 vite-plugin-pwa。iOS 安裝教學自己畫。"
       },
       "id": "14.6",
       "number": "LESSON 14.6",
@@ -533,7 +533,7 @@
         },
         {
           "level": 2,
-          "text": "next-pwa"
+          "text": "Next.js（官方做法）"
         },
         {
           "level": 2,
@@ -804,7 +804,7 @@
       "title": "PWA 接案 + 學習路徑",
       "oneLineSummary": "PWA 接案：學習路徑與接案方向",
       "analogy": "結合 Web + Mobile 技能、市場大。",
-      "content": "## 接案類型\n\n### 1. PWA 改造\nNT$ 20-80k、1-3 週。\n\n### 2. PWA + 上 Store\nPWA + Capacitor：NT$ 50-200k、1-2 月。\n\n### 3. PWA + 客製\n含後端、Auth、即時：NT$ 100-500k。\n\n### 4. 維護\n月費 NT$ 5-30k。\n\n## 賣什麼\n\n### 1. 在地服務\n- 餐廳訂位 PWA\n- 報修 PWA\n- NT$ 30-100k\n\n### 2. 工具 SaaS\n- 計算器、轉換器\n- 月費 NT$ 100-500\n\n### 3. 內部企業 App\n- 員工打卡 / 巡檢\n- NT$ 100-500k\n\n### 4. 教育類\n- 課程 PWA\n- 線上練習\n\n## PWA vs RN / Flutter\n\n| 面向 | PWA | RN / Flutter |\n|---|---|---|\n| 開發 | 快 | 中 |\n| 跨平台 | 全 | iOS/Android |\n| Store | 要 Capacitor | 原生 |\n| Push | 限制 | 完整 |\n| 接案費 | 低 | 高 |\n\nPWA + Capacitor 是甜蜜點。\n\n## 學習路徑\n\n### Month 1：基礎\n- HTML / CSS / JS\n- React / Vue\n- 第一個 web App\n\n### Month 2：PWA\n- Service Worker\n- Manifest\n- 離線 / Push\n\n### Month 3：進階\n- IndexedDB\n- Background Sync\n- Lighthouse 90+\n\n### Month 4：原生\n- Capacitor\n- 上架 Store\n- 原生 API\n\n### Month 5：接案\n- 第一個付費客戶\n\n### Month 6+：規模化\n- 多客戶 / SaaS\n\n## 工具\n- next-pwa / vite-plugin-pwa\n- Workbox\n- Capacitor / Tauri\n- Lighthouse\n\n## 案例\n- Squoosh（Google、圖片壓縮）\n- Replit（線上 IDE）\n- Excalidraw（白板）\n- Notion\n\n## 心法\n- PWA 是 Indie 跨平台甜蜜點\n- 先做出 1 個成功案例當作品集，比任何證照都有說服力\n- 不要追完美、追實用\n- 不要跟 RN 死磕、各有市場\n\n**☕ 用人話講**\n\n會 PWA 可以多一項接案服務（收入因人而異、不保證）——這課給學習路徑與接案方向。**一句話記住**：像多一張接案的牌——很多中小企業想要「能安裝的網站」又不想花大錢開發 App，PWA 剛好補這個缺口，需求不少。\n",
+      "content": "## 接案類型\n\n> 以下金額只是大概行情、因地區與案件差異很大，不代表你一定接得到或收得到這個價。\n\n### 1. PWA 改造\nNT$ 20-80k、1-3 週。\n\n### 2. PWA + 上 Store\nPWA + Capacitor：NT$ 50-200k、1-2 月。\n\n### 3. PWA + 客製\n含後端、Auth、即時：NT$ 100-500k。\n\n### 4. 維護\n月費 NT$ 5-30k。\n\n## 賣什麼\n\n### 1. 在地服務\n- 餐廳訂位 PWA\n- 報修 PWA\n- NT$ 30-100k\n\n### 2. 工具 SaaS\n- 計算器、轉換器\n- 月費 NT$ 100-500\n\n### 3. 內部企業 App\n- 員工打卡 / 巡檢\n- NT$ 100-500k\n\n### 4. 教育類\n- 課程 PWA\n- 線上練習\n\n## PWA vs RN / Flutter\n\n| 面向 | PWA | RN / Flutter |\n|---|---|---|\n| 開發 | 快 | 中 |\n| 跨平台 | 全 | iOS/Android |\n| Store | 要 Capacitor | 原生 |\n| Push | 限制 | 完整 |\n| 接案費 | 低 | 高 |\n\nPWA + Capacitor 是甜蜜點。\n\n## 學習路徑\n\n### Month 1：基礎\n- HTML / CSS / JS\n- React / Vue\n- 第一個 web App\n\n### Month 2：PWA\n- Service Worker\n- Manifest\n- 離線 / Push\n\n### Month 3：進階\n- IndexedDB\n- Background Sync\n- Lighthouse 90+\n\n### Month 4：原生\n- Capacitor\n- 上架 Store\n- 原生 API\n\n### Month 5：接案\n- 第一個付費客戶\n\n### Month 6+：規模化\n- 多客戶 / SaaS\n\n## 工具\n- Serwist（Next.js）/ vite-plugin-pwa\n- Workbox\n- Capacitor / Tauri\n- Lighthouse\n\n## 案例\n- Squoosh（Google、圖片壓縮）\n- Replit（線上 IDE）\n- Excalidraw（白板）\n- Notion\n\n## 心法\n- PWA 是 Indie 跨平台甜蜜點\n- 先做出 1 個成功案例當作品集，比任何證照都有說服力\n- 不要追完美、追實用\n- 不要跟 RN 死磕、各有市場\n\n**☕ 用人話講**\n\n會 PWA 可以多一項接案服務（收入因人而異、不保證）——這課給學習路徑與接案方向。**一句話記住**：像多一張接案的牌——很多中小企業想要「能安裝的網站」又不想花大錢開發 App，PWA 剛好補這個缺口，需求不少。\n",
       "tip": {
         "type": "milestone",
         "text": "PWA 是 Web 工程師擴展到 Mobile 最快路線。"
@@ -904,7 +904,7 @@
         }
       ],
       "miniQuiz": {
-        "question": "根據課程內容，如果你想以最快速度進入 PWA 接案市場並開始賺錢，應該優先選擇哪一個接案類型？",
+        "question": "根據課程內容，如果你想先累積 PWA 實戰經驗、盡快做出第一個能放進作品集的案例，應該優先選擇哪一個接案類型？",
         "options": [
           {
             "value": "a",
@@ -920,11 +920,11 @@
           },
           {
             "value": "d",
-            "label": "PWA + 上 Store，因為費用高達 50-200k，賺錢最快"
+            "label": "PWA + 上 Store，因為單價最高（50-200k）"
           }
         ],
         "answer": "a",
-        "explanation": "課程強調 PWA 改造是 1-3 週的短週期案件（NT$ 20-80k），最適合新手快速累積實戰經驗和建立作品集，為後續更大型案件打基礎。雖然單價不是最高，但週期短、易成交，更符合『快速進入接案市場』的目標。"
+        "explanation": "課程強調 PWA 改造是 1-3 週的短週期案件（NT$ 20-80k），最適合新手快速累積實戰經驗和建立作品集，為後續更大型案件打基礎。雖然單價不是最高，但週期短、易成交，更符合『先累積經驗、做出第一個作品』的目標。"
       },
       "demos": [
         {
@@ -2168,7 +2168,7 @@
       "title": "PWA 部署 + CI/CD",
       "oneLineSummary": "一次 setup、永久自動 deploy",
       "analogy": "不再 push code 後手動 build。",
-      "content": "## 平台選擇\n\n### Vercel（首選 Next.js）\n- 5 分鐘 setup\n- 自動 SSL\n- Preview deploy（每 PR）\n- 免費 hobby、$20 Pro\n\n### Cloudflare Pages\n- 全球邊緣網\n- 免費額度大\n- Workers 整合\n\n### Netlify\n- 老牌、stable\n- Functions 內建\n\n### Zeabur\n- 台灣公司、中文支援\n- 你目前用的\n\n## Vercel 完整 setup\n\n### 1. GitHub 連\n- 進 vercel.com\n- Import repo\n- 偵測到 Next.js → 一鍵 deploy\n\n### 2. 環境變數\nSettings → Environment Variables：\n```\nNEXT_PUBLIC_SUPABASE_URL\nNEXT_PUBLIC_SUPABASE_ANON_KEY\nSUPABASE_SERVICE_ROLE_KEY\n```\n\n### 3. Domain\nSettings → Domains → 加 custom domain\n\n### 4. 自動 deploy\n每次 push main → 自動 build + deploy\n每個 PR → 獨立 preview URL\n\n## CI 加 test\n`.github/workflows/test.yml`：\n```yaml\nname: Test\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with: { node-version: 20 }\n      - run: npm ci\n      - run: npm run lint\n      - run: npm test\n      - run: npm run build\n```\n\nPR 沒過測試 → 不能 merge。\n\n## PWA 特殊考量\n\n### 1. SW 版本管理\n每次 build 自動 bump version：\n```javascript\n// next.config.mjs\nconst withPWA = require(\"next-pwa\")({\n  dest: \"public\",\n  buildExcludes: [/middleware-manifest.json$/],\n  cacheOnFrontEndNav: true\n});\n```\n\n### 2. CDN cache\nHTML 設 short TTL（5 分）、靜態資源 1 年。\n\n### 3. 通知 user 更新\n新 SW 安裝完 → 提示 reload。\n\n## 監控\n\n### Sentry（error）\n```bash\nnpm install @sentry/nextjs\nnpx @sentry/wizard@latest -i nextjs\n```\n\n### Vercel Analytics（performance）\n```bash\nnpm install @vercel/analytics\n```\n\n```tsx\nimport { Analytics } from \"@vercel/analytics/react\";\n<Analytics />\n```\n\n### Uptime\n- Better Stack\n- UptimeRobot\n\n## 心法\n- Day 1 setup CI/CD\n- Preview deploy 每 PR\n- 自動測試 + 自動上\n- 監控不漏\n\n**☕ 用人話講**\n\nPWA 部署 + CI/CD：**設定一次自動部署，之後每次改完都自動上線**，省去手動操作。**一句話記住**：像設好銀行自動轉帳——設定一次，之後每次改完程式碼就自動部署上線，不用每次都手動上傳，省時又不會忘。\n",
+      "content": "## 平台選擇\n\n### Vercel（首選 Next.js）\n- 5 分鐘 setup\n- 自動 SSL\n- Preview deploy（每 PR）\n- 免費 hobby、$20 Pro\n\n### Cloudflare Pages\n- 全球邊緣網\n- 免費額度大\n- Workers 整合\n\n### Netlify\n- 老牌、stable\n- Functions 內建\n\n## Vercel 完整 setup\n\n### 1. GitHub 連\n- 進 vercel.com\n- Import repo\n- 偵測到 Next.js → 一鍵 deploy\n\n### 2. 環境變數\nSettings → Environment Variables：\n```\nNEXT_PUBLIC_SUPABASE_URL\nNEXT_PUBLIC_SUPABASE_ANON_KEY\nSUPABASE_SERVICE_ROLE_KEY\n```\n\n### 3. Domain\nSettings → Domains → 加 custom domain\n\n### 4. 自動 deploy\n每次 push main → 自動 build + deploy\n每個 PR → 獨立 preview URL\n\n## CI 加 test\n`.github/workflows/test.yml`：\n```yaml\nname: Test\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n      - uses: actions/setup-node@v7\n        with: { node-version: 24 }  # 用目前的 LTS 版本\n      - run: npm ci\n      - run: npm run lint\n      - run: npm test\n      - run: npm run build\n```\n\nPR 沒過測試 → 不能 merge。\n\n## PWA 特殊考量\n\n### 1. SW 版本管理\n每次 build 都要讓 Service Worker 換新版、清掉舊快取。別手刻——用 Serwist（Next.js）或 vite-plugin-pwa，它們會在 build 時自動產生「帶檔案指紋（hash）」的快取清單，新版部署後自動換掉舊檔。\n- Next.js：照 Serwist 官方的 Next.js 範例設定（Next.js 官方 PWA 指南有列）\n- Vite：`VitePWA({ registerType: \"autoUpdate\" })`\n- 舊教學的 `next-pwa` 已多年沒維護，別再用\n\n### 2. CDN cache\nHTML 設 short TTL（5 分）、靜態資源 1 年。\n\n### 3. 通知 user 更新\n新 SW 安裝完 → 提示 reload。\n\n## 監控\n\n### Sentry（error）\n```bash\nnpm install @sentry/nextjs\nnpx @sentry/wizard@latest -i nextjs\n```\n\n### Vercel Analytics（performance）\n```bash\nnpm install @vercel/analytics\n```\n\n```tsx\nimport { Analytics } from \"@vercel/analytics/react\";\n<Analytics />\n```\n\n### Uptime\n- Better Stack\n- UptimeRobot\n\n## 心法\n- Day 1 setup CI/CD\n- Preview deploy 每 PR\n- 自動測試 + 自動上\n- 監控不漏\n\n**☕ 用人話講**\n\nPWA 部署 + CI/CD：**設定一次自動部署，之後每次改完都自動上線**，省去手動操作。**一句話記住**：像設好銀行自動轉帳——設定一次，之後每次改完程式碼就自動部署上線，不用每次都手動上傳，省時又不會忘。\n",
       "tip": {
         "type": "milestone",
         "text": "CI/CD setup 一次、永遠省時。"
@@ -2186,7 +2186,7 @@
           "key": "14.21.auto",
           "language": "javascript",
           "title": "試試看",
-          "initialCode": "// next.config.mjs\nconst withPWA = require(\"next-pwa\")({\n  dest: \"public\",\n  buildExcludes: [/middleware-manifest.json$/],\n  cacheOnFrontEndNav: true\n});",
+          "initialCode": "// vite.config.js —— Vite 專案用 vite-plugin-pwa\n// （Next.js 專案改照 Serwist 官方範例設定）\nimport { defineConfig } from \"vite\";\nimport { VitePWA } from \"vite-plugin-pwa\";\n\nexport default defineConfig({\n  plugins: [\n    VitePWA({\n      registerType: \"autoUpdate\", // 新版 Service Worker 裝好就自動更新\n      manifest: {\n        name: \"我的 PWA\",\n        short_name: \"PWA\",\n        display: \"standalone\"\n      }\n    })\n  ]\n});",
           "hint": "改 code、按執行看結果"
         }
       ],
@@ -2206,10 +2206,6 @@
         {
           "level": 3,
           "text": "Netlify"
-        },
-        {
-          "level": 3,
-          "text": "Zeabur"
         },
         {
           "level": 2,
@@ -2300,7 +2296,7 @@
       "title": "PWA 心法 + 給 Indie 的建議",
       "oneLineSummary": "PWA 是手段、不是目的",
       "analogy": "別為了 PWA 而 PWA。",
-      "content": "## 5 個 PWA 真理\n\n### 1. PWA 不是技術、是體驗\n- manifest + SW + HTTPS 不是 PWA 的本質\n- 「快、可離線、可安裝、像 App」才是\n- user 不在乎你用什麼、在乎結果\n\n### 2. 不是所有 web 都該 PWA\n- 部落格：可以、但夠用嗎\n- 簡單 landing：不需要\n- 工具 App：必做\n- 內容平台：強烈推薦\n\n### 3. iOS 是現實\n- 全球 ~25% market share\n- 限制多（push 弱、Web API 落後）\n- 接受不完美、做好 fallback\n\n### 4. PWA + Capacitor = 1+1 > 2\n- 一份 code、雙平台 App Store\n- 但別 over-engineer\n- 等真有需求再加 Capacitor\n\n### 5. 簡單 > 炫技\n- 80% 功能用 PWA 基本 stack 就夠\n- Workbox + Next-PWA = 大部分人需要的全部\n- 不要自己刻 SW（容易出錯）\n\n## 給 Indie 的 7 個建議\n\n### 1. 第一個 PWA 做 MVP\n- 不追完美\n- 1 個核心功能就好\n- 上線後迭代\n\n### 2. 用框架（Next-PWA）\n- 不要從零刻\n- 5 分鐘 setup\n- 專注業務邏輯\n\n### 3. 監控 install rate\n- < 5%：UX 有問題\n- 5-15%：正常\n- > 15%：很棒\n\n### 4. Push 用克制\n- 每天 ≤ 1\n- 行為觸發\n- 給 user 控制\n\n### 5. Offline 體驗用心\n- App Shell preload\n- 離線 banner\n- 樂觀 UI\n\n### 6. 跨平台一致 brand\n- icon 統一\n- color 統一\n- voice 統一\n\n### 7. 健康為先\n- PWA 開發比原生輕鬆\n- 但仍會累\n- Side project 不要 burn out\n\n## 學習路徑\n\n### Month 1：基礎\n- HTML / CSS / JS\n- React / Vue\n- 做出第一個 web\n\n### Month 2：PWA\n- SW + manifest\n- Workbox\n- 做 Todo PWA 練手\n\n### Month 3：進階\n- IndexedDB\n- Background sync\n- Push notification\n\n### Month 4：原生\n- Capacitor\n- iOS / Android 上架\n- Real device 測試\n\n### Month 5：接案 / 上線\n- 第一個付費客戶\n- 或 自己 SaaS\n\n### Month 6+：規模化\n- 多客戶 / 多 SaaS\n- 升級工具棧\n- 教學 / 分享\n\n## 終極心法\n\nPWA 不是「未來」、是「現在」。\n\n不要等「PWA 普及」、現在就做。\n\niOS 限制？workaround。\nPush 不能？soft prompt + In-App。\nStore 沒曝光？SEO + 社群。\n\n每個限制都有解法、看你願不願意找。\n\n最後一句：\n**好的 PWA 讓人忘記它是 web**。\n\n不是因為它假裝是 App、是因為它「好用到不用分」。\n\n**☕ 用人話講**\n\nPWA 心法：**PWA 是手段、不是目的**——別為了用而用，要看產品需求決定值不值得做。**一句話記住**：像工具箱裡的一把工具——該用的時候很好用，但別把所有東西都硬要用 PWA 做；先看清楚產品需要什麼，再決定要不要它。\n",
+      "content": "## 5 個 PWA 真理\n\n### 1. PWA 不是技術、是體驗\n- manifest + SW + HTTPS 不是 PWA 的本質\n- 「快、可離線、可安裝、像 App」才是\n- user 不在乎你用什麼、在乎結果\n\n### 2. 不是所有 web 都該 PWA\n- 部落格：可以、但夠用嗎\n- 簡單 landing：不需要\n- 工具 App：必做\n- 內容平台：強烈推薦\n\n### 3. iOS 是現實\n- 全球 ~25% market share\n- 限制多（push 弱、Web API 落後）\n- 接受不完美、做好 fallback\n\n### 4. PWA + Capacitor = 1+1 > 2\n- 一份 code、雙平台 App Store\n- 但別 over-engineer\n- 等真有需求再加 Capacitor\n\n### 5. 簡單 > 炫技\n- 80% 功能用 PWA 基本 stack 就夠\n- Workbox / Serwist / vite-plugin-pwa = 大部分人需要的全部\n- 不要自己刻 SW（容易出錯）\n\n## 給 Indie 的 7 個建議\n\n### 1. 第一個 PWA 做 MVP\n- 不追完美\n- 1 個核心功能就好\n- 上線後迭代\n\n### 2. 用框架（Serwist / vite-plugin-pwa）\n- 不要從零刻\n- 5 分鐘 setup\n- 專注業務邏輯\n\n### 3. 監控 install rate\n- < 5%：UX 有問題\n- 5-15%：正常\n- > 15%：很棒\n\n### 4. Push 用克制\n- 每天 ≤ 1\n- 行為觸發\n- 給 user 控制\n\n### 5. Offline 體驗用心\n- App Shell preload\n- 離線 banner\n- 樂觀 UI\n\n### 6. 跨平台一致 brand\n- icon 統一\n- color 統一\n- voice 統一\n\n### 7. 健康為先\n- PWA 開發比原生輕鬆\n- 但仍會累\n- Side project 不要 burn out\n\n## 學習路徑\n\n### Month 1：基礎\n- HTML / CSS / JS\n- React / Vue\n- 做出第一個 web\n\n### Month 2：PWA\n- SW + manifest\n- Workbox\n- 做 Todo PWA 練手\n\n### Month 3：進階\n- IndexedDB\n- Background sync\n- Push notification\n\n### Month 4：原生\n- Capacitor\n- iOS / Android 上架\n- Real device 測試\n\n### Month 5：接案 / 上線\n- 第一個付費客戶\n- 或 自己 SaaS\n\n### Month 6+：規模化\n- 多客戶 / 多 SaaS\n- 升級工具棧\n- 教學 / 分享\n\n## 終極心法\n\nPWA 不是「未來」、是「現在」。\n\n不要等「PWA 普及」、現在就做。\n\niOS 限制？workaround。\nPush 不能？soft prompt + In-App。\nStore 沒曝光？SEO + 社群。\n\n每個限制都有解法、看你願不願意找。\n\n最後一句：\n**好的 PWA 讓人忘記它是 web**。\n\n不是因為它假裝是 App、是因為它「好用到不用分」。\n\n**☕ 用人話講**\n\nPWA 心法：**PWA 是手段、不是目的**——別為了用而用，要看產品需求決定值不值得做。**一句話記住**：像工具箱裡的一把工具——該用的時候很好用，但別把所有東西都硬要用 PWA 做；先看清楚產品需要什麼，再決定要不要它。\n",
       "tip": {
         "type": "milestone",
         "text": "PWA 是 Web 的下一步、現在就上路。"
@@ -2348,7 +2344,7 @@
         },
         {
           "level": 3,
-          "text": "2. 用框架（Next-PWA）"
+          "text": "2. 用框架（Serwist / vite-plugin-pwa）"
         },
         {
           "level": 3,
@@ -2446,7 +2442,7 @@
               {
                 "text": "不用框架，自己從零手寫 Service Worker 的快取邏輯",
                 "correct": "risk",
-                "why": "SW 快取寫錯，使用者可能一直看到舊版、甚至卡住。課文建議用 Workbox / next-pwa 這類工具，專心在產品邏輯上。"
+                "why": "SW 快取寫錯，使用者可能一直看到舊版、甚至卡住。課文建議用 Workbox / Serwist / vite-plugin-pwa 這類工具，專心在產品邏輯上。"
               },
               {
                 "text": "為了提高回訪，每天推播 5 次",

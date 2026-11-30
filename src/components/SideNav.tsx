@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLocale } from "next-intl";
 import { chapterDisplayNumberById } from "@/lib/chapter-display";
 import {
   ChevronRight, ChevronLeft, ChevronDown, BookOpen, Bookmark, FileText,
@@ -106,13 +107,14 @@ export function SideNav() {
     }
   }, [pathname]);
 
-  // 載 nav 資料
+  // 載 nav 資料（網址帶語言：換語言後不會拿到瀏覽器快取的舊語言版本）
+  const locale = useLocale();
   useEffect(() => {
-    fetch("/api/nav")
+    fetch(`/api/nav?hl=${encodeURIComponent(locale)}`)
       .then((r) => r.json())
       .then((d) => setChapters(d.chapters || []))
       .catch(() => {});
-  }, []);
+  }, [locale]);
 
   // 載使用者狀態 + 個人資料（user 來自 auth context，session 一就緒就觸發）
   useEffect(() => {

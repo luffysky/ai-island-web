@@ -144,7 +144,7 @@ export function Hero({ totalChapters, totalLessons, stageCount, islandEnabled = 
             <div className="flex flex-col sm:flex-row gap-3 mb-10">
               <Link
                 href="/chapters"
-                className="group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold bg-accent text-accent-contrast shadow-[0_8px_28px_-6px_rgba(80,250,123,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_-6px_rgba(80,250,123,0.65)] active:translate-y-0"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold bg-accent text-accent-contrast shadow-[0_8px_28px_-6px_color-mix(in_srgb,var(--color-accent)_50%,transparent)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_-6px_color-mix(in_srgb,var(--color-accent)_65%,transparent)] active:translate-y-0"
               >
                 {t("modeClassicCta")}
                 <ArrowRight size={17} className="transition-transform duration-200 group-hover:translate-x-1" />

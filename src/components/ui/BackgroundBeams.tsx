@@ -32,9 +32,9 @@ export function BackgroundBeams({ className }: { className?: string }) {
             <stop offset="100%" stopColor="#a855f7" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="beamGrad3" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#50fa7b" stopOpacity="0" />
-            <stop offset="50%" stopColor="#50fa7b" stopOpacity="0.5" />
-            <stop offset="100%" stopColor="#50fa7b" stopOpacity="0" />
+            <stop offset="0%" style={{ stopColor: "var(--color-accent)" }} stopOpacity="0" />
+            <stop offset="50%" style={{ stopColor: "var(--color-accent)" }} stopOpacity="0.5" />
+            <stop offset="100%" style={{ stopColor: "var(--color-accent)" }} stopOpacity="0" />
           </linearGradient>
         </defs>
         {[...Array(8)].map((_, i) => {

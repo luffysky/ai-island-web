@@ -117,7 +117,7 @@ export default function AiUsageClient() {
                 contentStyle={{ background: "#1e1e2e", border: "1px solid #444", borderRadius: 8, fontSize: 12, color: "#fff" }}
                 formatter={(v: any) => (metric === "cost" ? `$${Number(v).toFixed(4)}` : Number(v).toLocaleString())}
               />
-              <Bar dataKey={metric} fill="#50fa7b" radius={[4, 4, 0, 0]} />
+              <Bar dataKey={metric} fill="var(--color-accent)" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

@@ -43,6 +43,9 @@ export async function GET(req: Request) {
       // 內容會隨語言 cookie 變 → 用 private（只給該使用者瀏覽器快取、不進共用 CDN、避免跨語言汙染）
       // DB 仍有保護：getNavChapters in-memory cache + localizeChapterMetas 走 Data Cache
       "Cache-Control": "private, max-age=30",
+      // 同一個網址、不同語言 cookie 回不同內容 → 一定要 Vary: Cookie，
+      // 否則切 简→繁 後 30 秒內瀏覽器會拿快取的簡體（1130 林董回報 nav 顯示簡體）
+      Vary: "Cookie",
     },
   });
 }
