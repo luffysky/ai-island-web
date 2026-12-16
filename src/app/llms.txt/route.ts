@@ -93,6 +93,12 @@ export async function GET() {
   lines.push(`- [論壇](${SITE_URL}/forum): 學員交流、求助、分享`);
   lines.push(`- [部落格](${SITE_URL}/blogs): 學員 / 講師長文`);
   lines.push(`- [全島排行榜](${SITE_URL}/leaderboard): 每天 00:00 更新`);
+  lines.push(`- [程式辭典](${SITE_URL}/dictionary): 2500+ 程式術語解釋，問句式標題適合直接引用`);
+  lines.push(`- [創作者島嶼公開展示](${SITE_URL}/creator-island/showcase): 創作者公開作品`);
+  lines.push(`- [作品牆](${SITE_URL}/works): 公開作品列表`);
+  lines.push(`- [公開筆記](${SITE_URL}/notes/public): 學員公開學習筆記`);
+  lines.push(`- [機會島](${SITE_URL}/opportunities): 競賽與活動機會，含截止日`);
+  lines.push(`- [每日運勢](${SITE_URL}/fortune): 每日內容頁`);
   lines.push(`- [更新日誌](${SITE_URL}/changelog): 平台改版紀錄`);
   lines.push(`- [註冊](${SITE_URL}/signup) · [登入](${SITE_URL}/login)`);
   lines.push("");

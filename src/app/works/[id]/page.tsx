@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { Palette, Sparkles, ArrowLeft } from "lucide-react";
 import { getWork } from "@/lib/creator-engine/works";
 import { createSupabaseAdmin } from "@/lib/supabase-admin";
+import { creativeWorkSchema, jsonLdScript, padDescription } from "@/lib/seo-jsonld";
 
 // 公開唯讀作品頁：只給「已公開展示（is_showcased）」的作品；免登入、免 workspace 權限。
 // （創作者的編輯頁在 /creator-island/works/[id]、要 workspace 成員；公開連結走這裡，避免 404）
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const data = await getPublicWork(id);
   if (!data) return { title: "找不到作品 | AI 島" };
   const { work } = data;
-  const sub = `${TYPE_LABEL[work.work_type] ?? "作品"}・AI 島作品牆`;
+  const sub = padDescription(`${work.title||"未命名作品"}｜${TYPE_LABEL[work.work_type] ?? "作品"}・AI 島作品牆`, "創作者在 AI 島創作者島嶼公開展示的作品，免登入即可閱讀與分享。");
   const og = `/api/og?title=${encodeURIComponent((work.title || "作品").slice(0, 40))}&subtitle=${encodeURIComponent(sub)}`;
   return {
     title: `${work.title || "未命名作品"}｜AI 島作品牆`,
@@ -55,6 +56,7 @@ export default async function PublicWorkPage({ params }: { params: Promise<{ id:
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(creativeWorkSchema({name:work.title||"未命名作品",description:padDescription(String(work.body||work.title||"").replace(/\s+/g," ").slice(0,120),"AI 島作品牆公開作品。"),url:`https://ai-island-web.snowrealm.pet/works/${id}`,authorName:author.name||undefined,publishedAt:work.showcased_at||work.created_at,updatedAt:work.updated_at}))} />
       <Link href="/works" className="inline-flex items-center gap-1 text-sm text-fg-muted hover:text-accent mb-6">
         <ArrowLeft size={14} /> 回作品牆
       </Link>

@@ -3,6 +3,8 @@ import { getChapterMetas } from "@/lib/content";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import type { Metadata } from "next";
+export async function generateMetadata({params}:{params:Promise<{id:string}>}):Promise<Metadata>{const {id}=await params;const p=(CAREER_PATHS as any)[id];if(!p)return{title:"職業路線 | AI 島"};return{title:`${p.name}職業路線 — ${p.title} | AI 島`.slice(0,65),description:String(p.description||"").slice(0,170),alternates:{canonical:`/career/${id}`}};}
 
 export default async function CareerPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

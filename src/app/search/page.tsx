@@ -12,6 +12,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/ui/EmptyState";
+export const metadata = { title: "站內搜尋 | AI 島", robots: { index: false, follow: true } };
 
 export const dynamic = "force-dynamic";
 

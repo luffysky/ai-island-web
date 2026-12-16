@@ -11,6 +11,8 @@ import { Sparkles } from "@/components/ui/Sparkles";
 import { PenTool, Library, Building2, Store, Globe, TrendingUp, Palette, Heart } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { CreatorIslandClient } from "./CreatorIslandClient";
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: "創作者島嶼 — 創作、作品牆與公開展示 | AI 島", description: "AI 島創作者島嶼：用碎片編織作品、公開展示到作品牆、經營自己的創作者空間。公開作品免登入可看，創作功能登入後使用。", alternates:{canonical:"/creator-island/showcase"}, robots:{index:false,follow:true} };
 
 const NAV = [
   { href: "/creator-island/create", label: "創作引擎", Icon: PenTool },

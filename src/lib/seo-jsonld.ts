@@ -267,3 +267,33 @@ export function jsonLdScript(data: (object | null | undefined) | Array<object | 
   const doc = arr.length === 1 ? arr[0] : { "@context": "https://schema.org", "@graph": arr };
   return { __html: JSON.stringify(doc) };
 }
+
+/** DiscussionForumPosting：論壇討論串 */
+export function discussionSchema(opts:{headline:string;description:string;url:string;authorName:string;publishedAt?:string|Date;updatedAt?:string|Date;replyCount?:number}) {
+  return {"@context":"https://schema.org","@type":"DiscussionForumPosting",headline:opts.headline,description:opts.description,url:opts.url,inLanguage:"zh-Hant-TW",
+    author:{"@type":"Person",name:opts.authorName},
+    ...(opts.publishedAt?{datePublished:new Date(opts.publishedAt).toISOString()}:{}),
+    ...(opts.updatedAt?{dateModified:new Date(opts.updatedAt).toISOString()}:{}),
+    ...(opts.replyCount!=null?{commentCount:opts.replyCount}:{}),
+    mainEntityOfPage:{"@type":"WebPage","@id":opts.url}};
+}
+/** Event：機會島（競賽/活動，有截止日才給 endDate，不捏造日期） */
+export function eventSchema(opts:{name:string;description:string;url:string;endDate?:string|Date;organizer?:string}) {
+  return {"@context":"https://schema.org","@type":"Event",name:opts.name,description:opts.description,url:opts.url,inLanguage:"zh-Hant-TW",
+    eventAttendanceMode:"https://schema.org/OnlineEventAttendanceMode",
+    ...(opts.endDate?{endDate:new Date(opts.endDate).toISOString()}:{}),
+    ...(opts.organizer?{organizer:{"@type":"Organization",name:opts.organizer}}:{})};
+}
+/** CreativeWork：作品牆/作品集公開作品 */
+export function creativeWorkSchema(opts:{name:string;description:string;url:string;authorName?:string;publishedAt?:string|Date;updatedAt?:string|Date}) {
+  return {"@context":"https://schema.org","@type":"CreativeWork",name:opts.name,description:opts.description,url:opts.url,inLanguage:"zh-Hant-TW",
+    ...(opts.authorName?{author:{"@type":"Person",name:opts.authorName}}:{}),
+    ...(opts.publishedAt?{datePublished:new Date(opts.publishedAt).toISOString()}:{}),
+    ...(opts.updatedAt?{dateModified:new Date(opts.updatedAt).toISOString()}:{})};
+}
+/** 長度守門：description 太短自動補一句價值描述（50-170 字目標） */
+export function padDescription(desc:string, suffix:string):string {
+  const d=(desc||"").replace(/\s+/g," ").trim();
+  if(d.length>=50) return d.slice(0,170);
+  return `${d}${d&&!/[。！？]$/.test(d)?"。":""}${suffix}`.slice(0,170);
+}
