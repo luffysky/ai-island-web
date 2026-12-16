@@ -15,7 +15,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = {
+export const metadata = { robots:{index:false,follow:true},
   title: "搜尋 | AI 島",
   description: "語意搜尋：找章節、副本、部落格、論壇 — 用自然語言問都可以。",
 };

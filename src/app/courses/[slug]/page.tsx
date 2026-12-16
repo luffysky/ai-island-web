@@ -6,6 +6,7 @@ import { DUNGEONS, getDungeon } from "@/data/dungeons";
 import { getDungeonLesson } from "@/data/dungeon-lessons";
 import { chapterDisplayNumberById } from "@/lib/chapter-display";
 import { ModuleLessonCard } from "@/components/courses/ModuleLessonCard";
+import { courseSchema, breadcrumbSchema, jsonLdScript, padDescription } from "@/lib/seo-jsonld";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ai-island-web.snowrealm.pet";
 
@@ -32,7 +33,7 @@ export async function generateMetadata({
   const ogImage = `${SITE_URL}/api/og/dungeon/${d.slug}`;
   return {
     title,
-    description: `${d.tagline}。${d.intro.slice(0, 80)}`,
+    description: padDescription(`${d.tagline}。${d.intro.slice(0, 80)}`, "AI 島主題式短課，繁體中文、遊戲化學習，適合想快速入門的華語學習者。"),
     alternates: { canonical: `${SITE_URL}/courses/${d.slug}` },
     openGraph: {
       title,
@@ -70,6 +71,7 @@ export default async function DungeonPage({
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 min-w-0 overflow-hidden">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript([courseSchema({name:d.name,description:padDescription(d.tagline,"AI 島主題式短課，繁體中文遊戲化學習。"),url:`${SITE_URL}/courses/${d.slug}`}),breadcrumbSchema([{name:"副本",url:`${SITE_URL}/courses`},{name:d.name,url:`${SITE_URL}/courses/${d.slug}`}])])} />
       {/* 麵包屑 */}
       <div className="text-sm text-fg-muted mb-6">
         <Link href="/courses" className="hover:text-fg">

@@ -24,6 +24,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/dictionary`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: `${SITE_URL}/opportunities`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
     { url: `${SITE_URL}/leaderboard`, lastModified: now, changeFrequency: "daily", priority: 0.6 },
+    { url: `${SITE_URL}/creator-island/showcase`, lastModified: now, changeFrequency: "daily", priority: 0.7 },
+    { url: `${SITE_URL}/works`, lastModified: now, changeFrequency: "daily", priority: 0.7 },
+    { url: `${SITE_URL}/notes/public`, lastModified: now, changeFrequency: "daily", priority: 0.6 },
+    { url: `${SITE_URL}/notes/market`, lastModified: now, changeFrequency: "weekly", priority: 0.5 },
+    { url: `${SITE_URL}/fortune`, lastModified: now, changeFrequency: "daily", priority: 0.5 },
+    { url: `${SITE_URL}/daily`, lastModified: now, changeFrequency: "daily", priority: 0.5 },
     { url: `${SITE_URL}/pricing`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/changelog`, lastModified: now, changeFrequency: "weekly", priority: 0.5 },
     { url: `${SITE_URL}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
@@ -148,7 +154,29 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // DB 暫不通也別讓 sitemap 整個失敗、靜態 + 章節先頂著
   }
 
-  const all = [...staticRoutes, ...courseRoutes, ...chapterRoutes, ...dictionaryRoutes, ...opportunityRoutes, ...blogRoutes, ...forumRoutes];
+  // 公開 UGC：作品牆（is_showcased）/ 公開貼文 / 公開筆記 / 公開作品集 / 職業路線詳情
+  // 只入公開的，私人（messages/avatar/admin/me）不入。失敗不讓 sitemap 掛掉。
+  let ugcRoutes: MetadataRoute.Sitemap = [];
+  try {
+    const admin = createSupabaseAdmin();
+    const [works, posts, notes, portfolios] = await Promise.all([
+      admin.from("ci_works").select("id, updated_at").eq("is_showcased", true).order("updated_at",{ascending:false}).limit(5000),
+      admin.from("ci_posts").select("id, created_at").eq("visibility","public").eq("status","published").order("created_at",{ascending:false}).limit(5000),
+      admin.from("notes").select("id, updated_at").eq("is_public", true).order("updated_at",{ascending:false}).limit(5000),
+      admin.from("portfolios").select("slug, updated_at, profiles(username)").eq("is_public", true).limit(5000),
+    ] as any);
+    const mk=(rows:any[],fn:(r:any)=>string|null)=>((rows??[]).map((r:any)=>{const u=fn(r);return u?{url:u,lastModified:r.updated_at||r.created_at?new Date(r.updated_at||r.created_at):now,changeFrequency:"weekly" as const,priority:0.6}:null}).filter(Boolean) as MetadataRoute.Sitemap);
+    ugcRoutes=[
+      ...mk(works.data,(r)=>`${SITE_URL}/works/${encodeURIComponent(r.id)}`),
+      ...mk(posts.data,(r)=>`${SITE_URL}/creator-island/p/${encodeURIComponent(r.id)}`),
+      ...mk(notes.data,()=>`${SITE_URL}/notes/public`),
+      ...mk(portfolios.data,(r)=>r.profiles?.username&&r.slug?`${SITE_URL}/portfolio/${encodeURIComponent(r.profiles.username)}/${encodeURIComponent(r.slug)}`:null),
+    ];
+    try{ const { CAREER_PATHS } = await import("@/lib/types");
+      ugcRoutes.push(...Object.keys(CAREER_PATHS).map(id=>({url:`${SITE_URL}/career/${encodeURIComponent(id)}`,lastModified:now,changeFrequency:"monthly" as const,priority:0.7})));
+    }catch{}
+  } catch {}
+  const all = [...staticRoutes, ...courseRoutes, ...chapterRoutes, ...dictionaryRoutes, ...opportunityRoutes, ...blogRoutes, ...forumRoutes, ...ugcRoutes];
   // Dedupe by URL and drop entries with invalid lastModified (GSC errors).
   const seen = new Set<string>();
   return all.filter((e) => {

@@ -10,7 +10,7 @@ import { listShowcasedWorks } from "@/lib/creator-engine/works";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "公開展示 · 創作者島嶼 | AI 島",
-  description: "AI 島創作者精選作品公開展示。",
+  description: "AI 島創作者島嶼精選作品公開展示，涵蓋文章、故事、點子與各種創作模式，免登入即可瀏覽創作者的公開作品。",
 };
 
 function excerpt(html: string, n = 120): string {

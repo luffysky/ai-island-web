@@ -12,6 +12,7 @@ import { ThreadPostActions } from "@/components/forum/ThreadPostActions";
 import { ArrowLeft, Eye, MessageSquare, Pin, Star, Lock } from "lucide-react";
 import type { ForumReply } from "@/lib/forum-types";
 import { sanitizeRichHtmlStrict } from "@/lib/rich-html-server";
+import { discussionSchema, jsonLdScript, padDescription } from "@/lib/seo-jsonld";
 
 // OPT-9 ISR：討論串主文每 60 秒 revalidate（回覆走 ThreadReplies client component、保持即時）
 export const revalidate = 60;
@@ -61,7 +62,7 @@ export async function generateMetadata({
   if (!res) return { title: t("metaThreadNotFound") };
   return {
     title: t("metaThread", { title: res.thread.title }),
-    description: res.thread.title,
+    description: padDescription(String(res.thread.content||res.thread.title).replace(/<[^>]+>/g," ").slice(0,120), "AI 島論壇討論，學員交流程式與 AI 學習問題，歡迎一起討論。"),
     alternates: { canonical: `${SITE_URL}/forum/thread/${id}` },
   };
 }
@@ -89,6 +90,7 @@ export default async function ThreadPage({
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 min-w-0 overflow-hidden">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(discussionSchema({headline:dispTitle,description:padDescription(String(dispContent||dispTitle).replace(/<[^>]+>/g," ").slice(0,120),"AI 島論壇討論。"),url:`${SITE_URL}/forum/thread/${id}`,authorName:name,publishedAt:thread.created_at,updatedAt:thread.updated_at,replyCount:replies.length}))} />
       <ThreadViewTracker threadId={id} />
 
       {/* 麵包屑 */}

@@ -9,6 +9,7 @@ import { FitAnalysis } from "./FitAnalysis";
 import { GenerateMaterials } from "./GenerateMaterials";
 import { estimatePrepEffort, PREP_META, buildOpportunityFaq } from "@/lib/opportunity-prep";
 import { googleCalendarUrl } from "@/lib/ics";
+import { eventSchema, jsonLdScript, padDescription } from "@/lib/seo-jsonld";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const o = await getOpp(id);
   if (!o) return { title: "找不到這個機會 — AI 島" };
-  return { title: `${o.name} — 機會島 | AI 島`, description: (o.description || o.prize_text || o.name).slice(0, 140) };
+  return { title: `${o.name} — 機會島 | AI 島`, description: padDescription(String(o.description || o.prize_text || o.name).slice(0,140), "AI 島機會島整理競賽與活動資訊，含報名資格與截止日，幫你不錯過機會。"), alternates:{canonical:`/opportunities/${id}`} };
 }
 
 const REQS: { key: string; label: string }[] = [
@@ -68,6 +69,7 @@ export default async function OpportunityDetail({ params }: { params: Promise<{ 
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-6 sm:py-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(eventSchema({name:o.name,description:padDescription(String(o.description||o.prize_text||o.name).slice(0,140),"AI 島機會島。"),url:`https://ai-island-web.snowrealm.pet/opportunities/${id}`,endDate:o.application_deadline||undefined,organizer:o.organizer||undefined}))} />
       <Link href="/opportunities" className="inline-flex items-center gap-1 text-sm text-black/50 dark:text-white/50 hover:text-violet-600 dark:hover:text-violet-400 mb-4">
         <ArrowLeft className="w-4 h-4" /> 機會島
       </Link>
