@@ -44,7 +44,7 @@ import { AutoTranslate } from "@/components/i18n/AutoTranslate";
 import { htmlLang } from "@/i18n/locales";
 
 const TITLE = `AI 島：${SITE_STATS.chapterCount} 章全端養成班`;
-const DESCRIPTION = `用最簡單的方式學會最難的技術—HTML 到 AI Agent ${SITE_STATS.chapterCount} 章全端 + 遊戲化學習。`;
+const DESCRIPTION = `用最簡單的方式學會最難的技術：HTML 到 AI Agent 共 ${SITE_STATS.chapterCount} 章全端養成，遊戲化學習、3D 島嶼探索與 AI 導師陪練，免費開始學程式。`;
 const OG_DESCRIPTION = `${SITE_STATS.chapterCount} 章 × ${SITE_STATS.lessonCount}+ 高品質 lesson、遊戲化學習、SnowRealm 生態整合`;
 // 用 || 而非 ??：空字串（build 時 env 沒帶到）也要 fallback、否則 new URL("") 會炸掉 build
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ai-island-web.snowrealm.pet";
@@ -54,6 +54,12 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   metadataBase: new URL(SITE_URL),
   manifest: "/manifest.webmanifest",
+  authors: [{ name: "AI 島團隊 (SnowRealm)", url: SITE_URL }],
+  creator: "SnowRealm",
+  publisher: "SnowRealm",
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
+    : {}),
   // 預設 canonical：自己（每個頁面可在自己 generateMetadata 覆寫）
   alternates: {
     canonical: "/",

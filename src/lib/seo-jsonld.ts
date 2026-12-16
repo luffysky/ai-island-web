@@ -262,7 +262,8 @@ export function itemListSchema(items: Array<{ name: string; url: string }>) {
 /** 把 schema 物件渲染成 <script type="application/ld+json"> 注入頁面 */
 export function jsonLdScript(data: (object | null | undefined) | Array<object | null | undefined>) {
   const arr = (Array.isArray(data) ? data : [data]).filter((x): x is object => x != null);
-  return {
-    __html: arr.map((d) => JSON.stringify(d)).join("\n"),
-  };
+  // Single script tag must contain ONE valid JSON document: wrap multiple
+  // schemas in @graph (joining objects with newlines is invalid JSON-LD).
+  const doc = arr.length === 1 ? arr[0] : { "@context": "https://schema.org", "@graph": arr };
+  return { __html: JSON.stringify(doc) };
 }

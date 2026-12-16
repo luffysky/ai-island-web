@@ -26,8 +26,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/leaderboard`, lastModified: now, changeFrequency: "daily", priority: 0.6 },
     { url: `${SITE_URL}/pricing`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/changelog`, lastModified: now, changeFrequency: "weekly", priority: 0.5 },
-    { url: `${SITE_URL}/login`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${SITE_URL}/signup`, lastModified: now, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/cookies`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
@@ -41,7 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const chapterRoutes: MetadataRoute.Sitemap = chapters.map((c: any) => ({
-    url: `${SITE_URL}/chapters/${c.id}`,
+    url: `${SITE_URL}/chapters/${encodeURIComponent(c.id)}`,
     // 用實際 updated_at（章節後台編輯有更新時、Google 才知道要重爬）
     lastModified: c.updatedAt ? new Date(c.updatedAt) : now,
     changeFrequency: "monthly" as const,
@@ -79,7 +77,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .neq("status", "closed")
       .limit(1000);
     opportunityRoutes = ((opps as any[]) ?? []).map((o) => ({
-      url: `${SITE_URL}/opportunities/${o.id}`,
+      url: `${SITE_URL}/opportunities/${encodeURIComponent(o.id)}`,
       lastModified: o.last_verified_at || o.created_at ? new Date(o.last_verified_at || o.created_at) : now,
       changeFrequency: "weekly" as const,
       priority: 0.6,
@@ -140,7 +138,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.6,
       })),
       ...((threads as any[]) ?? []).map((t: any) => ({
-        url: `${SITE_URL}/forum/thread/${t.id}`,
+        url: `${SITE_URL}/forum/thread/${encodeURIComponent(t.id)}`,
         lastModified: t.updated_at ? new Date(t.updated_at) : now,
         changeFrequency: "weekly" as const,
         priority: 0.5,
@@ -150,5 +148,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // DB 暫不通也別讓 sitemap 整個失敗、靜態 + 章節先頂著
   }
 
-  return [...staticRoutes, ...courseRoutes, ...chapterRoutes, ...dictionaryRoutes, ...opportunityRoutes, ...blogRoutes, ...forumRoutes];
+  const all = [...staticRoutes, ...courseRoutes, ...chapterRoutes, ...dictionaryRoutes, ...opportunityRoutes, ...blogRoutes, ...forumRoutes];
+  // Dedupe by URL and drop entries with invalid lastModified (GSC errors).
+  const seen = new Set<string>();
+  return all.filter((e) => {
+    if (!e.url || seen.has(e.url)) return false;
+    seen.add(e.url);
+    const d = e.lastModified instanceof Date ? e.lastModified : new Date(e.lastModified as any);
+    return !Number.isNaN(d.getTime());
+  });
 }
